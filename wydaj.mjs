@@ -13,7 +13,7 @@ const uruchom = (cmd, arg, gdzie = tu, env = {}) => execFileSync(cmd, arg, { cwd
 
 const B = w('budowa'); fs.rmSync(B, { recursive: true, force: true }); fs.mkdirSync(B);
 uruchom('node', ['zbuduj.mjs']);
-uruchom('go', ['build', '-trimpath', '-ldflags', '-s -w -H=windowsgui', '-o', path.join(B, 'surowy.exe'), '.'], w('serwer'), { GOOS: 'windows', GOARCH: 'amd64', CGO_ENABLED: '0' });
+uruchom('go', ['build', '-trimpath', '-buildvcs=false', '-ldflags', '-s -w -H=windowsgui', '-o', path.join(B, 'surowy.exe'), '.'], w('serwer'), { GOOS: 'windows', GOARCH: 'amd64', CGO_ENABLED: '0' });
 const P = path.join(B, 'Grafika vMix', 'Program'), C = path.join(P, 'Companion'); fs.mkdirSync(C, { recursive: true });
 uruchom('node', ['exe.mjs', path.join(B, 'surowy.exe'), path.join(P, 'Grafika vMix.exe')]);
 fs.copyFileSync(w('serwer/index.html'), path.join(P, 'index.html'));
