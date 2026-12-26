@@ -1,0 +1,42 @@
+import { build } from 'esbuild';
+import { readFileSync, writeFileSync } from 'fs';
+import { kompiluj } from './kompiluj.mjs';
+const szablony = { name: 'szablony', setup(b) { b.onLoad({ filter: /\.tpl\.html$/ }, (a) => ({ loader: 'js', contents: `import { h, Fragment } from 'preact';\n${a.path.includes('Panel') ? "import { Ekran, Stream } from './ekran.js';\n" : ''}export default ${kompiluj(readFileSync(a.path, 'utf8'))};` })); } };
+const o = await build({ entryPoints: ['src/main.js'], bundle: true, format: 'iife', target: 'chrome88', write: false, plugins: [szablony], charset: 'utf8', legalComments: 'none', define: { 'process.env.NODE_ENV': '"production"' }, logLevel: 'warning' });
+const js = o.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
+const f = (p) => 'data:font/woff2;base64,' + readFileSync('node_modules/' + p).toString('base64');
+const EXT = 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF';
+const LAT = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
+const krój = (n, w, a, b) => `@font-face{font-family:${n};font-weight:${w};src:url(${f(a)}) format("woff2");unicode-range:${LAT}}\n@font-face{font-family:${n};font-weight:${w};src:url(${f(b)}) format("woff2");unicode-range:${EXT}}`;
+const L = '@fontsource/lato/files/lato-', J = '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-';
+const css = [krój('Lato', 700, L + 'latin-700-normal.woff2', L + 'latin-ext-700-normal.woff2'), krój('Lato', 900, L + 'latin-900-normal.woff2', L + 'latin-ext-900-normal.woff2'), krój('Jakarta', '200 800', J + 'latin-wght-normal.woff2', J + 'latin-ext-wght-normal.woff2')].join('\n');
+const html = `<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Grafika vMix</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2320273f'/%3E%3Cpath fill='%23fff' d='M4 18h24v8H4z'/%3E%3Cpath fill='%23d21732' d='M4 18h6v8H4z'/%3E%3C/svg%3E">
+<style>
+${css}
+${readFileSync('src/panel.css', 'utf8')}
+html.wyjscie,html.wyjscie body{background:transparent;overflow:hidden}
+html.wyjscie #app{width:1920px;height:1080px;transform-origin:0 0}
+html.okno{cursor:none}html.okno.mysz{cursor:default}
+#rada{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);padding:12px 20px;border-radius:4px;background:#20273f;color:#fff;font:600 16px/1.4 Jakarta,system-ui,sans-serif}
+#dysk{max-width:560px;margin:12vh auto;padding:36px;background:#fff;border:1px solid #d3d8e2;color:#20273f;font:500 17px/1.5 Jakarta,system-ui,sans-serif}
+#dysk h1{margin:0 0 10px;font-size:28px;line-height:1.2}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="rada" hidden>Kliknij dwa razy, żeby włączyć lub wyłączyć pełny ekran</div>
+<div id="dysk" hidden><h1>Uruchom program</h1><p style="margin:0">Kliknij dwa razy plik <strong>Grafika vMix.exe</strong> w tym samym folderze. Ta strona sama przejdzie do panelu, gdy program ruszy.</p></div>
+<script>
+${js}
+</script>
+</body>
+</html>
+`.replaceAll("'Plus Jakarta Sans'", 'Jakarta');
+writeFileSync('serwer/index.html', html);
+console.log('index.html', Math.round(html.length / 1024), 'KB');

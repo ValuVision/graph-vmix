@@ -1,0 +1,141 @@
+﻿GRAFIKA VMIX 1.6 - JAK URUCHOMIĆ
+
+1. Rozpakuj ZIP i przenieś folder "Program" w stałe miejsce, np. do Dokumentów.
+   Nie uruchamiaj programu z wnętrza pliku ZIP.
+2. Kliknij dwa razy "Grafika vMix.exe". Otworzy się panel w osobnym oknie Chrome albo Edge.
+   Jeśli Windows pokaże niebieskie okno, kliknij "Więcej informacji", a potem "Uruchom mimo to".
+   Program nie ma płatnego podpisu cyfrowego, stąd to ostrzeżenie.
+3. Zakładka Agenda: podaj adres strony i kliknij "Wczytaj agendę".
+4. vMix: Add Input > Web Browser, adres http://127.0.0.1:8790/wyjscie, rozmiar 1920 x 1080.
+   Włącz to wejście jako Overlay i zostaw na stałe.
+   Zamiast okna Web Browser możesz użyć NDI, opis niżej.
+5. Stream Deck + XL: zamknij aplikację Elgato, podłącz urządzenie, w zakładce "Stream Deck + XL"
+   kliknij "Połącz" i wybierz je z listy. Następnym razem połączy się samo.
+   Stream Decka może też obsługiwać Bitfocus Companion, razem z innymi programami:
+   opis jest w pliku "Companion\CZYTAJ - COMPANION.txt".
+
+Panel zostaw otwarty na czas transmisji. Program zamykasz w panelu: Ustawienia > Zamknij program.
+Samo zamknięcie okna panelu nie zdejmuje grafiki z anteny ani z drugiego ekranu.
+
+
+AKTUALIZACJE
+
+Od wersji 1.6 program aktualizuje się sam:
+1. Po uruchomieniu i co 6 godzin sprawdza, czy jest nowa wersja, i pobiera ją w tle.
+2. Gdy jest gotowa, u góry panelu pojawia się pasek z przyciskiem "Zainstaluj i uruchom ponownie".
+   Bez kliknięcia nic się nie zainstaluje. Grafika w vMix i na diodzie zniknie na kilka sekund, więc zrób to poza anteną.
+3. Panel i okna w vMix odświeżą się same. Agenda, logotypy, ustawienia i to, co jest na antenie, zostają.
+
+Ustawienia > Aktualizacje: "Sprawdź teraz", wyłącznik automatycznego pobierania i powrót do poprzedniej wersji.
+
+Ręcznie (ze starszej wersji albo na komputerze bez internetu):
+1. W panelu: Ustawienia > Zamknij program. Zamknij też okno panelu.
+2. Otwórz folder, w którym masz teraz "Grafika vMix.exe". Zrób kopię folderu "dane", na wszelki wypadek.
+3. Rozpakuj nowy ZIP i skopiuj wszystko z jego folderu "Program" do starego folderu. Wybierz "Zamień pliki w miejscu docelowym".
+   Folderu "dane" nie kasuj: tam są agenda, logotypy i ustawienia.
+4. Uruchom "Grafika vMix.exe". W Ustawieniach, w części Aktualizacje, sprawdź numer wersji.
+
+
+STREAM PRZEZ NDI
+
+Ten sam ekran co w oknie Web Browser, z przezroczystym tłem, 1920 x 1080. Omija przeglądarkę w vMix.
+1. Panel: Ustawienia > Podłączenie do vMix > "Włącz NDI". Liczbę klatek ustaw taką jak w vMix.
+2. vMix: Add Input > NDI / OMT, źródło "Grafika vMix stream", i włącz je jako Overlay.
+Na antenie zostaw tylko jedno: okno Web Browser albo NDI. Drugie może czekać jako zapas.
+
+
+STREAM I DIODA
+
+Stream (wejście Web Browser w vMix) i dioda (drugi ekran) mają osobne włączniki.
+Na streamie są wszystkie grafiki. Na diodzie domyślnie cztery: partner sesji, tytuł sesji, lista panelistów
+i płytka partnerów.
+Pozostałe możesz zaznaczyć w zakładce "Dioda". Sesja i logo partnera są wspólne dla obu ekranów,
+a położenie i rozmiar są osobne.
+
+W zakładce "Dioda" wpisz szerokość i wysokość, np. 2304 x 1024, wybierz wyjście i kliknij "Włącz diodę".
+Wyjścia mogą działać naraz:
+
+- NDI: do vMix, Resolume i innych komputerów w sieci. Potrzebny jest darmowy NDI Runtime albo NDI Tools
+  (link jest w panelu). Jeśli masz już NDI na tym komputerze, nic nie instalujesz.
+  Gdy Windows zapyta o zaporę, pozwól programowi na dostęp do sieci.
+  vMix: Add Input > NDI, źródło "Grafika vMix ekran 2".
+- Spout: do Resolume Arena na tym samym komputerze. Nic nie instalujesz.
+  Arena: panel Sources, źródło "Grafika vMix ekran 2", przeciągnij je na klip.
+  Alpha Type zostaw na "Premultiplied" (tak jest domyślnie).
+  Przy dwóch kartach graficznych program i Arena muszą używać tej samej. Program bierze najmocniejszą,
+  a jej nazwę pokazuje obok Spout. Jeśli obraz w Arenie jest czarny, użyj NDI.
+- Monitor podłączony kablem: przycisk "Otwórz okno". Dwuklik włącza pełny ekran.
+- Drugie wejście w vMix: adres http://127.0.0.1:8790/ekran2 jako Web Browser.
+
+Klatki na sekundę ustaw takie same jak w vMix.
+
+
+STRONY STREAM DECKA
+
+Cztery klawisze w lewym dolnym rogu przełączają strony.
+Czerwony klawisz: grafika jest na streamie. Niebieski: jest na diodzie.
+
+- Stream: grafiki streamu, paneliści, logotypy partnerów sesji i trzy klawisze diody pod ręką.
+  Dwa klawisze w prawym dolnym rogu to partnerzy wydarzenia: "Partnerzy" (płytka) i "Pasek".
+- Dioda: grafiki diody (także płytka partnerów), "Schowaj z diody", układy (Standard, Duża lista, Mniejsze, Moje), partnerzy.
+- Sesje: cała agenda na klawiszach. Naciśnięcie zmienia sesję na obu ekranach.
+- Układ streamu: gotowe układy i czas znikania belki.
+
+Pokrętła, od lewej: 1 logo i belka, 2 partner sesji, 3 tytuł, 4 lista, 5 płytka partnerów, 6 pasek partnerów.
+- Dotknij paska nad pokrętłami, żeby wybrać, co ustawiają: rozmiar, wysokość albo położenie w bok.
+  To samo robią klawisze "Rozmiar", "Wysokość" i "W bok" na stronach "Dioda" i "Układ streamu".
+- W prawo: większe, wyżej, w prawo. W lewo: mniejsze, niżej, w lewo.
+- Wciśnięcie przywraca wartość domyślną.
+- "Wszystko -5%" i "Wszystko +5%" zmieniają rozmiar wszystkich grafik naraz.
+Na stronie "Dioda" pokrętła ustawiają diodę, na pozostałych stream.
+
+Te same ustawienia są w panelu, w części "Położenie i rozmiar". Liczby można wpisać: minus to niżej i w lewo.
+Np. logo i belka z wysokością -56 px stoją równo z dolną krawędzią kadru.
+
+
+KILKU PARTNERÓW SESJI
+
+W części "Partner sesji" zaznacz "Kilka logotypów naraz", kliknij logotypy w wybranej kolejności
+i wpisz, co ile sekund mają się zmieniać (od 2 do 3600, domyślnie 5). Wybór zapisuje się przy sesji.
+Podgląd, vMix i NDI zmieniają logo w tej samej chwili.
+
+
+PARTNERZY WYDARZENIA
+
+W części "Partnerzy wydarzenia" wybierz grupę (ORGANISERS, STRATEGIC PARTNERS, PARTNERS, MEDIA PARTNERS,
+ACADEMIC PARTNERS) i dodaj do niej logotypy. Jedno logo może być w kilku grupach. Pusta grupa jest pomijana.
+Te same logotypy pokazują dwie grafiki:
+
+- Płytka partnerów: prawy dolny róg, na start wymiary jak płytka z logo LF. Nagłówek i logo zmieniają się same,
+  w kółko, aż ją schowasz. Działa na streamie i na diodzie, osobnymi klawiszami.
+- Pasek partnerów: tylko stream, dół kadru na całą szerokość. Logo LF schodzi, pasek wyjeżdża z dołu,
+  każda kategoria pokazuje wszystkie swoje logotypy, a po ostatniej pasek znika i logo LF wraca.
+  Drugie naciśnięcie klawisza chowa pasek wcześniej.
+
+Czas zmiany logo na płytce i czas jednej kategorii na pasku wpisujesz osobno, w sekundach.
+Rozmiar i wysokość paska też można zmieniać. Na pasku mieści się do 16 logotypów w kategorii. Większa kategoria dzieli się na dwie strony.
+
+
+LOGOTYPY PARTNERÓW
+
+- Format: PNG z przezroczystym tłem albo SVG.
+- Rozmiar: 1320 x 364 px. Minimum to 660 x 182 px.
+- Proporcje: układ poziomy, około 3,6 : 1. Na pasku jest miejsce na 330 x 91 px.
+  Przy innych proporcjach logo zmieści się w całości, ale będzie mniejsze.
+- Kolor: wersja kolorowa albo ciemna, bo pasek jest biały. Białe logo będzie niewidoczne.
+- Puste marginesy przytną się same.
+
+LOGO LEADERS FORUM
+
+- Wersja "Stacked" (z ptakiem), PNG z przezroczystym tłem.
+- Najlepiej oryginał 5387 x 4496 px. Minimum to 2400 x 2003 px.
+- Nie przycinaj go. Po proporcjach program rozpoznaje litery i ptaka, żeby je animować.
+- Wgrywasz je w panelu: Ustawienia > Logo Leaders Forum.
+
+
+DANE
+
+Agenda, poprawki, logotypy i ustawienia zapisują się w folderze "dane" obok programu.
+Żeby przenieść program na inny komputer, skopiuj cały folder "Program".
+
+NDI® to zastrzeżony znak towarowy Vizrt NDI AB, https://ndi.video

@@ -1,0 +1,17 @@
+{
+	"$schema": "../node_modules/@companion-module/base/assets/manifest.schema.json",
+	"id": "valuvision-grafika-vmix",
+	"name": "valuvision-grafika-vmix",
+	"shortname": "grafika",
+	"description": "Sterowanie programem Grafika vMix: logo, belka, partnerzy, tytuł, lista panelistów i dioda",
+	"version": "0.0.0",
+	"license": "MIT",
+	"repository": "https://www.valuvision.pl",
+	"bugs": "https://www.valuvision.pl",
+	"maintainers": [{ "name": "ValuVision", "email": "" }],
+	"legacyIds": [],
+	"runtime": { "type": "node22", "api": "nodejs-ipc", "apiVersion": "0.0.0", "entrypoint": "../src/main.js" },
+	"manufacturer": "ValuVision",
+	"products": ["Grafika vMix"],
+	"keywords": ["vMix", "graphics", "lower third"]
+}

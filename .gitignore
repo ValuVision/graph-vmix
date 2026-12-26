@@ -1,0 +1,6 @@
+node_modules
+serwer/index.html
+companion-module/pkg/
+companion-module/*.tgz
+budowa/
+*.exe.surowy

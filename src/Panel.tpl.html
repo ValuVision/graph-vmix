@@ -1,0 +1,463 @@
+<style>{{ znakCss }}</style>
+<div style="min-height: 100vh; background: #eef0f4; color: #20273f; font: 500 16px/1.45 'Plus Jakarta Sans', system-ui, sans-serif">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding: 10px 24px; background: #20273f; color: #fff">
+<h1 style="margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.01em">Grafika vMix</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 4px">
+<button onClick="{{ doPanelu }}" aria-pressed="{{ panel }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 4px; background: {{ tloPanel }}; color: #fff; font-weight: 700">Sterowanie</button>
+<button onClick="{{ doAgendy }}" aria-pressed="{{ agenda }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 4px; background: {{ tloAgenda }}; color: #fff; font-weight: 700">Agenda</button>
+<button onClick="{{ doDecka }}" aria-pressed="{{ deck }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 4px; background: {{ tloDeck }}; color: #fff; font-weight: 700">Stream Deck + XL</button>
+<button onClick="{{ doEkranu }}" aria-pressed="{{ ekran }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 4px; background: {{ tloEkran }}; color: #fff; font-weight: 700">Dioda</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 200px">
+<div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: {{ vmixKropka }}"></span><span role="status" style="color: #dfe3ee">{{ vmixStan }}</span></div>
+<sc-if value="{{ ekranWNaglowku }}"><div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: none; width: 10px; height: 10px; border-radius: 50%; background: {{ e2Kropka }}"></span><span id="e2stan" style="color: #dfe3ee">{{ e2Stan }}</span></div></sc-if>
+</div>
+<button onClick="{{ przelaczUst }}" aria-expanded="{{ ustawienia }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #7883a3; border-radius: 4px; background: transparent; color: #fff; font-weight: 600">Ustawienia</button>
+</header>
+
+<sc-if value="{{ pasywny }}">
+<section role="alert" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 16px 24px; background: #20273f; color: #fff; border-top: 1px solid #4a5680"><span style="flex: 1 1 300px">Panel jest otwarty w innym oknie i to ono steruje grafiką.</span><button onClick="{{ przejmij }}" style="min-height: 44px; padding: 0 20px; border: 0; border-radius: 4px; background: #bc9663; color: #161b2e; font-weight: 700">Steruj stąd</button></section>
+</sc-if>
+<sc-if value="{{ kom }}">
+<section role="alert" style="display: flex; align-items: center; gap: 16px; padding: 12px 24px; background: #fbe9e6; color: #8d1f16; border-bottom: 1px solid #e3b8b2"><span style="flex: 1; font-weight: 600">{{ kom }}</span><button onClick="{{ zamknijKom }}" style="min-height: 40px; padding: 0 14px; border: 1px solid #8d1f16; border-radius: 4px; background: transparent; font-weight: 600">Zamknij</button></section>
+</sc-if>
+<sc-if value="{{ aktPasek }}">
+<section role="status" aria-label="Aktualizacja" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 24px; background: #f3ebdf; border-bottom: 1px solid #dccbb0"><span style="flex: 1 1 340px; min-width: 0"><strong style="font-weight: 700">{{ aktTytul }}</strong> {{ aktUwaga }}</span><sc-if value="{{ aktMoze }}"><div style="display: flex; flex-wrap: wrap; gap: 8px"><button onClick="{{ aktInstaluj }}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 4px; background: #20273f; color: #fff; font-weight: 700">Zainstaluj i uruchom ponownie</button><button onClick="{{ aktPozniej }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: transparent; font-weight: 600">Później</button></div></sc-if></section>
+</sc-if>
+<sc-if value="{{ ustawienia }}">
+<section style="padding: 22px 24px 26px; background: #fff; border-bottom: 1px solid #d3d8e2; display: grid; gap: 28px">
+<div style="display: grid; gap: 14px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Podłączenie do vMix</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: end; gap: 12px">
+<div style="flex: 1 1 320px; display: grid; gap: 6px">
+<label for="url" style="font-size: 14px; font-weight: 600">Adres wyjścia z przezroczystym tłem</label>
+<input id="url" type="text" readonly value="{{ adresWyjscia }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #f7f8fa">
+</div>
+<button onClick="{{ kopiuj }}" style="min-height: 44px; padding: 0 20px; border: 0; border-radius: 4px; background: #bc9663; color: #161b2e; font-weight: 700">{{ kopiujTekst }}</button>
+</div>
+<div class="kroki">
+<p style="margin: 0">W vMix wybierz <strong>Add Input</strong>, potem <strong>Web Browser</strong>, i wklej adres.</p>
+<p style="margin: 0">Ustaw rozmiar <strong>1920 × 1080</strong>.</p>
+<p style="margin: 0">Włącz wejście jako <strong>Overlay</strong> i zostaw na stałe. Grafiki pokazujesz i chowasz z tego panelu.</p>
+</div>
+<div style="padding-top: 16px; border-top: 1px solid #d3d8e2; display: flex; flex-wrap: wrap; align-items: end; gap: 12px 24px">
+<div style="flex: 1 1 320px; min-width: 0"><strong style="font-weight: 700">Ten sam ekran przez NDI</strong><p id="ndi1" role="status" style="margin: 2px 0 0; font-size: 14px; color: {{ ndi1Kolor }}">{{ ndi1Opis }}</p><sc-if value="{{ ndi1Brak }}"><a href="http://ndi.link/NDIRedistV6" target="_blank" rel="noreferrer" style="font-size: 14px; font-weight: 600">Pobierz NDI Runtime</a></sc-if></div>
+<div style="display: grid; gap: 4px"><label for="ndi1-t" style="font-size: 14px; font-weight: 600">Klatki na sekundę</label><select id="ndi1-t" value="{{ ndi1Tempo }}" onChange="{{ zNdi1Tempo }}" style="min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff"><option value="25">25</option><option value="29.97">29,97</option><option value="30">30</option><option value="50">50</option><option value="59.94">59,94</option><option value="60">60</option></select></div>
+<button onClick="{{ ndi1Klik }}" aria-pressed="{{ ndi1On }}" aria-label="{{ ndi1Etykieta }}" style="min-height: 44px; padding: 0 20px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 700">{{ ndi1Przycisk }}</button>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 28px 40px">
+<div style="display: grid; gap: 12px; align-content: start">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Logo Leaders Forum</h2>
+<div style="display: flex; align-items: center; gap: 16px"><div class="znak" style="flex: none; width: 116px; height: 97px; background-size: contain; background-position: center"></div><p style="margin: 0; font-size: 14px; color: #545d76">{{ znakOpis }}</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<label for="znak" style="position: relative; box-sizing: border-box; display: inline-grid; place-items: center; cursor: pointer; min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">Wgraj logo<input id="znak" type="file" accept="image/*" onChange="{{ wgrajZnak }}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer"></label>
+<sc-if value="{{ znakWlasny }}"><button onClick="{{ znakDomyslny }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">Usuń</button></sc-if>
+</div>
+</div>
+<div style="display: grid; gap: 12px; align-content: start">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Napisy na ekranie</h2>
+<div style="display: flex; gap: 12px"><button onClick="{{ poPolsku }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">Polskie</button><button onClick="{{ poAngielsku }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">Angielskie</button></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 12px">
+<div style="display: grid; gap: 4px; align-content: start"><label for="n1" style="font-size: 14px; font-weight: 600">Pasek partnera</label><input id="n1" type="text" value="{{ nap.partner }}" onChange="{{ zn.partner }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff"></div>
+<div style="display: grid; gap: 4px; align-content: start"><label for="n2" style="font-size: 14px; font-weight: 600">Lista panelistów</label><input id="n2" type="text" value="{{ nap.sklad }}" onChange="{{ zn.sklad }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff"></div>
+<div style="display: grid; gap: 4px; align-content: start"><label for="n3" style="font-size: 14px; font-weight: 600">Plansza na przerwę</label><input id="n3" type="text" value="{{ nap.nastepna }}" onChange="{{ zn.nastepna }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff"></div>
+<div style="display: grid; gap: 4px; align-content: start"><label for="n4" style="font-size: 14px; font-weight: 600">Nad odliczaniem</label><input id="n4" type="text" value="{{ nap.za }}" onChange="{{ zn.za }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff"></div>
+<div style="display: grid; gap: 4px; align-content: start"><label for="n5" style="font-size: 14px; font-weight: 600">Zamiast odliczania</label><input id="n5" type="text" value="{{ nap.start }}" onChange="{{ zn.start }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff"></div>
+</div>
+</div>
+</div>
+<div style="display: grid; gap: 12px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Aktualizacje</h2>
+<p id="akt-stan" role="status" style="margin: 0; color: {{ aktKolor }}">Masz wersję {{ wersja }}. {{ aktOpis }}</p>
+<sc-if value="{{ aktSaZmiany }}"><ul style="margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 14px"><sc-for list="{{ aktZmiany }}" as="z"><li>{{ z.t }}</li></sc-for></ul></sc-if>
+<div style="display: flex; align-items: center; gap: 10px; min-height: 44px"><input id="akt-auto" type="checkbox" checked="{{ aktAuto }}" onChange="{{ zAktAuto }}" style="width: 22px; height: 22px; margin: 0; accent-color: #20273f"><label for="akt-auto" style="font-weight: 600">Pobieraj aktualizacje automatycznie</label></div>
+<p style="margin: 0; font-size: 14px; color: #545d76">Program sprawdza je po uruchomieniu i co 6 godzin. Instalujesz je Ty, jednym kliknięciem. Agenda, logotypy i ustawienia zostają.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><sc-if value="{{ aktGotowa }}"><button onClick="{{ aktInstaluj }}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 4px; background: #bc9663; color: #161b2e; font-weight: 700">Zainstaluj i uruchom ponownie</button></sc-if><sc-if value="{{ aktDoPobrania }}"><button onClick="{{ aktPobierz }}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 4px; background: #bc9663; color: #161b2e; font-weight: 700">Pobierz nową wersję</button></sc-if><button onClick="{{ aktSprawdz }}" disabled="{{ aktZajete }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">Sprawdź teraz</button><sc-if value="{{ aktWroc }}"><button onClick="{{ aktWrocKlik }}" disabled="{{ aktZajete }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">{{ aktWroc }}</button></sc-if></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+<button onClick="{{ zamknijProgram }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">Zamknij program</button>
+<p style="margin: 0; font-size: 14px; color: #545d76">Dane i logotypy są w folderze {{ folder }}</p>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ agenda }}" hint-placeholder-val="{{ false }}">
+<main class="agenda">
+<div style="min-width: 0; display: grid; gap: 24px">
+<section style="padding: 18px 20px 20px; background: #fff; border: 1px solid #d3d8e2; display: grid; gap: 10px">
+<label for="zrodlo" style="font-weight: 600">Adres strony z agendą</label>
+<input id="zrodlo" type="url" value="{{ zrodlo }}" onChange="{{ zmienZrodlo }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff">
+<button onClick="{{ wczytaj }}" disabled="{{ czyta }}" style="min-height: 48px; border: 0; border-radius: 4px; background: #bc9663; color: #161b2e; font-weight: 700">{{ wczytajTekst }}</button>
+<p role="status" style="margin: 0; font-size: 14px; color: {{ odczytKolor }}">{{ odczyt }}</p>
+</section>
+<section style="background: #fff; border: 1px solid #d3d8e2">
+<div style="padding: 16px 20px; display: grid; gap: 6px"><label for="szukaj" style="font-weight: 600">Szukaj sesji lub osoby</label><input id="szukaj" type="search" value="{{ szukaj }}" onChange="{{ zmienSzukaj }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff"></div>
+<sc-for list="{{ dni }}" as="d" hint-placeholder-count="2">
+<div>
+<h2 style="margin: 0; padding: 8px 20px; background: #eef0f4; font-size: 14px; font-weight: 700">{{ d.dzien }}</h2>
+<sc-for list="{{ d.sesje }}" as="x" hint-placeholder-count="2">
+<button onClick="{{ x.klik }}" aria-pressed="{{ x.wybrana }}" style="box-sizing: border-box; width: 100%; padding: 12px 20px; border: 0; border-bottom: 1px solid #d3d8e2; background: {{ x.tlo }}; text-align: left; display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 12px">
+<span style="font-weight: 700; font-variant-numeric: tabular-nums">{{ x.od }}</span>
+<span style="display: grid; gap: 2px"><span style="font-weight: 600; line-height: 1.35">{{ x.tytul }}</span><span style="font-size: 14px; color: #545d76">{{ x.opis }}</span></span>
+</button>
+</sc-for>
+</div>
+</sc-for>
+<div style="padding: 14px 20px"><button onClick="{{ dodajSesje }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">Dodaj sesję ręcznie</button></div>
+</section>
+</div>
+
+<sc-if value="{{ brakSesji }}"><section style="min-width: 0; padding: 40px 24px; background: #fff; border: 1px solid #d3d8e2"><h2 style="margin: 0 0 8px; font-size: 26px; line-height: 1.2; font-weight: 800; letter-spacing: -0.015em">Wczytaj agendę</h2><p style="margin: 0; max-width: 60ch; color: #545d76">Podaj adres strony z agendą i kliknij przycisk. Sesje i prelegenci pojawią się tutaj, a potem w Sterowaniu i na Stream Decku.</p></section></sc-if>
+<sc-if value="{{ jestSesja }}">
+<section style="min-width: 0; padding: 22px 24px 24px; background: #fff; border: 1px solid #d3d8e2; display: grid; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px 24px">
+<div style="flex: 1 1 320px; min-width: 0"><h2 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 800; letter-spacing: -0.015em; text-wrap: pretty">{{ sesja.tytul }}</h2><p style="margin: 6px 0 0; color: #545d76">{{ sesjaOpis }}</p></div>
+<button onClick="{{ doPanelu }}" style="flex: none; min-height: 48px; padding: 0 22px; border: 0; border-radius: 4px; background: #20273f; color: #fff; font-weight: 700">Steruj tą sesją</button>
+</div>
+<sc-if value="{{ wlasnaSesja }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px">
+<div style="display: grid; gap: 4px; grid-column: 1 / -1"><label for="s1" style="font-size: 14px; font-weight: 600">Tytuł sesji</label><input id="s1" type="text" value="{{ sesja.tytul }}" onChange="{{ zs.tytul }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff"></div>
+<div style="display: grid; gap: 4px"><label for="s2" style="font-size: 14px; font-weight: 600">Data</label><input id="s2" type="date" value="{{ sesja.data }}" onChange="{{ zs.data }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff"></div>
+<div style="display: grid; gap: 4px"><label for="s3" style="font-size: 14px; font-weight: 600">Od</label><input id="s3" type="time" value="{{ sesja.od }}" onChange="{{ zs.od }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff"></div>
+<div style="display: grid; gap: 4px"><label for="s4" style="font-size: 14px; font-weight: 600">Do</label><input id="s4" type="time" value="{{ sesja.do }}" onChange="{{ zs.do }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff"></div>
+<div style="display: grid; gap: 4px"><label for="s5" style="font-size: 14px; font-weight: 600">Sala</label><input id="s5" type="text" value="{{ sesja.sala }}" onChange="{{ zs.sala }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff"></div>
+</div>
+</sc-if>
+<sc-if value="{{ nowaWeb }}">
+<div role="status" style="padding: 14px 18px; background: #f3ebdf; display: grid; gap: 10px"><p style="margin: 0">Lista na stronie zmieniła się po Twoich poprawkach. {{ webLista }}</p><div style="display: flex; flex-wrap: wrap; gap: 12px"><button onClick="{{ zeStrony }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">Weź listę ze strony</button><button onClick="{{ zostawMoja }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">Zostaw moją</button></div></div>
+</sc-if>
+<div style="display: grid; gap: 10px">
+<div class="os nag" aria-hidden="true" style="font-size: 14px; font-weight: 600; color: #545d76"><span>Imię i nazwisko</span><span>Funkcja</span><span>Firma</span></div>
+<sc-for list="{{ wiersze }}" as="w" hint-placeholder-count="5">
+<div class="os" style="padding-bottom: 10px; border-bottom: 1px solid #d3d8e2">
+<input id="{{ w.id1 }}" type="text" aria-label="{{ w.e1 }}" placeholder="Imię i nazwisko" value="{{ w.imie }}" onChange="{{ w.zImie }}" onPaste="{{ w.wImie }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff; font-weight: 700">
+<input id="{{ w.id2 }}" type="text" aria-label="{{ w.e2 }}" placeholder="Funkcja" value="{{ w.funkcja }}" onChange="{{ w.zFunkcja }}" onPaste="{{ w.wFunkcja }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff">
+<input id="{{ w.id3 }}" type="text" aria-label="{{ w.e3 }}" placeholder="Firma" value="{{ w.firma }}" onChange="{{ w.zFirma }}" onPaste="{{ w.wFirma }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff">
+<div style="display: flex; justify-content: flex-end; gap: 4px">
+<button onClick="{{ w.wyzej }}" disabled="{{ w.pierwszy }}" aria-label="Przesuń wyżej" style="width: 40px; height: 44px; padding: 0; border: 0; border-radius: 4px; background: transparent; opacity: {{ w.mocW }}"><svg aria-hidden="true" viewBox="0 0 24 24" style="display: block; margin: auto; width: 20px; height: 20px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
+<button onClick="{{ w.nizej }}" disabled="{{ w.ostatni }}" aria-label="Przesuń niżej" style="width: 40px; height: 44px; padding: 0; border: 0; border-radius: 4px; background: transparent; opacity: {{ w.mocN }}"><svg aria-hidden="true" viewBox="0 0 24 24" style="display: block; margin: auto; width: 20px; height: 20px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></button>
+<button onClick="{{ w.usun }}" aria-label="Usuń osobę" style="width: 40px; height: 44px; padding: 0; border: 0; border-radius: 4px; background: transparent"><svg aria-hidden="true" viewBox="0 0 24 24" style="display: block; margin: auto; width: 20px; height: 20px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{ bezNazwisk }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #545d76">{{ bezNazwiskAgenda }}</p></sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<button onClick="{{ dodajOsobe }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">Dodaj osobę</button>
+<sc-if value="{{ wlasnaSesja }}"><button onClick="{{ usunSesje }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">Usuń sesję</button></sc-if>
+<sc-if value="{{ poprawiona }}" hint-placeholder-val="{{ false }}"><button onClick="{{ zeStrony }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">Przywróć listę ze strony</button></sc-if>
+</div>
+<p style="margin: 0; font-size: 14px; color: #545d76; max-width: 68ch">Możesz też skopiować trzy kolumny z Excela i wkleić je w pole z nazwiskiem. Zmiany od razu widać w Sterowaniu i na Stream Decku. Na antenie nic nie zmienia się samo: poprawione dane pokażesz tam przyciskiem „Podmień”.</p>
+</section>
+</sc-if>
+</main>
+</sc-if>
+<sc-if value="{{ glowne }}" hint-placeholder-val="{{ true }}">
+<main class="{{ klasa }}">
+
+<section style="grid-area: mon; display: grid; gap: 14px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 32px">
+<div style="display: flex; align-items: center; gap: 12px; min-width: 0">
+<span style="padding: 5px 12px; border-radius: 4px; background: {{ stanTlo }}; color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap">{{ stan }}</span>
+<span role="status" style="font-weight: 600; min-width: 0">{{ stanOpis }}</span>
+</div>
+<span style="font-size: 14px; color: #545d76">{{ podpisMonitora }}</span>
+</div>
+
+<div ref="{{ monitor }}" role="img" aria-label="{{ podpisMonitora }}" style="position: relative; justify-self: center; width: {{ monSzer }}; aspect-ratio: {{ monProp }}; overflow: hidden; background: #131722; box-shadow: 0 0 0 4px {{ stanRamka }}">
+<sc-if value="{{ kamera }}" hint-placeholder-val="{{ true }}">
+<svg aria-hidden="true" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<rect width="1920" height="1080" fill="#26314d"></rect>
+<rect x="150" y="90" width="1620" height="610" fill="#31406a"></rect>
+<rect x="190" y="130" width="1540" height="530" fill="#3c4e80"></rect>
+<path d="M190 660 L820 130 H1240 L560 660Z" fill="#48609a"></path>
+<rect y="760" width="1920" height="320" fill="#1a2238"></rect>
+<ellipse cx="960" cy="850" rx="820" ry="100" fill="#222c48"></ellipse>
+<g fill="#10151f">
+<path d="M520 820 V560 q0-60 60-60 h200 q60 0 60 60 V820Z" fill="#8b93a8"></path>
+<path d="M560 820 q-10-250 120-262 q130 12 120 262Z"></path><circle cx="680" cy="478" r="66" fill="#b98f77"></circle><path d="M612 470 q4-78 70-78 q66 0 68 78 q-30-36-68-36 t-70 36Z"></path>
+<path d="M1080 820 V560 q0-60 60-60 h200 q60 0 60 60 V820Z" fill="#8b93a8"></path>
+<path d="M1120 820 q-10-250 120-262 q130 12 120 262Z" fill="#2b2f45"></path><circle cx="1240" cy="478" r="66" fill="#caa088"></circle><path d="M1168 520 q-14-130 72-130 t74 130 q-14-10-20-62 q-60 0-104-22 q-2 60-22 84Z"></path>
+</g>
+</svg>
+</sc-if>
+<sc-if value="{{ szachownica }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: repeating-conic-gradient(#c9ced9 0 25%, #eceef2 0 50%) 0 0 / 40px 40px"></div>
+</sc-if>
+<div style="position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: scale({{ skala }})">
+<sc-if value="{{ naEkranie }}"><dc-import name="Ekran" st="{{ st }}" spokojnie="true"></dc-import></sc-if>
+<sc-if value="{{ naWizji }}"><dc-import name="Stream" st="{{ st }}"></dc-import></sc-if>
+</div>
+</div>
+
+<sc-if value="{{ panel }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; gap: 14px">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ klawisze }}" as="k" hint-placeholder-count="3">
+<button onClick="{{ k.klik }}" aria-pressed="{{ k.on }}" style="min-width: 0; min-height: 88px; padding: 12px 16px; border: 2px solid {{ k.ramka }}; border-radius: 6px; background: {{ k.kolor }}; color: {{ k.napis }}; text-align: left; display: grid; align-content: center; gap: 2px">
+<span style="font-size: 19px; font-weight: 800; line-height: 1.2">{{ k.tytul }}</span>
+<span style="font-size: 14px; font-weight: 600; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ k.stan }}</span>
+</button>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<button onClick="{{ schowajWszystko }}" disabled="{{ pusto }}" style="min-height: 48px; padding: 0 22px; border: 0; border-radius: 4px; background: #20273f; color: #fff; font-weight: 700; opacity: {{ schowajMoc }}">Schowaj ze streamu</button>
+<div style="display: flex; align-items: center; gap: 10px">
+<label for="auto" style="font-weight: 600">Chowaj belkę po</label>
+<select id="auto" value="{{ auto }}" onChange="{{ zmienAuto }}" style="min-height: 44px; padding: 0 10px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff">
+<option value="0">nie chowaj</option>
+<option value="5">5 s</option>
+<option value="8">8 s</option>
+<option value="12">12 s</option>
+<option value="20">20 s</option>
+</select>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<label for="tlo" style="font-weight: 600">Tło podglądu</label>
+<select id="tlo" value="{{ tlo }}" onChange="{{ zmienTlo }}" style="min-height: 44px; padding: 0 10px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff">
+<option value="kamera">scena</option>
+<option value="alfa">przezroczyste</option>
+</select>
+</div>
+</div>
+</div>
+</sc-if>
+</section>
+
+<sc-if value="{{ panel }}" hint-placeholder-val="{{ true }}">
+<section style="grid-area: lud; min-width: 0; align-self: start; background: #fff; border: 1px solid #d3d8e2">
+<div style="padding: 18px 20px; display: grid; gap: 8px; border-bottom: 1px solid #d3d8e2">
+<label for="sesja" style="font-weight: 600">Sesja z agendy</label>
+<select id="sesja" disabled="{{ brakSesji }}" value="{{ wybrana }}" onChange="{{ zmienSesje }}" style="width: 100%; min-height: 48px; padding: 0 10px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff; font-weight: 600; text-overflow: ellipsis">
+<sc-for list="{{ sesje }}" as="s"><option value="{{ s.key }}">{{ s.opis }}</option></sc-for>
+</select>
+
+</div>
+
+<h2 style="margin: 0; padding: 14px 20px 10px; font-size: 17px; font-weight: 700">Paneliści</h2>
+<sc-if value="{{ bezNazwisk }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 4px 20px 18px; display: grid; gap: 12px"><p style="margin: 0; color: #545d76">{{ bezNazwiskTekst }}</p><button onClick="{{ doAgendy }}" style="justify-self: start; min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">Otwórz agendę</button></div>
+</sc-if>
+<ul style="margin: 0; padding: 0; list-style: none">
+<sc-for list="{{ ludzie }}" as="p" hint-placeholder-count="5">
+<li style="display: flex; align-items: center; gap: 14px; padding: 12px 20px; border-top: 1px solid #d3d8e2; background: {{ p.tlo }}">
+<div style="flex: 1; min-width: 0; display: grid; gap: 1px">
+<span style="font-weight: 700; overflow-wrap: anywhere">{{ p.imie }}</span>
+<span style="font-size: 14px; color: #545d76">{{ p.funkcja }}</span>
+<span style="font-size: 14px; color: #545d76">{{ p.firma }}</span>
+</div>
+<button onClick="{{ p.klik }}" aria-label="{{ p.etykieta }}" style="flex: none; width: 104px; min-height: 48px; border: 0; border-radius: 4px; background: {{ p.kolor }}; color: {{ p.napis }}; font-weight: 700">{{ p.przycisk }}</button>
+</li>
+</sc-for>
+</ul>
+
+<div style="padding: 16px 20px 20px; border-top: 1px solid #d3d8e2; display: grid; gap: 12px">
+<sc-if value="{{ formularzZamkniety }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ otworzFormularz }}" style="justify-self: start; min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">Osoba spoza listy</button>
+</sc-if>
+<sc-if value="{{ formularz }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; gap: 12px">
+<div style="display: grid; gap: 4px"><label for="f1" style="font-size: 14px; font-weight: 600">Imię i nazwisko</label><input id="f1" type="text" value="{{ r.imie }}" onChange="{{ wpiszImie }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px"></div>
+<div style="display: grid; gap: 4px"><label for="f2" style="font-size: 14px; font-weight: 600">Funkcja</label><input id="f2" type="text" value="{{ r.funkcja }}" onChange="{{ wpiszFunkcje }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px"></div>
+<div style="display: grid; gap: 4px"><label for="f3" style="font-size: 14px; font-weight: 600">Firma</label><input id="f3" type="text" value="{{ r.firma }}" onChange="{{ wpiszFirme }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px"></div>
+<div style="display: flex; gap: 12px">
+<button onClick="{{ pokazReczna }}" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 4px; background: #bc9663; color: #161b2e; font-weight: 700">Pokaż</button>
+<button onClick="{{ zamknijFormularz }}" style="min-height: 48px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">Zamknij</button>
+</div>
+</div>
+</sc-if>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ panel }}" hint-placeholder-val="{{ true }}">
+<section style="grid-area: par; min-width: 0; padding: 18px 20px 20px; background: #fff; border: 1px solid #d3d8e2; display: grid; gap: 14px">
+<div>
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Partner sesji</h2>
+<p style="margin: 2px 0 0; font-size: 14px; color: #545d76">{{ partnerOpis }}</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; min-height: 44px">
+<label style="display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer"><input id="kilka" type="checkbox" checked="{{ kilka }}" onChange="{{ zKilka }}" style="flex: none; width: 22px; height: 22px; margin: 0; accent-color: #20273f; cursor: pointer">Kilka logotypów naraz</label>
+<sc-if value="{{ kilka }}"><div style="display: flex; align-items: center; gap: 10px"><label for="co-ile" style="font-weight: 600">Zmiana co</label><input id="co-ile" type="number" inputmode="numeric" min="2" max="3600" value="{{ coIle }}" onZatwierdz="{{ zCoIle }}" style="box-sizing: border-box; width: 88px; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff; font-weight: 700"><span style="font-weight: 600">s</span></div></sc-if>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 12px">
+<sc-for list="{{ partnerzy }}" as="p" hint-placeholder-count="3">
+<button onClick="{{ p.klik }}" aria-pressed="{{ p.wybrany }}" aria-label="{{ p.nazwa }}" style="position: relative; min-width: 0; height: 84px; padding: 10px 14px 10px {{ p.lewo }}px; border: {{ p.ramka }}; border-radius: 6px; background: #fff; display: grid; place-items: center">
+<img src="{{ p.plik }}" alt="" style="display: block; max-width: 100%; height: 52px; object-fit: contain">
+<sc-if value="{{ p.nr }}"><span aria-hidden="true" style="position: absolute; left: 6px; top: 6px; min-width: 24px; height: 24px; border-radius: 4px; background: #20273f; color: #fff; font-size: 14px; font-weight: 700; line-height: 24px; text-align: center">{{ p.nr }}</span></sc-if>
+</button>
+</sc-for>
+<label for="plik" style="position: relative; height: 84px; box-sizing: border-box; border: 2px dashed #8791aa; border-radius: 6px; display: grid; place-items: center; font-weight: 600; cursor: pointer">Dodaj logo<input id="plik" type="file" multiple accept="image/*" onChange="{{ dodajLogo }}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer"></label>
+</div>
+<sc-if value="{{ jestPartner }}"><div style="display: flex; flex-wrap: wrap; gap: 12px"><button onClick="{{ odepnijPartnera }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">Sesja bez partnera</button><button onClick="{{ usunPartnera }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">{{ usunLogoTekst }}</button></div></sc-if>
+
+</section>
+</sc-if>
+
+<sc-if value="{{ panel }}">
+<section style="grid-area: wyd; min-width: 0; padding: 18px 20px 20px; background: #fff; border: 1px solid #d3d8e2; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px">
+<div>
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Partnerzy wydarzenia</h2>
+<p style="margin: 2px 0 0; font-size: 14px; color: #545d76">Te same logotypy pokazuje płytka w prawym dolnym rogu i pasek na dole streamu. Grupa bez logotypów jest pomijana.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px"><div style="display: flex; align-items: center; gap: 10px"><label for="co-ile-w" style="font-weight: 600">Płytka: logo co</label><input id="co-ile-w" type="number" inputmode="numeric" min="2" max="3600" value="{{ coIleK }}" onZatwierdz="{{ zCoIleK }}" style="box-sizing: border-box; width: 88px; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff; font-weight: 700"><span style="font-weight: 600">s</span></div><div style="display: flex; align-items: center; gap: 10px"><label for="co-ile-p" style="font-weight: 600">Pasek: kategoria co</label><input id="co-ile-p" type="number" inputmode="numeric" min="2" max="3600" value="{{ coIleW }}" onZatwierdz="{{ zCoIleW }}" style="box-sizing: border-box; width: 88px; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff; font-weight: 700"><span style="font-weight: 600">s</span></div><span role="status" style="font-size: 14px; color: #545d76">{{ ilePasek }}</span></div>
+<div role="group" aria-label="Grupa partnerów" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 8px"><sc-for list="{{ grupyW }}" as="g"><button onClick="{{ g.klik }}" aria-pressed="{{ g.on }}" style="min-width: 0; min-height: 60px; padding: 8px 12px; border: 1px solid {{ g.ramka }}; border-radius: 4px; background: {{ g.tlo }}; color: {{ g.kol }}; text-align: left; display: grid; align-content: center; gap: 1px"><span style="font-size: 14px; font-weight: 800; line-height: 1.2">{{ g.napis }}</span><span style="font-size: 14px; font-weight: 600">{{ g.ile }}</span></button></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 12px">
+<sc-for list="{{ logaW }}" as="p">
+<button onClick="{{ p.klik }}" aria-pressed="{{ p.wybrany }}" aria-label="{{ p.etykieta }}" style="position: relative; min-width: 0; height: 84px; padding: 10px 14px 10px 38px; border: {{ p.ramka }}; border-radius: 6px; background: #fff; display: grid; place-items: center">
+<img src="{{ p.plik }}" alt="" style="display: block; max-width: 100%; height: 52px; object-fit: contain">
+<sc-if value="{{ p.nr }}"><span aria-hidden="true" style="position: absolute; left: 6px; top: 6px; min-width: 24px; height: 24px; border-radius: 4px; background: #20273f; color: #fff; font-size: 14px; font-weight: 700; line-height: 24px; text-align: center">{{ p.nr }}</span></sc-if>
+</button>
+</sc-for>
+<label for="plik-w" style="position: relative; height: 84px; box-sizing: border-box; border: 2px dashed #8791aa; border-radius: 6px; display: grid; place-items: center; font-weight: 600; cursor: pointer">Dodaj logotypy<input id="plik-w" type="file" multiple accept="image/*" onChange="{{ dodajLogoW }}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer"></label>
+</div>
+<p style="margin: 0; font-size: 14px; color: #545d76">Kliknij logo, żeby dodać je do zaznaczonej grupy albo z niej usunąć. Numer to kolejność.</p>
+<sc-if value="{{ akcjeW }}"><div style="display: flex; flex-wrap: wrap; gap: 12px"><sc-if value="{{ jestWGrupie }}"><button onClick="{{ wyczyscGrupe }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">Wyczyść tę grupę</button></sc-if><sc-if value="{{ nieuzywaneTekst }}"><button onClick="{{ usunNieuzywane }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">{{ nieuzywaneTekst }}</button></sc-if></div></sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{ panel }}">
+<section style="grid-area: dio; min-width: 0; padding: 18px 20px 20px; background: #fff; border: 1px solid #d3d8e2; border-left: 5px solid #1d6fa5; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px"><h2 style="margin: 0; font-size: 17px; font-weight: 700">Dioda</h2><button onClick="{{ doEkranu }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">Ustawienia diody</button></div>
+<sc-if value="{{ bezDiody }}"><p style="margin: 0; color: #545d76">Drugi ekran jest wyłączony. Włączysz go w ustawieniach diody, tam też wybierzesz rozmiar oraz NDI albo Spout.</p></sc-if>
+<sc-if value="{{ jestDioda }}">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px">
+<div role="img" aria-label="Mały podgląd diody" style="position: relative; flex: none; max-width: 100%; width: {{ miniSzer }}; aspect-ratio: {{ miniProp }}; overflow: hidden; background: {{ miniTlo }}"><div style="position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: scale({{ miniSkala }})"><dc-import name="Ekran" st="{{ st }}" spokojnie="true"></dc-import></div></div>
+<div style="flex: 1 1 260px; min-width: 0; display: grid; gap: 12px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 12px"><sc-for list="{{ dioda }}" as="d"><button onClick="{{ d.klik }}" aria-pressed="{{ d.on }}" aria-label="{{ d.etykieta }}" style="min-width: 0; min-height: 76px; padding: 10px 14px; border: 2px solid {{ d.ramka }}; border-radius: 6px; background: {{ d.tlo }}; color: {{ d.kol }}; text-align: left; display: grid; align-content: center; gap: 2px"><span style="font-size: 17px; font-weight: 800; line-height: 1.2">{{ d.tytul }}</span><span style="font-size: 14px; font-weight: 600; line-height: 1.3">{{ d.stan }}</span></button></sc-for></div>
+<button onClick="{{ schowajDiode }}" disabled="{{ diodaPusta }}" style="justify-self: start; min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">Schowaj wszystko z diody</button>
+</div>
+</div>
+</sc-if>
+</section>
+</sc-if>
+<sc-if value="{{ panel }}" hint-placeholder-val="{{ true }}">
+<section style="grid-area: gra; min-width: 0; display: grid; gap: 14px; align-content: start">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Pozostałe grafiki na streamie</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(164px, 100%), 1fr)); gap: 14px">
+<sc-for list="{{ grafiki }}" as="g" hint-placeholder-count="3">
+<div style="display: grid; grid-template-rows: auto auto 1fr auto; gap: 8px; padding: 16px; background: #fff; border: 1px solid {{ g.ramka }}">
+<div aria-hidden="true" style="position: relative; width: 96px; height: 54px; background: #3c4e80; outline: 1px solid #a9b1c2"><div style="position: absolute; background: #fff; box-shadow: inset 3px 0 0 #d21732; {{ g.miejsce }}"></div></div>
+<h3 style="margin: 4px 0 0; font-size: 16px; font-weight: 700">{{ g.tytul }}</h3>
+<p style="margin: 0; font-size: 14px; color: #545d76">{{ g.opis }}</p>
+<button onClick="{{ g.klik }}" aria-label="{{ g.etykieta }}" style="min-height: 48px; margin-top: 4px; border: 0; border-radius: 4px; background: {{ g.kolor }}; color: {{ g.napis }}; font-weight: 700">{{ g.przycisk }}</button>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<section style="grid-area: roz; min-width: 0; align-self: start; padding: 18px 20px 20px; background: #fff; border: 1px solid #d3d8e2; display: grid; gap: 16px">
+<div><h2 style="margin: 0; font-size: 17px; font-weight: 700">{{ polozenieTytul }}</h2>
+<p style="margin: 2px 0 0; font-size: 14px; color: #545d76">Plus to wyżej i w prawo, minus to niżej i w lewo. Liczbę możesz też wpisać.</p></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="font-weight: 600; margin-right: 6px">Rozmiar wszystkich grafik</span><button onClick="{{ mniejWszystko }}" aria-label="Zmniejsz wszystkie grafiki o 5%" style="min-height: 44px; min-width: 72px; padding: 0 14px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 700">−5%</button><button onClick="{{ wiecejWszystko }}" aria-label="Powiększ wszystkie grafiki o 5%" style="min-height: 44px; min-width: 72px; padding: 0 14px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 700">+5%</button></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 20px 32px">
+<sc-for list="{{ grupy }}" as="g" hint-placeholder-count="2">
+<div style="display: grid; gap: 12px; align-content: start">
+<h3 style="margin: 0; font-size: 16px; font-weight: 700">{{ g.tytul }}</h3>
+<sc-for list="{{ g.suwaki }}" as="w" hint-placeholder-count="3">
+<div style="display: grid; gap: 2px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px"><label for="{{ w.id }}" style="font-weight: 600">{{ w.nazwa }}</label><span style="display: flex; align-items: center; gap: 6px; color: #545d76"><input type="number" aria-label="{{ g.tytul }}: {{ w.nazwa }}" min="{{ w.min }}" max="{{ w.max }}" value="{{ w.wart }}" onZatwierdz="{{ w.zmien }}" style="box-sizing: border-box; width: 78px; min-height: 36px; padding: 0 8px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff; color: #20273f; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums"><span style="width: 18px">{{ w.jedn }}</span></span></div>
+<input id="{{ w.id }}" type="range" min="{{ w.min }}" max="{{ w.max }}" step="{{ w.krok }}" value="{{ w.wart }}" onChange="{{ w.zmien }}" style="width: 100%; height: 32px; margin: 0; accent-color: #20273f; cursor: pointer">
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<button onClick="{{ domyslne }}" style="justify-self: start; min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">Przywróć domyślne</button>
+</section>
+
+<sc-if value="{{ deck }}" hint-placeholder-val="{{ false }}">
+<section aria-label="Stream Deck + XL" style="grid-area: dek; min-width: 0; align-self: start; display: grid; gap: 12px">
+<div role="group" aria-label="Kto obsługuje Stream Deck" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="font-weight: 600; margin-right: 6px">Stream Deck obsługuje</span><button onClick="{{ doPaneluSD }}" aria-pressed="{{ przezPanel }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: {{ tloPrzezP }}; color: {{ kolPrzezP }}; font-weight: 600">ten panel</button><button onClick="{{ doCompanion }}" aria-pressed="{{ przezComp }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: {{ tloPrzezC }}; color: {{ kolPrzezC }}; font-weight: 600">Bitfocus Companion</button></div>
+<sc-if value="{{ przezComp }}"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; min-height: 48px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: {{ compKropka }}"></span><div role="status" style="flex: 1 1 260px; min-width: 0"><strong style="font-weight: 700">{{ compStan }}</strong><br><span style="font-size: 14px; color: #545d76">{{ compOpis }}</span></div></div></sc-if>
+<sc-if value="{{ przezPanel }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; min-height: 48px">
+<span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: {{ sdKropka }}"></span>
+<div role="status" style="flex: 1 1 260px; min-width: 0"><strong style="font-weight: 700">{{ sdStan }}</strong><br><span style="font-size: 14px; color: #545d76">{{ sdOpis }}</span></div>
+<button onClick="{{ sdPolacz }}" disabled="{{ sdBrak }}" style="flex: none; min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: {{ sdTlo }}; color: {{ sdKolor }}; font-weight: 700">{{ sdPrzycisk }}</button>
+</div>
+</sc-if>
+<div style="overflow-x: auto; opacity: {{ sdMoc }}">
+<div style="min-width: 800px; box-sizing: border-box; padding: 26px 26px 22px; border-radius: 26px; background: #15171c; color: #fff; display: grid; gap: 16px">
+<div style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 9px">
+<sc-for list="{{ przyciski }}" as="k" hint-placeholder-count="36">
+<button onClick="{{ k.klik }}" aria-label="{{ k.etykieta }}" style="min-width: 0; aspect-ratio: 1; padding: 4px 3px; border: 1px solid #343841; border-radius: 10px; overflow: hidden; background: {{ k.tlo }}; color: {{ k.kolor }}; display: grid; place-content: center; justify-items: center; gap: 5px; font-size: {{ k.px }}px; line-height: 1.18; font-weight: 700; text-align: center">
+<sc-if value="{{ k.mini }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: relative; display: block; width: 40px; height: 23px; background: #5a6fa8"><span style="position: absolute; background: #fff; {{ k.mini }}"></span></span></sc-if>
+<sc-if value="{{ k.plik }}" hint-placeholder-val="{{ false }}"><img src="{{ k.plik }}" alt="" style="display: block; width: 60px; height: 42px; object-fit: contain"></sc-if>
+<span style="max-width: 100%; overflow-wrap: anywhere">{{ k.tytul }}</span>
+<sc-if value="{{ k.pod }}" hint-placeholder-val="{{ false }}"><span style="font-weight: 600; opacity: 0.86">{{ k.pod }}</span></sc-if>
+<sc-if value="{{ k.opis }}"><span style="font-size: 10px; line-height: 1.2; font-weight: 600; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden">{{ k.opis }}</span></sc-if>
+</button>
+</sc-for>
+</div>
+<div onClick="{{ innyZestaw }}" style="cursor: pointer; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); background: #000; border: 1px solid #343841; border-radius: 8px">
+<sc-for list="{{ pokretla }}" as="d" hint-placeholder-count="6">
+<div style="min-width: 0; height: 66px; box-sizing: border-box; padding: 8px; border-left: {{ d.kreska }}; display: grid; align-content: center; gap: 3px">
+<span style="font-size: 13px; line-height: 1.2; font-weight: 600; color: #b9c1d6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ d.nazwa }}</span>
+<span style="font-size: 16px; line-height: 1.2; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ d.wart }}</span>
+<span aria-hidden="true" style="display: block; height: 4px; background: #343841"><span style="display: block; height: 4px; width: {{ d.proc }}%; background: #d21732"></span></span>
+</div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr))">
+<sc-for list="{{ pokretla }}" as="d" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; justify-content: center">
+<button onPointerDown="{{ d.lewoStart }}" onPointerUp="{{ stop }}" onPointerLeave="{{ stop }}" onPointerCancel="{{ stop }}" onClick="{{ d.lewo }}" aria-label="{{ d.mniej }}" style="flex: none; width: 32px; height: 64px; padding: 0; border: 0; background: transparent; color: #fff; touch-action: manipulation"><svg aria-hidden="true" viewBox="0 0 24 24" style="display: block; margin: auto; width: 24px; height: 24px" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button onClick="{{ d.wcisnij }}" aria-label="{{ d.opisWcisk }}" style="flex: none; width: 60px; height: 60px; padding: 0; border: 3px solid #3d424d; border-radius: 50%; background: #23262e; transform: rotate({{ d.kat }}deg)"><span aria-hidden="true" style="display: block; width: 4px; height: 15px; margin: 4px auto auto; background: #fff; transform: translateY(-14px)"></span></button>
+<button onPointerDown="{{ d.prawoStart }}" onPointerUp="{{ stop }}" onPointerLeave="{{ stop }}" onPointerCancel="{{ stop }}" onClick="{{ d.prawo }}" aria-label="{{ d.wiecej }}" style="flex: none; width: 32px; height: 64px; padding: 0; border: 0; background: transparent; color: #fff; touch-action: manipulation"><svg aria-hidden="true" viewBox="0 0 24 24" style="display: block; margin: auto; width: 24px; height: 24px" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+<div role="group" aria-label="Co ustawiają pokrętła" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="font-weight: 600; margin-right: 6px">Pokrętła ustawiają</span><sc-for list="{{ zestawy }}" as="z"><button onClick="{{ z.klik }}" aria-pressed="{{ z.on }}" style="min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: {{ z.tlo }}; color: {{ z.kol }}; font-weight: 600">{{ z.nazwa }}</button></sc-for></div>
+<p style="margin: 0; font-size: 14px; color: #545d76">Pokrętła to zawsze te same grafiki: belka, partner, tytuł, lista, płytka i pasek. Dotknij paska nad nimi, żeby przejść z rozmiaru na wysokość i w bok. Wciśnięcie pokrętła przywraca wartość domyślną. Lewy dolny róg przełącza strony. Czerwony klawisz to grafika na streamie, niebieski na diodzie.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{ ekran }}">
+<div style="grid-area: ust; min-width: 0; align-self: start; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px">
+<section style="padding: 18px 20px 20px; background: #fff; border: 1px solid #d3d8e2; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px"><div style="flex: 1 1 200px"><h2 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 800; letter-spacing: -0.01em">Dioda (drugi ekran)</h2><p role="status" style="margin: 4px 0 0; font-size: 14px; color: #545d76">{{ ekOpis }}</p></div><button onClick="{{ ekWl }}" aria-pressed="{{ ekJest }}" style="min-height: 48px; padding: 0 20px; border: 1px solid #20273f; border-radius: 4px; background: {{ ekTlo }}; color: #161b2e; font-weight: 700">{{ ekPrzycisk }}</button></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: 12px">
+<div style="display: grid; gap: 4px"><label for="e-w" style="font-size: 14px; font-weight: 600">Szerokość (px)</label><input id="e-w" type="number" inputmode="numeric" min="16" max="8192" value="{{ ek.w }}" onZatwierdz="{{ zW }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff; font-weight: 700"></div>
+<div style="display: grid; gap: 4px"><label for="e-h" style="font-size: 14px; font-weight: 600">Wysokość (px)</label><input id="e-h" type="number" inputmode="numeric" min="16" max="8192" value="{{ ek.h }}" onZatwierdz="{{ zH }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff; font-weight: 700"></div>
+<div style="display: grid; gap: 4px"><label for="e-t" style="font-size: 14px; font-weight: 600">Klatki na sekundę</label><select id="e-t" value="{{ ek.tempo }}" onChange="{{ zTempo }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff"><option value="25">25</option><option value="29.97">29,97</option><option value="30">30</option><option value="50">50</option><option value="59.94">59,94</option><option value="60">60</option></select></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ rozmiary }}" as="z"><button onClick="{{ z.klik }}" aria-pressed="{{ z.on }}" style="min-height: 40px; padding: 0 14px; border: 1px solid #20273f; border-radius: 4px; background: {{ z.tlo }}; color: {{ z.kol }}; font-weight: 600; font-variant-numeric: tabular-nums">{{ z.opis }}</button></sc-for></div>
+</section>
+
+<section style="padding: 18px 20px 20px; background: #fff; border: 1px solid #d3d8e2; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Gdzie wysyłać</h2>
+<sc-for list="{{ wyjsciaE }}" as="w">
+<div style="display: flex; align-items: center; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid #d3d8e2"><div style="flex: 1; min-width: 0"><strong style="font-weight: 700">{{ w.tytul }}</strong><p role="status" style="margin: 2px 0 0; font-size: 14px; color: {{ w.kolor }}">{{ w.opis }}</p><sc-if value="{{ w.brak }}"><a href="http://ndi.link/NDIRedistV6" target="_blank" rel="noreferrer" style="font-size: 14px; font-weight: 600">Pobierz NDI Runtime</a></sc-if></div><button onClick="{{ w.klik }}" aria-pressed="{{ w.on }}" aria-label="{{ w.etykieta }}" style="flex: none; width: 96px; min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">{{ w.przycisk }}</button></div>
+</sc-for>
+<div style="display: grid; gap: 4px"><label for="e-n" style="font-size: 14px; font-weight: 600">Nazwa źródła w NDI i Spout</label><input id="e-n" type="text" maxlength="60" value="{{ ek.nazwa }}" onZatwierdz="{{ zNazwa }}" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff"></div>
+<div style="padding-top: 14px; border-top: 1px solid #d3d8e2; display: grid; gap: 8px"><strong style="font-weight: 700">Monitor podłączony do tego komputera</strong>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><button onClick="{{ otworzOkno }}" disabled="{{ oknoBrak }}" style="flex: none; min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">Otwórz okno</button><select aria-label="Jak wypełnić monitor" value="{{ ek.okno }}" onChange="{{ zOkno }}" style="flex: 1 1 200px; min-width: 0; min-height: 44px; padding: 0 10px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff"><option value="dopasuj">dopasuj do monitora</option><option value="piksele">piksel w piksel, od lewego górnego rogu</option></select></div>
+<p style="margin: 0; font-size: 14px; color: #545d76">Otworzy się na drugim monitorze. Dwuklik w oknie włącza pełny ekran. {{ oknoOpis }}</p></div>
+<div style="padding-top: 14px; border-top: 1px solid #d3d8e2; display: grid; gap: 4px"><label for="e-a" style="font-size: 14px; font-weight: 600">Adres dla vMix (Add Input, Web Browser, rozmiar {{ tloOpis }})</label><div style="display: flex; flex-wrap: wrap; gap: 12px"><input id="e-a" type="text" readonly value="{{ adres2 }}" style="flex: 1 1 220px; box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 1px solid #a9b1c2; border-radius: 4px; background: #f7f8fa"><button onClick="{{ kopiuj2 }}" style="flex: none; min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">{{ kopiuj2Tekst }}</button></div></div>
+</section>
+
+<section style="padding: 18px 20px 20px; background: #fff; border: 1px solid #d3d8e2; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Grafiki na diodzie</h2>
+<p style="margin: -8px 0 0; font-size: 14px; color: #545d76">Zaznacz te, których chcesz używać. Włączasz je osobno, niezależnie od streamu.</p>
+<sc-for list="{{ wyborDiody }}" as="c"><div style="display: flex; align-items: center; gap: 12px; min-height: 44px"><input id="{{ c.id }}" type="checkbox" checked="{{ c.ma }}" onChange="{{ c.uzyj }}" style="flex: none; width: 22px; height: 22px; margin: 0; accent-color: #20273f; cursor: pointer"><label for="{{ c.id }}" style="flex: 1; min-width: 0; cursor: pointer"><span style="font-weight: 600">{{ c.tytul }}</span><sc-if value="{{ c.ma }}"><span style="display: block; font-size: 14px; color: #545d76">{{ c.stan }}</span></sc-if></label><sc-if value="{{ c.ma }}"><button onClick="{{ c.klik }}" aria-pressed="{{ c.on }}" aria-label="{{ c.etykieta }}" style="flex: none; width: 104px; min-height: 44px; border: 0; border-radius: 4px; background: {{ c.tlo }}; color: {{ c.kol }}; font-weight: 700">{{ c.przycisk }}</button></sc-if></div></sc-for>
+<button onClick="{{ schowajDiode }}" disabled="{{ diodaPusta }}" style="justify-self: start; min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">Schowaj wszystko z diody</button>
+<div style="padding-top: 14px; border-top: 1px solid #d3d8e2; display: flex; align-items: center; justify-content: space-between; gap: 16px"><label for="e-tlo" style="font-weight: 600">Tło</label><select id="e-tlo" value="{{ ek.tlo.rodzaj }}" onChange="{{ zTlo }}" style="flex: none; width: 190px; min-height: 44px; padding: 0 10px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff"><option value="alfa">przezroczyste</option><option value="kolor">jednolity kolor</option><option value="obraz">obraz</option></select></div>
+<sc-if value="{{ tloKolor }}"><div style="display: flex; align-items: center; justify-content: space-between; gap: 16px"><label for="e-k" style="font-weight: 600">Kolor tła</label><input id="e-k" type="color" value="{{ ek.tlo.kolor }}" onChange="{{ zKolor }}" style="flex: none; width: 190px; height: 44px; padding: 4px; border: 1px solid #a9b1c2; border-radius: 4px; background: #fff"></div></sc-if>
+<sc-if value="{{ tloObraz }}"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px"><label for="e-o" style="position: relative; box-sizing: border-box; display: inline-grid; place-items: center; cursor: pointer; min-height: 44px; padding: 0 16px; border: 1px solid #20273f; border-radius: 4px; background: #fff; font-weight: 600">Wgraj obraz<input id="e-o" type="file" accept="image/*" onChange="{{ tloE }}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer"></label><p style="flex: 1 1 200px; margin: 0; font-size: 14px; color: #545d76">{{ tloNazwa }} Najlepiej {{ tloOpis }} px, JPG albo PNG.</p></div></sc-if>
+</section>
+<p style="margin: 0; font-size: 13px; color: #545d76">NDI® to zastrzeżony znak towarowy Vizrt NDI AB, <a href="https://ndi.video" target="_blank" rel="noreferrer">ndi.video</a></p>
+</div>
+</sc-if>
+
+</main>
+</sc-if>
+</div>
