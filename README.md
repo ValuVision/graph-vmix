@@ -4,7 +4,7 @@ Grafiki na wizję dla Leaders Forum: logo, belka, partner sesji, tytuł, lista p
 
 ## Pobranie
 
-Najnowszy ZIP jest w zakładce [Releases](https://github.com/ValuVision/graph-vmix/releases/latest). Rozpakuj go i uruchom `Program/Grafika vMix.exe`. Instrukcja jest obok, w pliku `CZYTAJ NAJPIERW.txt`.
+Najnowsza wersja: [Grafika-vMix.zip](https://github.com/ValuVision/graph-vmix/raw/main/pobierz/Grafika-vMix.zip). Rozpakuj plik i uruchom `Program/Grafika vMix.exe`. Instrukcja jest obok, w pliku `CZYTAJ NAJPIERW.txt`.
 
 ## Aktualizacje
 
@@ -21,6 +21,7 @@ Repozytorium musi być publiczne. Prywatnego program nie odczyta.
 | `companion-module` | moduł i gotowa strona dla Bitfocus Companion |
 | `instrukcja` | teksty instrukcji dołączane do programu |
 | `wydanie` | pliki bieżącej wersji, z których program się aktualizuje |
+| `pobierz` | ta sama wersja w jednym pliku ZIP |
 
 ## Nowe wydanie
 
@@ -29,13 +30,6 @@ Potrzebne: Node.js 22, Go 1.24 lub nowsze, `zip`.
 1. Zmień numer wersji w `serwer/main.go`, `package.json` i `exe.mjs`.
 2. Przy pierwszym budowaniu: `npm ci` tutaj i w `companion-module`.
 3. `node wydaj.mjs "Co się zmieniło" "Co jeszcze"`
-4. Zapisz zmiany i wypchnij najpierw tag, potem gałąź:
+4. `git push origin main`
 
-```sh
-git add -A && git commit -m "Wersja 1.6.1" && git tag v1.6.1
-git push origin v1.6.1 && git push origin main
-```
-
-5. Dodaj `budowa/Grafika-vMix.zip` do wydania w zakładce Releases.
-
-Tag musi być pierwszy, bo programy pobierają pliki spod adresu z numerem wersji.
+`wydaj.mjs` buduje program i robi dwa commity: najpierw pliki, potem `wydanie/wersja.json` z adresami przypiętymi do pierwszego commita. Dlatego wypychaj oba naraz i nie zmieniaj później historii gałęzi. Programy zobaczą nową wersję po kilku minutach.

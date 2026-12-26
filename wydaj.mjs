@@ -24,8 +24,15 @@ uruchom('node', ['strona.mjs', path.join(C, 'Grafika vMix - strona Stream Deck X
 for (const [z, d] of [['CZYTAJ NAJPIERW.txt', P], ['CZYTAJ - COMPANION.txt', C]]) fs.writeFileSync(path.join(d, z), '\ufeff' + fs.readFileSync(w('instrukcja', z), 'utf8').replace(/\r?\n/g, '\r\n'));
 
 const W = w('wydanie'); fs.rmSync(W, { recursive: true, force: true }); fs.cpSync(P, W, { recursive: true });
+const Z = w('pobierz'); fs.rmSync(Z, { recursive: true, force: true }); fs.mkdirSync(Z);
+uruchom('zip', ['-q', '-r', '-9', path.join(Z, 'Grafika-vMix.zip'), 'Grafika vMix'], B);
+
+// Najpierw commit z plikami, potem wersja.json z adresami przypiętymi do tego commita: pod takim adresem plik nigdy się nie zmieni.
+const git = (...a) => execFileSync('git', a, { cwd: tu, encoding: 'utf8' }).trim();
+git('add', '-A'); git('commit', '-m', 'Wersja ' + wersja + ': program i kod');
+const commit = git('rev-parse', 'HEAD'), adres = 'https://raw.githubusercontent.com/ValuVision/graph-vmix/' + commit + '/wydanie/';
 const pliki = fs.readdirSync(W, { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).map((f) => path.relative(W, path.join(f.parentPath, f.name)).split(path.sep).join('/')).sort((a, b) => (b.endsWith('.exe') - a.endsWith('.exe')) || (a < b ? -1 : 1));
-const opis = { wersja, data: new Date().toISOString().slice(0, 10), zmiany, pliki: pliki.map((n) => { const b = fs.readFileSync(path.join(W, n)); return { nazwa: n, adres: 'https://raw.githubusercontent.com/ValuVision/graph-vmix/v' + wersja + '/wydanie/' + n.split('/').map(encodeURIComponent).join('/'), sha256: createHash('sha256').update(b).digest('hex'), rozmiar: b.length, ...(n === 'Grafika vMix.exe' ? { program: true } : {}) }; }) };
+const opis = { wersja, data: new Date().toISOString().slice(0, 10), zmiany, pliki: pliki.map((n) => { const b = fs.readFileSync(path.join(W, n)); return { nazwa: n, adres: adres + n.split('/').map(encodeURIComponent).join('/'), sha256: createHash('sha256').update(b).digest('hex'), rozmiar: b.length, ...(n === 'Grafika vMix.exe' ? { program: true } : {}) }; }) };
 fs.writeFileSync(path.join(W, 'wersja.json'), JSON.stringify(opis, null, 2) + '\n');
-uruchom('zip', ['-q', '-r', '-9', path.join(B, 'Grafika-vMix.zip'), 'Grafika vMix'], B);
-console.log('Wydanie ' + wersja + ' gotowe: ' + pliki.length + ' plików, ZIP ' + Math.round(fs.statSync(path.join(B, 'Grafika-vMix.zip')).size / 1024) + ' KB');
+git('add', '-A'); git('commit', '-m', 'Wersja ' + wersja + ': opis aktualizacji');
+console.log('Wydanie ' + wersja + ' gotowe: ' + pliki.length + ' plików, ZIP ' + Math.round(fs.statSync(path.join(Z, 'Grafika-vMix.zip')).size / 1024) + ' KB. Zostało: git push origin main');
