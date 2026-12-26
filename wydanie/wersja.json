@@ -1,0 +1,49 @@
+{
+  "wersja": "1.6.0",
+  "data": "2026-12-26",
+  "zmiany": [
+    "Rozmiar, wysokość i położenie w bok działają w obie strony: logo i belka mogą stać niżej niż domyślnie. Liczby można też wpisać.",
+    "Sześć pokręteł to zawsze belka, partner, tytuł, lista, płytka i pasek. Dotknięcie paska nad nimi wybiera rozmiar, wysokość albo położenie w bok.",
+    "Pasek partnerów ma regulację rozmiaru i wysokości, a przyciski „Wszystko” zmieniają rozmiar wszystkich grafik naraz.",
+    "Program sam sprawdza i pobiera aktualizacje. Instalujesz je jednym kliknięciem i możesz wrócić do poprzedniej wersji."
+  ],
+  "pliki": [
+    {
+      "nazwa": "Grafika vMix.exe",
+      "adres": "https://raw.githubusercontent.com/ValuVision/graph-vmix/2d952dc030642f9a76ccce6a21fc20860048b9ea/wydanie/Grafika%20vMix.exe",
+      "sha256": "0e26953241cb4bc00fb819b707461e30a19d3913f37405b3695230e7ea17740b",
+      "rozmiar": 8899072,
+      "program": true
+    },
+    {
+      "nazwa": "CZYTAJ NAJPIERW.txt",
+      "adres": "https://raw.githubusercontent.com/ValuVision/graph-vmix/2d952dc030642f9a76ccce6a21fc20860048b9ea/wydanie/CZYTAJ%20NAJPIERW.txt",
+      "sha256": "07be1ccd646230d9b410661161181956421d275e8e6baf14b3b86c697481ded9",
+      "rozmiar": 8028
+    },
+    {
+      "nazwa": "Companion/CZYTAJ - COMPANION.txt",
+      "adres": "https://raw.githubusercontent.com/ValuVision/graph-vmix/2d952dc030642f9a76ccce6a21fc20860048b9ea/wydanie/Companion/CZYTAJ%20-%20COMPANION.txt",
+      "sha256": "2e78419608f7c8cb4eed32128ab8cb5f85d35c42f6bf0693a0be3d2a5eba8170",
+      "rozmiar": 2811
+    },
+    {
+      "nazwa": "Companion/Grafika vMix - strona Stream Deck XL.companionconfig",
+      "adres": "https://raw.githubusercontent.com/ValuVision/graph-vmix/2d952dc030642f9a76ccce6a21fc20860048b9ea/wydanie/Companion/Grafika%20vMix%20-%20strona%20Stream%20Deck%20XL.companionconfig",
+      "sha256": "5356ce58d905fb6d0ec8b97bd889a1b2f40bf439df91b0f26bbfa57f3c0295e0",
+      "rozmiar": 62122
+    },
+    {
+      "nazwa": "Companion/valuvision-grafika-vmix-1.1.0.tgz",
+      "adres": "https://raw.githubusercontent.com/ValuVision/graph-vmix/2d952dc030642f9a76ccce6a21fc20860048b9ea/wydanie/Companion/valuvision-grafika-vmix-1.1.0.tgz",
+      "sha256": "0ded07ba6a9d6855b3e0efcd3718b9b5a6a3667698dfb6c32e1f453fea327fc7",
+      "rozmiar": 28001
+    },
+    {
+      "nazwa": "index.html",
+      "adres": "https://raw.githubusercontent.com/ValuVision/graph-vmix/2d952dc030642f9a76ccce6a21fc20860048b9ea/wydanie/index.html",
+      "sha256": "060da209574caa7a3182bb5d9018b42fd0e4ce71aafd7eafbe73626a10b8a2ab",
+      "rozmiar": 831049
+    }
+  ]
+}
