@@ -12,7 +12,7 @@ async function encodeJPEG(dane, w, h) {
 }
 const getStreamDecks = () => znaneUrzadzenia({ encodeJPEG }), requestStreamDecks = () => zapytajOUrzadzenia({ encodeJPEG });
 
-const KROJ = '"Jakarta", system-ui, sans-serif';
+const KROJ = '"Barlow", system-ui, sans-serif';
 const plotno = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 const obrazy = new Map();
 export const obraz = (src, gdy) => {
@@ -85,13 +85,13 @@ export class Deck {
         // Najpierw zakładki stron z dolnego rzędu, potem od góry, na końcu pasek nad pokrętłami
         for (const k of this.kolejnosc) {
           const p = this.chce[0][k.row * 9 + k.column]; if (!p) continue;
-          const o = p.plik ? obraz(p.plik, () => this.maluj()) : null, s = JSON.stringify([p.tytul, p.pod, p.opis, p.tlo, p.kolor, p.r, p.plik, !!o]);
+          const o = p.plik ? obraz(p.plik, () => this.maluj()) : null, s = JSON.stringify([p.tytul, p.pod, p.opis, p.grad, p.kolor, p.obw, p.r, p.plik, !!o]);
           if (this.bylo[k.index] === s) continue;
           this.bylo[k.index] = s; praca = true;
           await this.wyslij(k.index + s, () => { const { width: w, height: h } = k.pixelSize; return this.d.prepareFillKeyBuffer(k.index, klawisz(p, w, h, o).getContext('2d').getImageData(0, 0, w, h).data, { format: 'rgba' }); });
         }
         for (let i = 0; this.lcd && i < 6; i++) {
-          const g = this.chce[1][i], s = JSON.stringify([g.nazwa, g.wart, Math.round(g.proc)]);
+          const g = this.chce[1][i], s = JSON.stringify([g.nazwa, g.wart, Math.round(g.proc), g.ac]);
           if (this.pasek[i] === s) continue;
           this.pasek[i] = s; praca = true;
           await this.wyslij('p' + i + s, () => { const w = this.lcd.pixelSize.width / 6, h = this.lcd.pixelSize.height; return this.d.prepareFillLcdRegion(this.lcd.id, i * w, 0, new Uint8Array(segment(g, w, h, i).getContext('2d').getImageData(0, 0, w, h).data.buffer), { format: 'rgba', width: w, height: h }); });
@@ -108,9 +108,12 @@ const opis = (e) => /open the device|NotAllowed|Failed to open/i.test(String(e &
 
 export function klawisz(p, w, h, img) {
   const c = plotno(w, h), x = c.getContext('2d', { willReadFrequently: true }), s = w / 80;
-  x.fillStyle = p.tlo; x.fillRect(0, 0, w, h);
+  const cien = x.createLinearGradient(0, 0, 0, h), n = p.grad.length; p.grad.forEach((k, i) => cien.addColorStop(n > 2 && i === 1 ? 0.45 : i / (n - 1), k));
+  x.fillStyle = cien; x.fillRect(0, 0, w, h);
+  // Wybrane logo: kolorowa ramka z ciemną linią od środka, tło zostaje białe
+  if (p.obw) { const a = 5 * s, b = 8 * s; x.fillStyle = p.obw; x.fillRect(0, 0, w, h); x.fillStyle = '#111'; x.fillRect(a, a, w - 2 * a, h - 2 * a); x.fillStyle = cien; x.fillRect(b, b, w - 2 * b, h - 2 * b); }
   x.textAlign = 'center'; x.textBaseline = 'middle';
-  if (img) { const m = Math.min((w - 16 * s) / img.width, (h - 20 * s) / img.height); x.imageSmoothingQuality = 'high'; x.drawImage(img, (w - img.width * m) / 2, (h - img.height * m) / 2, img.width * m, img.height * m); return c; }
+  if (img) { const m = Math.min((w - 22 * s) / img.width, (h - 22 * s) / img.height); x.imageSmoothingQuality = 'high'; x.drawImage(img, (w - img.width * m) / 2, (h - img.height * m) / 2, img.width * m, img.height * m); return c; }
   const linie = [], max = w - 6 * s;
   // Dłuższy tytuł z kilku słów łamiemy, pojedyncze długie słowo zmniejszamy
   const sl = (p.tytul || '').split(' ').filter(Boolean); let px = Math.round(14 * s);
@@ -118,7 +121,7 @@ export function klawisz(p, w, h, img) {
   x.font = `700 ${px}px ${KROJ}`;
   for (const t of sl) { const o = linie[linie.length - 1]; if (o && x.measureText(o + ' ' + t).width <= max) linie[linie.length - 1] = o + ' ' + t; else linie.push(t); }
   const lh = px * 1.2, pod = p.pod ? 15 * s : 0, mini = p.r ? 30 * s : 0, drobne = p.opis ? wiersze(x, p.opis, max, 10 * s, 2) : [], dol = drobne.length * 12 * s + (drobne.length ? 5 * s : 0); x.font = `700 ${px}px ${KROJ}`; let y = (h - (mini + linie.length * lh + (p.pod ? 4 * s + pod : 0) + dol)) / 2;
-  if (p.r) { const mx = (w - 44 * s) / 2; x.fillStyle = '#5a6fa8'; x.fillRect(mx, y, 44 * s, 25 * s); x.fillStyle = '#fff'; const [a, b, e, f] = p.r; x.fillRect(mx + a * 1.1 * s, y + b * 1.087 * s, e * 1.1 * s, f * 1.087 * s); y += mini; }
+  if (p.r) { const mx = (w - 44 * s) / 2; x.fillStyle = 'rgba(0,0,0,.45)'; x.fillRect(mx, y, 44 * s, 25 * s); x.fillStyle = '#fff'; const [a, b, e, f] = p.r; x.fillRect(mx + a * 1.1 * s, y + b * 1.087 * s, e * 1.1 * s, f * 1.087 * s); y += mini; }
   x.fillStyle = p.kolor;
   for (const l of linie) { x.fillText(l, w / 2, y + lh / 2); y += lh; }
   if (p.pod) { dopasuj(x, p.pod, 600, Math.round(12.5 * s), max); x.globalAlpha = 0.86; x.fillText(p.pod, w / 2, y + 4 * s + pod / 2); x.globalAlpha = 1; y += 4 * s + pod; }
@@ -135,10 +138,10 @@ function wiersze(x, t, max, px, ile) {
 export function segment(g, w, h, i) {
   const c = plotno(w, h), x = c.getContext('2d', { willReadFrequently: true });
   x.fillStyle = '#000'; x.fillRect(0, 0, w, h);
-  if (i) { x.fillStyle = '#343841'; x.fillRect(0, 12, 1, h - 24); }
+  if (i) { x.fillStyle = '#333'; x.fillRect(0, 12, 1, h - 24); }
   x.textBaseline = 'middle'; x.textAlign = 'left';
-  x.fillStyle = '#b9c1d6'; dopasuj(x, g.nazwa, 600, 19, w - 26); x.fillText(g.nazwa, 14, 24);
+  x.fillStyle = g.mu; dopasuj(x, g.nazwa, 600, 19, w - 26); x.fillText(g.nazwa, 14, 24);
   x.fillStyle = '#fff'; dopasuj(x, g.wart, 700, 27, w - 26, 13); x.fillText(g.wart, 14, 54);
-  x.fillStyle = '#343841'; x.fillRect(14, 78, w - 28, 7); x.fillStyle = '#d21732'; x.fillRect(14, 78, (w - 28) * Math.max(0, Math.min(100, g.proc)) / 100, 7);
+  x.fillStyle = '#333'; x.fillRect(14, 78, w - 28, 7); x.fillStyle = g.ac; x.fillRect(14, 78, (w - 28) * Math.max(0, Math.min(100, g.proc)) / 100, 7);
   return c;
 }

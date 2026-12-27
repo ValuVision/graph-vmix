@@ -1,7 +1,7 @@
 // Bitfocus Companion: panel rysuje klawisze i pokrętła, program przekazuje je modułowi, a moduł odsyła naciśnięcia
 import { klawisz, segment, obraz } from './deck.js';
 
-const KLUCZ = (p) => JSON.stringify([p.tytul, p.pod, p.opis, p.tlo, p.kolor, p.r, p.plik]), GALKA = (g) => JSON.stringify([g.nazwa, g.wart, Math.round(g.proc)]);
+const KLUCZ = (p) => JSON.stringify([p.tytul, p.pod, p.opis, p.grad, p.kolor, p.obw, p.r, p.plik]), GALKA = (g) => JSON.stringify([g.nazwa, g.wart, Math.round(g.proc), g.ac]);
 // Oddaje sterowanie przeglądarce między porcjami. Bez setTimeout, bo w zasłoniętym oknie Chrome go spowalnia.
 const oddech = () => new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); });
 
