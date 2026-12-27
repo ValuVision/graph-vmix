@@ -1,0 +1,32 @@
+<div class="boczna"><section class="panel">
+<div class="bar" style="padding: 0 4px"><div class="seg"><button class="btn niski {{ tabP }}" onClick="{{ doTabP }}" aria-pressed="{{ jestTabP }}">Sesja i paneliści</button><button class="btn niski {{ tabG }}" onClick="{{ doTabG }}" aria-pressed="{{ jestTabG }}">Partnerzy wydarzenia</button></div></div>
+<sc-if value="{{ jestTabP }}">
+<div>
+<div style="padding: 14px; display: flex; gap: 8px; border-bottom: 1px solid #000">
+<button class="btn" onClick="{{ poprzedniaSesja }}" disabled="{{ brakSesji }}" aria-label="Poprzednia sesja" style="padding: 0 14px"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M10 1 3 7l7 6z" fill="currentColor"></path></svg></button>
+<select id="sesja" class="f" aria-label="Sesja z agendy" disabled="{{ brakSesji }}" value="{{ wybrana }}" onChange="{{ zmienSesje }}" style="flex: 1; min-width: 0; text-overflow: ellipsis"><sc-for list="{{ sesje }}" as="s"><option value="{{ s.key }}">{{ s.opis }}</option></sc-for></select>
+<button class="btn" onClick="{{ nastepnaSesja }}" disabled="{{ brakSesji }}" aria-label="Następna sesja" style="padding: 0 14px"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m4 1 7 6-7 6z" fill="currentColor"></path></svg></button>
+</div>
+<div class="{{ gesto }}">
+<sc-for list="{{ ludzie }}" as="p"><div class="osoba {{ p.wiersz }}"><div style="flex: 1; min-width: 0"><div class="n">{{ p.imie }}</div><div class="o">{{ p.opis }}</div></div><button class="btn {{ p.cls }}" onClick="{{ p.klik }}" aria-label="{{ p.etykieta }}">{{ p.przycisk }}</button></div></sc-for>
+</div>
+<sc-if value="{{ bezNazwisk }}"><div style="padding: 16px 14px; border-bottom: 1px solid #000; display: grid; gap: 12px; justify-items: start"><p class="mu">{{ bezNazwiskTekst }}</p><button class="btn" onClick="{{ doAgendy }}">Otwórz agendę</button></div></sc-if>
+<div style="padding: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<sc-if value="{{ formularzZamkniety }}"><button class="btn" onClick="{{ otworzFormularz }}">Osoba spoza listy</button></sc-if>
+<sc-if value="{{ autoTutaj }}"><label for="auto" style="margin-left: auto">Chowaj belkę po</label>{{ wyborAuto }}</sc-if>
+<sc-if value="{{ formularz }}"><div style="flex: 1 1 100%; display: grid; gap: 10px"><label class="pole" for="f1">Imię i nazwisko<input id="f1" class="f" type="text" value="{{ r.imie }}" onChange="{{ wpiszImie }}"></label><label class="pole" for="f2">Funkcja<input id="f2" class="f" type="text" value="{{ r.funkcja }}" onChange="{{ wpiszFunkcje }}"></label><label class="pole" for="f3">Firma<input id="f3" class="f" type="text" value="{{ r.firma }}" onChange="{{ wpiszFirme }}"></label><div style="display: flex; gap: 8px"><button class="btn pri" onClick="{{ pokazReczna }}">Pokaż</button><button class="btn" onClick="{{ zamknijFormularz }}">Zamknij</button></div></div></sc-if>
+</div>
+<sc-if value="{{ saDalsze }}"><div style="border-top: 1px solid #000; padding: 14px"><h2 style="margin: 0 0 8px; font-size: 16px; font-weight: 600">Dalej w agendzie</h2><div style="display: flex; flex-direction: column; gap: 6px"><sc-for list="{{ dalsze }}" as="n"><button class="btn" onClick="{{ n.klik }}" title="{{ n.tytul }}" style="justify-content: flex-start; gap: 14px; font-weight: 500; min-height: 48px; min-width: 0"><strong>{{ n.od }}</strong><span class="jeden">{{ n.tytul }}</span></button></sc-for></div></div></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ jestTabG }}">
+<div style="padding: 14px; display: flex; flex-direction: column; gap: 12px">
+<div role="group" aria-label="Grupa partnerów" style="display: grid; grid-template-columns: {{ kolumnyGrup }}; gap: 6px"><sc-for list="{{ grupyW }}" as="g"><button class="btn {{ g.cls }}" onClick="{{ g.klik }}" aria-pressed="{{ g.on }}" style="justify-content: space-between; min-height: 40px; min-width: 0; padding: 0 10px; font-size: 15px"><span class="jeden">{{ g.napis }}</span><span style="font-weight: 500">{{ g.ile }}</span></button></sc-for></div>
+<div style="display: flex; gap: 12px; align-items: center"><span class="mu" style="flex: 1; font-size: 15px">Klik dodaje logo do grupy albo je usuwa. Numer to kolejność. Pusta grupa jest pomijana.</span><label class="btn plik" for="plik-w">Dodaj logotypy<input id="plik-w" type="file" multiple accept="image/*" onChange="{{ dodajLogoW }}"></label></div>
+<div class="siatka-log"><sc-for list="{{ logaW }}" as="p"><button class="logo {{ p.cls }}" onClick="{{ p.klik }}" aria-pressed="{{ p.wybrany }}" aria-label="{{ p.etykieta }}" title="{{ p.nazwa }}"><img src="{{ p.plik }}" alt=""><sc-if value="{{ p.nr }}"><span class="nr" aria-hidden="true" style="margin-left: auto">{{ p.nr }}</span></sc-if></button></sc-for></div>
+<sc-if value="{{ akcjeW }}"><div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-if value="{{ jestWGrupie }}"><button class="btn niski" onClick="{{ wyczyscGrupe }}">Wyczyść tę grupę</button></sc-if><sc-if value="{{ nieuzywaneTekst }}"><button class="btn niski" onClick="{{ usunNieuzywane }}">{{ nieuzywaneTekst }}</button></sc-if></div></sc-if>
+<div style="display: flex; gap: 14px"><label class="pole" for="co-ile-w" style="flex: 1">Płytka: logo co (s)<input id="co-ile-w" class="f" type="number" inputmode="numeric" min="2" max="3600" value="{{ coIleK }}" onZatwierdz="{{ zCoIleK }}"></label><label class="pole" for="co-ile-p" style="flex: 1">Pasek: kategoria co (s)<input id="co-ile-p" class="f" type="number" inputmode="numeric" min="2" max="3600" value="{{ coIleW }}" onZatwierdz="{{ zCoIleW }}"></label></div>
+<div class="mu" role="status" style="font-size: 15px">Te same logotypy pokazuje płytka i pasek. {{ ilePasek }}</div>
+</div>
+</sc-if>
+</section></div>

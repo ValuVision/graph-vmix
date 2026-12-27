@@ -1,0 +1,75 @@
+/* Uzupełnienia do ui.css: to, czego nie ma w paczce z wyglądem. Cały ten styl działa tylko w panelu. */
+html,body{background:var(--bg,#0b0c0c)}
+.ui{--zle:#ff9a90;--dobrze:#74dc92;--uwaga:#ffb45c;min-height:100vh;display:flex;flex-direction:column}
+.ui a{color:inherit}
+.ui p{margin:0}
+.ui h2,.ui h3{margin:0}
+.ui button:disabled{cursor:default}
+.ui .f[type=color]{padding:4px}
+.ui .f::placeholder{color:var(--mu)}
+.ui input[type=checkbox]{margin:0;cursor:pointer}
+/* Grafiki w podglądzie: bez stylu panelu, jak na wyjściu */
+.ui .antena{all:initial;display:block}
+.ui .antena *{box-sizing:content-box}
+.kadr{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#050606}
+.kadr-ekran{position:absolute;overflow:hidden;background:#131722}
+.kadr-ekran.szachy{background:repeating-conic-gradient(#1b1d1f 0 25%,#26292b 0 50%) 0 0/40px 40px}
+.kadr-nota{position:absolute;inset:auto 0 0 0;padding:10px 14px;background:rgba(0,0,0,.8);font-size:15px}
+.tag{background:linear-gradient(var(--b1),var(--b2));white-space:nowrap}
+.ramka-air{border:2px solid var(--air)}.ramka-led{border:2px solid var(--led)}.ramka-pusta{border:2px solid var(--h1)}
+.krop{flex:none;width:10px;height:10px;border-radius:50%;background:#ff9440}
+.krop.ok{background:#5fd39a}.krop.zle{background:#ff5b4d}
+.jeden{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.niski{min-height:36px}
+.kol{min-width:0;display:flex;flex-direction:column;gap:10px}
+.rzad{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.plik{position:relative;cursor:pointer}
+.plik input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.plik:focus-within{outline:2px solid #fff;outline-offset:2px}
+.liczba{width:92px;min-height:36px;padding:0 8px;text-align:right;font-weight:700}
+.logo{position:relative;min-width:104px}
+.logo img{display:block;max-width:112px;height:40px;object-fit:contain}
+.logo .nr{flex:none;min-width:26px;padding:3px 0;border-radius:3px;text-align:center;background:#1d1e1e;color:#fff}
+.loga{padding:12px 14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;max-height:160px;overflow:auto}
+.siatka-log{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:5px;margin:-5px}
+.osoba{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #000}
+.osoba .n{font-size:20px;font-weight:600;overflow-wrap:anywhere}
+.osoba .o{color:var(--mu)}
+.osoba.on{background:var(--airbg)}.osoba.on .o{color:var(--airtx)}
+.osoba .btn{min-width:104px;min-height:52px}
+.gesto .osoba{padding:6px 14px}.gesto .osoba .n{font-size:18px}.gesto .osoba .o{font-size:15px}.gesto .osoba .btn{min-height:44px}
+.pas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 14px;border-bottom:1px solid #000}
+.pas.zle{background:#5b1a14;color:#ffe3df}.pas.akt{background:var(--dim)}
+.pokretlo{width:68px;height:68px;flex:none;border-radius:50%;border:1px solid #000;background:linear-gradient(#6a6d6a,#202220);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 8px rgba(0,0,0,.7);padding:0}
+.pokretlo span{display:block;width:54px;height:54px;margin:0 auto;border-radius:50%;background:linear-gradient(#2a2c2b,#474a48)}
+.pokretlo i{display:block;width:4px;height:16px;margin:0 auto;background:var(--ac);border-radius:2px}
+.key{position:relative}
+.key>*{max-width:100%}
+.key img{display:block;width:84%;height:62%;object-fit:contain}
+.key .opis{font-size:11px;font-weight:500;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+/* Wybrane logo: ramka zamiast tła, bo na kolorowym tle logotyp partnera byłby nieczytelny */
+.key.obw-on{box-shadow:inset 0 0 0 5px var(--ac),inset 0 0 0 8px #111}
+.key.obw-air{box-shadow:inset 0 0 0 5px var(--air),inset 0 0 0 8px #111}
+.suwak{display:grid;grid-template-columns:74px minmax(60px,1fr) 104px;gap:8px;align-items:center}
+.suwak .war,.war{display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.war .liczba{width:80px;min-height:28px;height:28px}.war span{width:20px;font-size:14px;color:var(--mu)}
+.tabela{width:100%;min-width:480px;border-collapse:separate;border-spacing:0 6px;text-align:left}
+.tabela th,.tabela td{padding:0 8px 0 0}.tabela thead th{font-weight:500;color:var(--mu)}.tabela tbody th{font-weight:600}
+.sesja{justify-content:flex-start;gap:14px;min-height:52px;width:100%;text-align:left;font-weight:500!important}
+.osoby{display:grid;grid-template-columns:minmax(0,29fr) minmax(0,29fr) minmax(0,28fr) 144px;gap:8px;align-items:center}
+.osoby>.btn-y{display:flex;gap:4px}.osoby .btn{padding:0 14px}
+.pole{display:block}.pole .f{margin-top:6px}
+.probka{flex:1 1 200px;padding:14px;text-align:left;border-radius:6px;border:3px solid #000;min-height:0!important;display:block!important}
+.probka.wyb{border-color:var(--ac)}
+.probka i{height:46px;border-radius:4px;flex:1}
+.znak-pole{width:210px;background:#fff;border-radius:4px;padding:14px}
+.znak-pole .znak{width:100%;aspect-ratio:194/162;background-size:contain;background-position:center}
+.ui.vmix .tile .hd.led{color:#fff}
+.tile .ft .btn[disabled]{opacity:.45}
+/* Na szerokim ekranie prawa kolumna ma wysokość reszty i przewija się sama, więc strona się nie wydłuża */
+.boczna{flex:500 1 380px;min-width:0;position:relative;min-height:420px}
+@media (min-width:1500px){.boczna>.panel{position:absolute;inset:0;overflow:auto}.boczna>.panel>.bar{position:sticky;top:0;z-index:1}.lista-sesji{flex:1 1 0;min-height:300px;overflow:auto}}
+@media (max-width:1499px){.boczna{min-height:0}.lista-sesji{max-height:70vh;overflow:auto}}
+.kol-dioda{flex:310 1 310px;min-width:0;display:flex;flex-direction:column;gap:8px}
+@media (max-width:1430px){.kol-dioda{flex-direction:row;flex-wrap:wrap}.kol-dioda>*{flex:1 1 320px!important}}
+@media (max-width:800px){.osoby{grid-template-columns:minmax(0,1fr)}.osoby.nag{display:none}}

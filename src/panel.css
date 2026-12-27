@@ -1,16 +1,1 @@
-body{margin:0;background:#eef0f4}
-a{color:#20273f}a:hover{color:#8a6a3c}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bc9663;outline-offset:2px}
-.uklad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);grid-template-areas:"mon lud" "gra lud" "dio lud" "par lud" "wyd lud" "roz lud";grid-template-rows:auto auto auto auto auto 1fr;gap:28px 24px;padding:24px}
-.deck{grid-template-columns:minmax(0,38fr) minmax(0,62fr);grid-template-areas:"mon dek" "roz dek";grid-template-rows:auto 1fr;gap:20px 24px}
-.drugi{grid-template-columns:minmax(0,1fr) minmax(0,520px);grid-template-areas:"mon ust" "roz ust";grid-template-rows:auto 1fr;gap:24px}
-@media (max-width:1100px){.drugi{grid-template-columns:minmax(0,1fr);grid-template-areas:"mon" "ust" "roz"}}
-.kroki{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-@media (max-width:1240px){.deck{grid-template-columns:minmax(0,1fr);grid-template-areas:"mon" "dek" "roz"}}
-.agenda{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:24px;padding:24px;align-items:start}
-.os{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,13fr) minmax(0,12fr) 132px;gap:8px;align-items:center}
-@media (max-width:980px){.agenda{grid-template-columns:minmax(0,1fr);padding:16px}.os{grid-template-columns:minmax(0,1fr)}.nag{display:none}.uklad{grid-template-columns:minmax(0,1fr);padding:16px}.panel{grid-template-areas:"mon" "lud" "gra" "dio" "par" "wyd" "roz"}.kroki{grid-template-columns:minmax(0,1fr);gap:12px}}
-button:disabled,select:disabled{cursor:default}
-select{max-width:100%}
+body{margin:0}

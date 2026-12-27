@@ -1,7 +1,7 @@
 import { build } from 'esbuild';
 import { readFileSync, writeFileSync } from 'fs';
 import { kompiluj } from './kompiluj.mjs';
-const szablony = { name: 'szablony', setup(b) { b.onLoad({ filter: /\.tpl\.html$/ }, (a) => ({ loader: 'js', contents: `import { h, Fragment } from 'preact';\n${a.path.includes('Panel') ? "import { Ekran, Stream } from './ekran.js';\n" : ''}export default ${kompiluj(readFileSync(a.path, 'utf8'))};` })); } };
+const szablony = { name: 'szablony', setup(b) { b.onLoad({ filter: /\.tpl\.html$/ }, (a) => ({ loader: 'js', contents: `import { h, Fragment } from 'preact';\n${a.path.endsWith('Grafika.tpl.html') ? '' : "import { Kadr } from './Kadr.js';\nimport { Pole } from './Pole.js';\n"}export default ${kompiluj(readFileSync(a.path, 'utf8'))};` })); } };
 const o = await build({ entryPoints: ['src/main.js'], bundle: true, format: 'iife', target: 'chrome88', write: false, plugins: [szablony], charset: 'utf8', legalComments: 'none', define: { 'process.env.NODE_ENV': '"production"' }, logLevel: 'warning' });
 const js = o.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 const f = (p) => 'data:font/woff2;base64,' + readFileSync('node_modules/' + p).toString('base64');
@@ -10,6 +10,8 @@ const LAT = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0
 const krój = (n, w, a, b) => `@font-face{font-family:${n};font-weight:${w};src:url(${f(a)}) format("woff2");unicode-range:${LAT}}\n@font-face{font-family:${n};font-weight:${w};src:url(${f(b)}) format("woff2");unicode-range:${EXT}}`;
 const L = '@fontsource/lato/files/lato-', J = '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-';
 const css = [krój('Lato', 700, L + 'latin-700-normal.woff2', L + 'latin-ext-700-normal.woff2'), krój('Lato', 900, L + 'latin-900-normal.woff2', L + 'latin-ext-900-normal.woff2'), krój('Jakarta', '200 800', J + 'latin-wght-normal.woff2', J + 'latin-ext-wght-normal.woff2')].join('\n');
+// Styl panelu: kroje Barlow wchodzą do pliku, żeby panel działał bez internetu
+const stylPanelu = (readFileSync('src/ui.css', 'utf8') + readFileSync('src/ui-dodatki.css', 'utf8')).replace(/url\(\.\/fonts\/([\w-]+\.woff2)\)/g, (_, n) => 'url(data:font/woff2;base64,' + readFileSync('src/fonts/' + n).toString('base64') + ')');
 const html = `<!doctype html>
 <html lang="pl">
 <head>
@@ -26,6 +28,10 @@ html.okno{cursor:none}html.okno.mysz{cursor:default}
 #rada{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);padding:12px 20px;border-radius:4px;background:#20273f;color:#fff;font:600 16px/1.4 Jakarta,system-ui,sans-serif}
 #dysk{max-width:560px;margin:12vh auto;padding:36px;background:#fff;border:1px solid #d3d8e2;color:#20273f;font:500 17px/1.5 Jakarta,system-ui,sans-serif}
 #dysk h1{margin:0 0 10px;font-size:28px;line-height:1.2}
+</style>
+<style id="styl-panelu" media="not all">
+/* Barlow: Copyright 2017 The Barlow Project Authors, SIL Open Font License 1.1 (openfontlicense.org) */
+${stylPanelu}
 </style>
 </head>
 <body>

@@ -1,0 +1,11 @@
+<section class="panel" style="flex: 1">
+<div class="bar" style="padding-right: 4px; flex-wrap: wrap; gap: 6px 10px"><h2 style="flex: 1">Partner sesji</h2>
+<label style="display: flex; align-items: center; gap: 8px; cursor: pointer"><input id="kilka" type="checkbox" checked="{{ kilka }}" onChange="{{ zKilka }}">Kilka logotypów naraz</label>
+<sc-if value="{{ kilka }}"><span class="war"><label for="co-ile">Zmiana co</label><input id="co-ile" class="f liczba" type="number" inputmode="numeric" min="2" max="3600" value="{{ coIle }}" onZatwierdz="{{ zCoIle }}"><span>s</span></span></sc-if>
+<button class="btn niski" onClick="{{ odepnijPartnera }}" disabled="{{ bezPartnera }}">Sesja bez partnera</button><button class="btn niski" onClick="{{ usunPartnera }}" disabled="{{ bezPartnera }}">{{ usunLogoTekst }}</button></div>
+<div class="loga">
+<sc-for list="{{ partnerzy }}" as="p"><button class="logo {{ p.cls }}" onClick="{{ p.klik }}" aria-pressed="{{ p.wybrany }}" aria-label="{{ p.nazwa }}" title="{{ p.nazwa }}"><img src="{{ p.plik }}" alt=""><sc-if value="{{ p.nr }}"><span class="nr" aria-hidden="true">{{ p.nr }}</span></sc-if></button></sc-for>
+<label class="btn plik" for="plik" style="min-height: 58px; padding: 0 12px">Dodaj logo<input id="plik" type="file" multiple accept="image/*" onChange="{{ dodajLogo }}"></label>
+<span class="mu" style="flex: 1 1 150px; font-size: 15px">{{ partnerOpis }}</span>
+</div>
+</section>

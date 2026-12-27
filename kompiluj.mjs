@@ -21,11 +21,11 @@ export function kompiluj(html) {
       if (k.startsWith('hint-') || (komp && k === 'name')) continue;
       if (komp) k = k.replace(/-(\w)/g, (_, c) => c.toUpperCase());
       if (k === 'onChange' && n.name === 'input' && a.type !== 'file' && a.type !== 'checkbox') k = 'onInput';
-      if (k === 'onZatwierdz') k = 'onChange'; // dopiero po Enter albo wyjściu z pola
       p.push(`${/^[a-zA-Z]+$/.test(k) ? k : J(k)}: ${w === '' ? 'true' : mix(w, z)}`);
     }
+    // onZatwierdz: dopiero po Enter albo wyjściu z pola, patrz src/Pole.js
     const d = dzieci(n, z);
-    return `h(${komp ? a.name : J(n.name)}, { ${p.join(', ')} }${d.length ? ', ' + d.join(',\n  ') : ''})`;
+    return `h(${komp ? a.name : a.onZatwierdz ? 'Pole' : J(n.name)}, { ${p.join(', ')} }${d.length ? ', ' + d.join(',\n  ') : ''})`;
   }
   return `(v) => [\n  ${dzieci(doc, new Set()).join(',\n  ')}\n]`;
 }

@@ -1,0 +1,50 @@
+<main style="padding: 10px; display: flex; flex-wrap: wrap; gap: 10px; flex: 1; align-items: stretch">
+<section class="panel" style="flex: 600 1 360px; min-width: 0; display: flex; flex-direction: column">
+<div class="bar"><h2>Sesje</h2><span role="status" style="color: {{ odczytKolor }}">{{ odczyt }}</span></div>
+<div style="padding: 12px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid #000">
+<div style="display: flex; gap: 8px"><input id="zrodlo" class="f" type="url" aria-label="Adres strony z agendą" value="{{ zrodlo }}" onChange="{{ zmienZrodlo }}" style="flex: 1; min-width: 0"><button class="btn pri" onClick="{{ wczytaj }}" disabled="{{ czyta }}">{{ wczytajTekst }}</button></div>
+<input id="szukaj" class="f" type="search" aria-label="Szukaj sesji lub osoby" placeholder="Szukaj sesji lub osoby" value="{{ szukaj }}" onChange="{{ zmienSzukaj }}">
+<div role="group" aria-label="Dzień" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(98px, 1fr)); gap: 4px"><sc-for list="{{ dni }}" as="d"><button class="btn {{ d.cls }}" onClick="{{ d.klik }}" aria-pressed="{{ d.on }}" title="{{ d.pelny }}" style="padding: 0 4px">{{ d.nazwa }}</button></sc-for></div>
+</div>
+<div class="lista-sesji" style="padding: 8px 12px; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{ listaSesji }}" as="x"><button onClick="{{ x.klik }}" aria-pressed="{{ x.wybrana }}" title="{{ x.tytul }}" class="btn sesja {{ x.cls }}" style="flex: none"><strong style="font-size: 18px">{{ x.od }}</strong><span class="jeden" style="flex: 1">{{ x.tytul }}</span><span style="font-size: 14px; opacity: .85">{{ x.opis }}</span></button></sc-for>
+<sc-if value="{{ nicNiePasuje }}"><p class="mu" style="margin: 12px 4px">Nic nie pasuje do wyszukiwania.</p></sc-if>
+<div style="margin: 8px 0"><button class="btn" onClick="{{ dodajSesje }}">Dodaj sesję ręcznie</button></div>
+</div>
+</section>
+
+<div class="kol" style="flex: 1290 1 600px">
+<sc-if value="{{ brakSesji }}"><section class="panel" style="padding: 32px 24px"><h1 style="margin: 0 0 8px; font-size: 24px">Wczytaj agendę</h1><p class="mu" style="max-width: 60ch">Podaj adres strony z agendą i kliknij przycisk. Sesje i prelegenci pojawią się tutaj, a potem w Sterowaniu i na Stream Decku.</p></section></sc-if>
+<sc-if value="{{ jestSesja }}">
+<section class="panel">
+<div class="bar" style="padding: 8px 8px 8px 14px"><div style="flex: 1; min-width: 0"><h1 style="font-size: 24px">{{ sesja.tytul }}</h1><div class="mu">{{ sesjaOpis }}</div></div><button class="btn pri" onClick="{{ doPanelu }}">Steruj tą sesją</button></div>
+<sc-if value="{{ wlasnaSesja }}"><div style="padding: 14px 14px 0; display: flex; flex-wrap: wrap; gap: 12px">
+<label class="pole" for="s1" style="flex: 1 1 420px">Tytuł sesji<input id="s1" class="f" type="text" value="{{ sesja.tytul }}" onChange="{{ zs.tytul }}"></label>
+<label class="pole" for="s2" style="flex: 0 1 170px">Data<input id="s2" class="f" type="date" value="{{ sesja.data }}" onChange="{{ zs.data }}"></label>
+<label class="pole" for="s3" style="flex: 0 1 120px">Od<input id="s3" class="f" type="time" value="{{ sesja.od }}" onChange="{{ zs.od }}"></label>
+<label class="pole" for="s4" style="flex: 0 1 120px">Do<input id="s4" class="f" type="time" value="{{ sesja.do }}" onChange="{{ zs.do }}"></label>
+<label class="pole" for="s5" style="flex: 0 1 200px">Sala<input id="s5" class="f" type="text" value="{{ sesja.sala }}" onChange="{{ zs.sala }}"></label>
+</div></sc-if>
+<sc-if value="{{ nowaWeb }}"><div role="status" class="pas akt" style="margin: 14px 14px 0; border-radius: 4px"><p style="flex: 1 1 320px">Lista na stronie zmieniła się po Twoich poprawkach. {{ webLista }}</p><button class="btn" onClick="{{ zeStrony }}">Weź listę ze strony</button><button class="btn" onClick="{{ zostawMoja }}">Zostaw moją</button></div></sc-if>
+<div style="padding: 14px; display: grid; gap: 10px">
+<div class="osoby nag mu" aria-hidden="true"><span>Imię i nazwisko</span><span>Funkcja</span><span>Firma</span><span>Kolejność</span></div>
+<sc-for list="{{ wiersze }}" as="w"><div class="osoby">
+<input id="{{ w.id1 }}" class="f" type="text" aria-label="{{ w.e1 }}" value="{{ w.imie }}" onChange="{{ w.zImie }}" onPaste="{{ w.wImie }}" style="font-weight: 600; font-size: 18px">
+<input id="{{ w.id2 }}" class="f" type="text" aria-label="{{ w.e2 }}" value="{{ w.funkcja }}" onChange="{{ w.zFunkcja }}" onPaste="{{ w.wFunkcja }}">
+<input id="{{ w.id3 }}" class="f" type="text" aria-label="{{ w.e3 }}" value="{{ w.firma }}" onChange="{{ w.zFirma }}" onPaste="{{ w.wFirma }}">
+<div class="btn-y"><button class="btn" aria-label="Przesuń wyżej" onClick="{{ w.wyzej }}" disabled="{{ w.pierwszy }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m1 10 6-7 6 7z" fill="currentColor"></path></svg></button><button class="btn" aria-label="Przesuń niżej" onClick="{{ w.nizej }}" disabled="{{ w.ostatni }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m1 4 6 7 6-7z" fill="currentColor"></path></svg></button><button class="btn" aria-label="Usuń osobę" onClick="{{ w.usun }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m2 2 10 10M12 2 2 12" stroke="currentColor" stroke-width="2.4"></path></svg></button></div>
+</div></sc-for>
+<sc-if value="{{ bezNazwisk }}"><p class="mu">{{ bezNazwiskAgenda }}</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><button class="btn pri" onClick="{{ dodajOsobe }}">Dodaj osobę</button><sc-if value="{{ wlasnaSesja }}"><button class="btn" onClick="{{ usunSesje }}">Usuń sesję</button></sc-if><sc-if value="{{ poprawiona }}"><button class="btn" onClick="{{ zeStrony }}">Przywróć listę ze strony</button></sc-if><span class="mu" style="flex: 1 1 320px">Możesz też skopiować trzy kolumny z Excela i wkleić je w pole z nazwiskiem. Zmiany od razu widać w Sterowaniu i na Stream Decku. Na antenie nic nie zmienia się samo: poprawione dane pokażesz tam przyciskiem „Podmień”.</span></div>
+</div>
+</section>
+<section class="panel" style="flex: 1">
+<div class="bar"><h2>Jak to będzie wyglądać</h2><span class="mu">Tylko podgląd, nie wychodzi na antenę.</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; padding: 14px">
+<div style="flex: 1 1 420px; min-width: 0"><div class="mu" style="margin-bottom: 8px">Tytuł i lista panelistów</div><div style="border: 1px solid #000"><dc-import name="Kadr" st="{{ stTytul }}" co="stream" tlo="alfa" opis="Podgląd tytułu i listy"></dc-import></div></div>
+<div style="flex: 1 1 420px; min-width: 0"><div class="mu" style="margin-bottom: 8px">Belka pierwszej osoby</div><div style="border: 1px solid #000"><dc-import name="Kadr" st="{{ stBelka }}" co="stream" tlo="alfa" opis="Podgląd belki"></dc-import></div></div>
+</div>
+</section>
+</sc-if>
+</div>
+</main>

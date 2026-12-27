@@ -8,6 +8,9 @@ import { Malarz } from './maluj.js';
 const korzen = document.getElementById('app');
 const fonty = () => Promise.race([Promise.all(['900 68px Lato', '700 31px Lato', '700 16px Jakarta'].map((f) => document.fonts.load(f, 'Aaąłż09'))), new Promise((r) => setTimeout(r, 4000))]).catch(() => {});
 
+// Klawisze Stream Decka rysujemy na płótnie, więc ich krój musi być gotowy przed pierwszym obrazem
+const fontyPanelu = () => Promise.race([Promise.all([400, 500, 600, 700].map((w) => document.fonts.load(w + ' 16px Barlow', 'Aaąłż09'))), new Promise((r) => setTimeout(r, 4000))]).catch(() => {});
+
 // Po aktualizacji programu otwarte wyjścia same wczytują nową wersję
 const pilnujWersji = () => { let wersja = null; return async (ok) => { if (!ok) return; const v = await siec.start().then((x) => x.wersja).catch(() => null); if (wersja && v && v !== wersja) location.reload(); wersja = v || wersja; }; };
 
@@ -80,7 +83,8 @@ async function rysuj(nr) {
   }
 }
 async function panel() {
-  const [start] = await Promise.all([siec.start(), fonty()]);
+  document.getElementById('styl-panelu').media = 'all'; // na wyjściach ten styl jest wyłączony
+  const [start] = await Promise.all([siec.start(), fonty(), fontyPanelu()]);
   render(h(Panel, { start }), korzen);
 }
 // Plik otwarty wprost z dysku: przechodzimy do działającego programu albo mówimy, co uruchomić
