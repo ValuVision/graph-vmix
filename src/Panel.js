@@ -8,6 +8,7 @@ import { siec } from './siec.js';
 import { Deck } from './deck.js';
 import { Companion } from './companion.js';
 import { pobierzAgende, domena } from './agenda.js';
+import { os, chwila, zWeb, podpis, ukladaj, najblizsza, odswiez, jestNastepna, czasBelki, resztaBelki } from './sesje.js';
 import { przygotujPartnera, przygotujZnak } from './obrazy.js';
 import szablon from './Panel.tpl.html';
 
@@ -51,37 +52,16 @@ const STRONY = [['stream', 'Stream'], ['dioda', 'Dioda'], ['sesje', 'Sesje'], ['
 const ROZMIARY = [[1920, 1080], [2304, 1024], [3840, 2160]];
 const AUTO = ['0', '5', '8', '12', '20'];
 
-const os = (imie = '', funkcja = '', firma = '') => ({ imie, funkcja, firma });
 const czysta = (p) => os(p.imie.trim(), p.funkcja.trim(), p.firma.trim());
 const czysc = (imie) => imie.split(' ').filter((x) => x && !/\.$|^dr$|^prof$|^hab$|^inż$/i.test(x));
 const nazwisko = (imie) => czysc(imie.trim()).slice(-1)[0] || imie;
 const ileOsob = (n) => !n ? 'brak nazwisk' : n + (n === 1 ? ' osoba' : n % 10 > 1 && n % 10 < 5 && (n < 10 || n > 20) ? ' osoby' : ' osób');
 const ileSesji = (n) => n + (n === 1 ? ' sesja' : n % 10 > 1 && n % 10 < 5 && (n < 10 || n > 20) ? ' sesje' : ' sesji');
-const chwila = (d, g) => { const t = d && g ? new Date(d + 'T' + g + ':00').getTime() : NaN; return isNaN(t) ? null : t; };
 const dataPl = (d, op) => { const t = chwila(d, '12:00'); return t ? new Intl.DateTimeFormat('pl-PL', op).format(t) : ''; };
 const zDuzej = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const dzien = (d) => zDuzej(dataPl(d, { weekday: 'long', day: 'numeric', month: 'long' })) || 'Bez daty';
 const krotko = (d) => { const a = dataPl(d, { weekday: 'short' }), b = dataPl(d, { day: '2-digit', month: '2-digit' }); return a ? zDuzej(a.replace('.', '')) + '. ' + b : ''; };
 let licznik = 0; const nowyId = () => 'n' + Date.now().toString(36) + (licznik++);
-const zWeb = (key, l) => l.map((p, i) => ({ id: key + '-' + i + '-' + p.imie.toLowerCase(), ...os(p.imie, p.funkcja, p.firma) }));
-const podpis = (l) => JSON.stringify(l.map((p) => [p.imie, p.funkcja, p.firma]));
-
-/** Łączy świeżo pobraną agendę z zapisaną: ręczne poprawki zostają */
-export function scal(stare, nowe, tenSam) {
-  const po = new Map((tenSam ? stare : []).map((s) => [s.key, s]));
-  const out = nowe.map((n) => {
-    const s = po.get(n.key), web = n.ludzie.map((p) => os(p.imie, p.funkcja, p.firma)), baza = { key: n.key, tytul: n.tytul, data: n.data, od: n.od, do: n.do, sala: n.sala, web };
-    po.delete(n.key);
-    if (!s || !s.reczna) return { ...baza, ludzie: zWeb(n.key, web), reczna: false, nowaWeb: false };
-    return { ...baza, ludzie: s.ludzie, reczna: true, nowaWeb: s.nowaWeb || (podpis(web) !== podpis(s.web || []) && podpis(web) !== podpis(s.ludzie)) };
-  });
-  for (const s of po.values()) if (s.wlasna || s.reczna) out.push(s);
-  for (const s of tenSam ? [] : stare) if (s.wlasna) out.push(s);
-  return ukladaj(out);
-}
-const ukladaj = (l) => l.map((s, i) => [s, i]).sort((a, b) => { const x = (a[0].data || '9999') + a[0].od, y = (b[0].data || '9999') + b[0].od; return x < y ? -1 : x > y ? 1 : a[1] - b[1]; }).map((x) => x[0]);
-/** Sesja, która trwa albo zacznie się najbliżej */
-const najblizsza = (l) => (l.find((s) => (chwila(s.data, s.do || s.od) || 0) > Date.now()) || l[0] || {}).key || '';
 
 export class Panel extends Rysunek {
   widok(v) { return szablon(v); }
@@ -92,8 +72,8 @@ export class Panel extends Rysunek {
       widok: d.sesje && d.sesje.length ? 'panel' : 'agenda', sesje: d.sesje || [], wybrana: d.wybrana || '', zrodlo: d.zrodlo || 'https://leadersforum.pl/en-us/agenda', zapytanie: d.zapytanie || null, wczytano: d.wczytano || null,
       czyta: '', bladAgendy: '', szukaj: '', partnerzy: d.partnerzy || [], wybor: d.wybor || {}, kilka: !!d.kilka, coIle: d.coIle || 5, grupyW: d.grupyW || {}, coIleK: d.coIleK || 5, coIleW: d.coIleW || 6, wstega: st.wstega || null, grupaW: 'org', u: { ...STD, ...(d.u || {}) }, moje: d.moje || null, auto: d.auto || '0', tlo: d.tlo || 'kamera', napisy: d.napisy && (d.napisyWybrane || JSON.stringify({ ...NAPISY, ...d.napisy }) !== JSON.stringify(NAPISY)) ? { ...NAPISY_EN, ...d.napisy } : { ...NAPISY_EN }, znak: d.znak || null,
       ekran: this.wczytajEkran(d.ekran || {}), sdStrona: 'stream', strS: 0, stanE: BEZ, stan1: BEZ, wy: { ...WYJSCIE, ...(d.wy || {}) }, okna: 0, skopiowane2: false,
-      osoba: st.osoba ? { ...st.osoba, id: d.osobaId || '' } : { ...os(), id: '' }, zestaw: ZESTAWY.some((z) => z[0] === d.zestaw) ? d.zestaw : 's', kurO: 0, kurP: 0, strO: 0, strP: 0, obr: [0, 0, 0, 0, 0, 0], formularz: false, r: os(), ustawienia: false, skopiowane: false, skala: 0.483,
-      wyjscia: 0, companion: 0, sdPrzez: d.sdPrzez === 'companion' ? 'companion' : 'panel', lacze: true, pasywny: false, akt: props.start.aktualizacja || {}, aktPozniej: '', sd: 'brak', sdNazwa: '', sdBlad: '', kom: '', zamkniety: false
+      belkaDo: (st.belka && st.belkaDo) || null, osoba: st.osoba ? { ...st.osoba, id: d.osobaId || '' } : { ...os(), id: '' }, zestaw: ZESTAWY.some((z) => z[0] === d.zestaw) ? d.zestaw : 's', kurO: 0, kurP: 0, strO: 0, strP: 0, obr: [0, 0, 0, 0, 0, 0], formularz: false, r: os(), ustawienia: false, skopiowane: false, skala: 0.483,
+      wyjscia: 0, companion: 0, sdPrzez: d.sdPrzez === 'companion' ? 'companion' : 'panel', lacze: true, pasywny: false, akt: props.start.aktualizacja || {}, aktPozniej: '', sd: 'brak', sdNazwa: '', sdBlad: '', kom: props.start.uwaga || '', zamkniety: false
     };
     FLAGI.forEach((f) => { this.state[f] = !!st[f]; });
     // Po odświeżeniu panelu logotypy partnerów lecą dalej od tego samego miejsca
@@ -123,7 +103,7 @@ export class Panel extends Rysunek {
   }
 
   /* ---------- życie panelu ---------- */
-  componentDidMount() { this.polacz(); this.deck.start(this.state.sdPrzez === 'companion'); this.poZmianie(); this.poPasku(); this.minuta = setInterval(() => this.forceUpdate(), 30000); }
+  componentDidMount() { this.polacz(); this.deck.start(this.state.sdPrzez === 'companion'); this.wznowBelke(); this.poZmianie(); this.poPasku(); this.minuta = setInterval(() => this.forceUpdate(), 30000); }
   componentDidUpdate() { if (this.mierz) this.mierz(); this.poZmianie(); }
   componentWillUnmount() { clearInterval(this.minuta); clearTimeout(this.koniecP); this.stop(); if (this.es) this.es.close(); }
   polacz() {
@@ -141,7 +121,7 @@ export class Panel extends Rysunek {
   }
   poZmianie() {
     if (this.state.pasywny || this.state.zamkniety) return;
-    this.wyslijStan(); this.zapiszDane();
+    this.zgasPuste(); this.wyslijStan(); this.zapiszDane();
     if (this.deck.d) this.deck.pokaz(this.przyciski(), this.galki());
     if (this.state.companion) this.comp.pokaz(this.dlaCompanion());
   }
@@ -182,7 +162,7 @@ export class Panel extends Rysunek {
     const s = this.state, x = this.ses(), pp = this.partnerzy().map((y) => ({ nazwa: y.nazwa, plik: y.plik })), p = pp[0], i = x ? s.sesje.indexOf(x) : -1, d = i >= 0 ? s.sesje[i + 1] || x : null;
     const info = (y) => y ? { id: y.key, tytul: y.tytul, od: y.od, do: y.do, sala: y.sala, start: chwila(y.data, y.od), ludzie: y.ludzie.filter((o) => o.imie.trim()).map(czysta) } : null;
     const kolej = this.kolej('stream', s.pasek && !!p, pp, s.coIle), tablica = this.tablica(), kwadrat = s.kwadrat && tablica.length > 0, kolejK = this.kolej('streamK', kwadrat, tablica, s.coIleK);
-    return { logo: s.logo, belka: s.belka, pasek: s.pasek && !!p, temat: s.temat && !!x, sklad: s.sklad && this.osoby().length > 0, nastepna: s.nastepna && !!x, osoba: czysta(s.osoba), partner: p || null, partnerzy: pp, coIle: s.coIle, kolej, kwadrat, tablica, coIleK: s.coIleK, kolejK, wstega: this.pasekL().zajete ? s.wstega : null,
+    return { logo: s.logo, belka: s.belka, belkaDo: s.belka ? s.belkaDo : null, pasek: s.pasek && !!p, temat: s.temat && !!x, sklad: s.sklad && this.osoby().length > 0, nastepna: s.nastepna && !!x, osoba: czysta(s.osoba), partner: p || null, partnerzy: pp, coIle: s.coIle, kolej, kwadrat, tablica, coIleK: s.coIleK, kolejK, wstega: this.pasekL().zajete ? s.wstega : null,
       sesja: info(x), dalej: d ? { ...info(d), ludzie: [] } : null, uklad: s.u, znakLogo: s.znak ? { plik: s.znak.plik, uklad: s.znak.uklad } : null, napisy: s.napisy, ekran1: { wl: s.wy.ndi, ndi: s.wy.ndi, spout: false, w: 1920, h: 1080, tempo: s.wy.tempo, nazwa: s.wy.nazwa, alfa: true }, ekran2: this.ekran2() };
   }
   /* Drugi ekran (dioda): ta sama sesja, partner i osoba co na streamie, ale własne włączniki, położenie i rozmiar */
@@ -198,7 +178,10 @@ export class Panel extends Rysunek {
     const e = this.state.ekran, jest = this.jest();
     return DIODA.filter((d) => e.ma[d.id]).map((d) => { const on = !!e.on[d.id], widac = on && jest[d.id]; return { ...d, on, widac, stan: !on ? 'Schowane' : !e.wl ? 'Dioda jest wyłączona' : widac ? 'Widoczne' : zDuzej(d.czeka), klik: () => this.przelaczE(d.id) }; });
   }
-  przelaczE(id) { this.setState((s) => ({ ekran: { ...s.ekran, on: { ...s.ekran.on, [id]: !s.ekran.on[id] } } })); }
+  przelaczE(id) {
+    if (id === 'nastepna' && this.ses() && !this.state.ekran.on[id]) { const kom = this.przeszkoda(id); if (kom) return this.setState({ kom }); }
+    this.setState((s) => ({ ekran: { ...s.ekran, on: { ...s.ekran.on, [id]: !s.ekran.on[id] } } }));
+  }
   schowajDiode() { this.zE({ on: {} }); }
   /* Dla czego jest suwak albo pokrętło: „stream” czy „dioda” */
   naDiodzie() { const s = this.state; return s.widok === 'ekran' || (s.widok === 'deck' && s.sdStrona === 'dioda'); }
@@ -284,7 +267,23 @@ export class Panel extends Rysunek {
   inne(p) { return this.na(p) && JSON.stringify(czysta(p)) !== JSON.stringify(czysta(this.state.osoba)); }
 
   /* ---------- akcje ---------- */
-  odlicz(sek) { clearTimeout(this.zegar); if (+sek) this.zegar = setTimeout(() => this.setState({ belka: false }), +sek * 1000 + 1700); }
+  // Chwila zniknięcia jest też w stanie na żywo, więc po odświeżeniu panelu odliczanie trwa dalej
+  odlicz(sek) { const ms = czasBelki(sek); this.setState({ belkaDo: ms ? Date.now() + ms : null }); this.zniknie(ms); }
+  zniknie(ms) { clearTimeout(this.zegar); if (ms) this.zegar = setTimeout(() => this.setState({ belka: false }), ms); }
+  wznowBelke() { const s = this.state, ms = s.belka ? resztaBelki(s.belkaDo, s.auto) : null; if (ms === 0) this.setState({ belka: false }); else if (ms) this.zniknie(ms); }
+  /* Grafika bez treści gaśnie razem z włącznikiem. Inaczej weszłaby na antenę sama, gdy treść się pojawi. */
+  zgasPuste() {
+    const s = this.state, x = this.ses(), puste = { temat: !x, nastepna: !x, sklad: !this.osoby().length, pasek: !this.partner(), kwadrat: !this.tablica().length }, l = Object.keys(puste).filter((f) => s[f] && puste[f]);
+    if (l.length) this.setState(Object.fromEntries(l.map((f) => [f, false])));
+  }
+  /** Dlaczego nie da się teraz pokazać grafiki. Pusty tekst: można. */
+  przeszkoda(id) {
+    const x = this.ses(); if (!/^(temat|sklad|nastepna)$/.test(id)) return '';
+    if (!x) return 'Najpierw wczytaj agendę albo dodaj sesję ręcznie.';
+    if (id === 'sklad' && !this.osoby().length) return 'W tej sesji nie ma jeszcze żadnych nazwisk.';
+    return id === 'nastepna' && !jestNastepna(this.state.sesje, x.key) ? 'To ostatnia sesja. Nie ma następnej do pokazania.' : '';
+  }
+  przelacz(id) { const kom = this.state[id] ? '' : this.przeszkoda(id); if (kom) this.setState({ kom }); else this.setState((s) => ({ [id]: !s[id] })); }
   pokaz(p) { this.setState({ osoba: { ...czysta(p), id: p.id }, belka: true, nastepna: false, wstega: null }); this.odlicz(this.state.auto); }
   chowajBelke() { clearTimeout(this.zegar); this.setState({ belka: false }); }
   belka() {
@@ -324,8 +323,13 @@ export class Panel extends Rysunek {
     };
   }
   schowajWszystko() { clearTimeout(this.zegar); this.setState({ wstega: null, ...Object.fromEntries(FLAGI.map((f) => [f, false])) }); }
+  // Po przejściu na ostatnią sesję, która już trwa, plansza „Następna sesja” schodzi. Sama z siebie nie znika, bo sesje się opóźniają.
+  bezZapowiedzi(s, sesje, key) {
+    const byla = (s.sesje.find((x) => x.key === s.wybrana) || s.sesje[0] || {}).key;
+    return key === byla || jestNastepna(sesje, key) ? {} : { nastepna: false, ekran: { ...s.ekran, on: { ...s.ekran.on, nastepna: false } } };
+  }
   // Sesja bez partnera chowa pasek, żeby na wizji nie został partner poprzedniej
-  naSesje(key) { this.setState((s) => ({ wybrana: key, kurO: 0, strO: 0, pasek: s.pasek && idy(s.wybor[key]).some((id) => s.partnerzy.some((p) => p.id === id && !p.wyd)) })); }
+  naSesje(key) { this.setState((s) => ({ wybrana: key, kurO: 0, strO: 0, ...this.bezZapowiedzi(s, s.sesje, key), pasek: s.pasek && idy(s.wybor[key]).some((id) => s.partnerzy.some((p) => p.id === id && !p.wyd)) })); }
   sesjaObok(d) { const s = this.state, i = s.sesje.indexOf(this.ses()); if (s.sesje.length) this.naSesje(s.sesje[(i + d + s.sesje.length) % s.sesje.length].key); }
   ustaw(co, k, v) { const z = this.zakres(k, co); this.zapiszU(co, (u) => ({ ...u, [k]: Math.min(z[1], Math.max(z[0], v)) })); }
   stop() { clearTimeout(this.pt); clearInterval(this.pi); }
@@ -350,6 +354,8 @@ export class Panel extends Rysunek {
   trzymaj(i, d) { return () => { this.stop(); this.kreci(i, d); if (this.spisGalek().l[i]) this.pt = setTimeout(() => { this.pi = setInterval(() => this.kreci(i, d), 55); }, 320); }; }
 
   /* ---------- agenda ---------- */
+  /** Czy na streamie albo diodzie widać coś, co zależy od wybranej sesji */
+  sesjaNaWizji() { const st = this.naAntenie(), jest = (x) => !!(x.temat || x.sklad || x.nastepna || x.pasek); return jest(st) || (st.ekran2.wl && jest(st.ekran2.zmiany)); }
   async wczytaj() {
     let adres = this.state.zrodlo.trim(); if (!adres) return;
     if (!/^https?:\/\//i.test(adres)) adres = 'https://' + adres;
@@ -358,8 +364,8 @@ export class Panel extends Rysunek {
       const w = this.state.wczytano, tenSam = !!w && domena(w.adres) === domena(adres);
       const a = await pobierzAgende(adres, siec, tenSam ? this.state.zapytanie : null, (czyta) => this.setState({ czyta }));
       this.setState((s) => {
-        const sesje = scal(s.sesje, a.sesje, tenSam), jest = sesje.some((x) => x.key === s.wybrana);
-        return { sesje, zapytanie: a.zrodlo, wczytano: { adres, kiedy: Date.now() }, wybrana: jest ? s.wybrana : najblizsza(sesje), czyta: '', kurO: 0, strO: 0 };
+        const { sesje, wybrana, zostala } = odswiez(s.sesje, s.wybrana, a.sesje, tenSam, this.sesjaNaWizji());
+        return { sesje, zapytanie: a.zrodlo, wczytano: { adres, kiedy: Date.now() }, wybrana, ...this.bezZapowiedzi(s, sesje, wybrana), czyta: '', kurO: 0, strO: 0, ...(zostala ? { kom: 'Sesji „' + zostala.tytul + '” nie ma już w agendzie na stronie. Zostaje na liście, bo jest na wizji. Zniknie po odświeżeniu agendy, gdy ją schowasz.' } : {}) };
       });
     } catch (e) { this.setState({ czyta: '', bladAgendy: e.message }); }
   }
@@ -392,9 +398,9 @@ export class Panel extends Rysunek {
       zrodlo: s.zrodlo, zmienZrodlo: (e) => this.setState({ zrodlo: e.target.value }), czyta: !!s.czyta, wczytajTekst: s.czyta || (w && domena(w.adres) === domena(s.zrodlo) ? 'Odśwież agendę' : 'Wczytaj agendę'), wczytaj: () => this.wczytaj(),
       odczyt: s.bladAgendy || (w ? domena(w.adres) + ': ' + ileSesji(s.sesje.length) + ', ' + ileOsob(razem) + '. Odczyt ' + new Date(w.kiedy).toLocaleString('pl-PL', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '.' : 'Może to być agenda dowolnego wydarzenia.'), odczytKolor: s.bladAgendy ? '#a2291f' : '#545d76',
       szukaj: s.szukaj, zmienSzukaj: (e) => this.setState({ szukaj: e.target.value }), dni,
-      dodajSesje: () => { const key = 'w-' + nowyId(), d = new Date(); this.setState((st) => ({ sesje: ukladaj(st.sesje.concat({ key, tytul: 'Nowa sesja', data: (x && x.data) || new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10), od: '12:00', do: '', sala: '', web: [], ludzie: [], reczna: true, wlasna: true })), wybrana: key })); },
+      dodajSesje: () => { const key = 'w-' + nowyId(), d = new Date(); this.setState((st) => { const sesje = ukladaj(st.sesje.concat({ key, tytul: 'Nowa sesja', data: (x && x.data) || new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10), od: '12:00', do: '', sala: '', web: [], ludzie: [], reczna: true, wlasna: true })); return { sesje, wybrana: key, ...this.bezZapowiedzi(st, sesje, key) }; }); },
       jestSesja: !!x, wlasnaSesja: !!(x && x.wlasna), zs: { tytul: wl('tytul'), data: wl('data'), od: wl('od'), do: wl('do'), sala: wl('sala') },
-      usunSesje: () => this.setState((st) => { const sesje = st.sesje.filter((y) => y !== x); return { sesje, wybrana: najblizsza(sesje) }; }),
+      usunSesje: () => this.setState((st) => { const sesje = st.sesje.filter((y) => y !== x), wybrana = najblizsza(sesje); return { sesje, wybrana, ...this.bezZapowiedzi(st, sesje, wybrana) }; }),
       sesjaOpis: x ? [dzien(x.data), [x.od, x.do].filter(Boolean).join('–'), x.sala].filter(Boolean).join(', ') : '',
       poprawiona: !!(x && x.reczna && !x.wlasna && !x.nowaWeb && podpis(x.web || []) !== podpis(x.ludzie)), nowaWeb: !!(x && x.nowaWeb), webLista: x && x.web.length ? 'Są na niej teraz: ' + x.web.map((p) => p.imie).join(', ') + '.' : 'Nie ma na niej teraz żadnych nazwisk.',
       bezNazwiskAgenda: x && x.wlasna ? 'Dodaj pierwszą osobę przyciskiem poniżej.' : 'Na stronie nie ma jeszcze nazwisk do tej sesji. Pojawią się po odświeżeniu agendy, gdy organizator je doda. Możesz też wpisać je ręcznie.',
@@ -435,7 +441,7 @@ export class Panel extends Rysunek {
       if (l.length > 9) { const n = Math.ceil(l.length / 8), i = Math.min(str, n - 1); l = l.slice(i * 8, i * 8 + 8); while (l.length < 8) l.push(wolny); l.push(p('Dalej', () => this.setState({ [pole]: (i + 1) % n }), false, { pod: (i + 1) + ' z ' + n, tlo: '#4a5680', etykieta: 'Kolejne pozycje' })); }
       return l.concat(Array(9).fill(wolny)).slice(0, 9).map((k, i) => ({ ...k, id: nr + (i + 1) }));
     };
-    const przel = (id) => () => this.setState((y) => ({ [id]: !y[id] })), zlote = { tlo: '#bc9663', kolor: '#161b2e' }, dioda = this.diodaLista(), pusty9 = Array(9).fill(wolny), rzad9 = (l) => l.concat(pusty9).slice(0, 9);
+    const przel = (id) => () => this.przelacz(id), zlote = { tlo: '#bc9663', kolor: '#161b2e' }, dioda = this.diodaLista(), pusty9 = Array(9).fill(wolny), rzad9 = (l) => l.concat(pusty9).slice(0, 9);
     const MINI = { logo: mini(3, 13, 7, 7), belka: mini(3, 14, 24, 6), pasek: mini(23, 0, 14, 5), temat: mini(3, 2, 20, 5), sklad: mini(25, 5, 12, 13), kwadrat: mini(31, 14, 6, 6), wstega: mini(0, 19, 40, 4), nastepna: mini(0, 0, 40, 23) };
     // Czerwony klawisz: widać na streamie. Niebieski: widać na diodzie.
     const kDiody = (d, duzy) => p(d.krotko, d.klik, false, { ...(d.on ? { tlo: NIEB } : {}), ...(duzy ? MINI[d.id] : {}), id: (duzy ? 'd-' : 'dm-') + d.id, pod: d.on && !d.widac ? 'czeka' : duzy ? '' : 'na diodzie', etykieta: (d.on ? 'Schowaj z diody: ' : 'Pokaż na diodzie: ') + d.tytul });
@@ -550,7 +556,7 @@ export class Panel extends Rysunek {
       partnerzy: this.sesyjne().map((p) => ({ ...p, key: p.id, wybrany: wybrani.includes(p), ramka: wybrani.includes(p) ? '3px solid #20273f' : '1px solid #c3c9d6', lewo: kilka ? 38 : 14, nr: kilka && wybrani.includes(p) ? wybrani.indexOf(p) + 1 : '', klik: () => this.wybierzPartnera(p.id, false) })), dodajLogo: (e) => this.dodajLogo(e), jestPartner: !!partner, kilka, zKilka: (e) => this.zmienKilka(e.target.checked), coIle: s.coIle, zCoIle: (e) => this.zmienCoIle(e.target.value), usunLogoTekst: wybrani.length > 1 ? 'Usuń zaznaczone logotypy z listy (' + wybrani.length + ')' : 'Usuń wybrane logo z listy',
       odepnijPartnera: () => { const k = x ? x.key : ''; this.setState((y) => { const wybor = { ...y.wybor }; delete wybor[k]; return { wybor, pasek: false }; }); },
       usunPartnera: () => this.setState((y) => ({ partnerzy: y.partnerzy.flatMap((p) => !wybrani.includes(p) ? [p] : this.wUzyciu(y, p.id) ? [{ ...p, wyd: true }] : []), pasek: false, kurP: 0 })),
-      grafiki: DODATKI.map((d) => ({ ...d, key: d.id, ...guzik(!!st[d.id]), ramka: st[d.id] ? '#d21732' : '#d3d8e2', etykieta: (st[d.id] ? 'Schowaj: ' : 'Pokaż: ') + d.tytul, klik: () => { if (d.id === 'kwadrat') this.kwadrat(); else if (d.id === 'wstega') this.wstega(); else if (!x) this.setState({ kom: 'Najpierw wczytaj agendę albo dodaj sesję ręcznie.' }); else if (d.id === 'sklad' && !osoby.length) this.setState({ kom: 'W tej sesji nie ma jeszcze żadnych nazwisk.' }); else this.setState({ [d.id]: !st[d.id] }); } })),
+      grafiki: DODATKI.map((d) => ({ ...d, key: d.id, ...guzik(!!st[d.id]), ramka: st[d.id] ? '#d21732' : '#d3d8e2', etykieta: (st[d.id] ? 'Schowaj: ' : 'Pokaż: ') + d.tytul, klik: () => { if (d.id === 'kwadrat') this.kwadrat(); else if (d.id === 'wstega') this.wstega(); else this.przelacz(d.id); } })),
       grupy: (naE ? this.grupyDiody() : NA_GALKACH).map((g) => ({ key: g, tytul: GRUPY_DLUGO[g], suwaki: [['s', 'Rozmiar'], ['y', 'Wysokość'], ['x', 'W bok']].filter(([j]) => g + j in STD).map(([j, n]) => suwak(g + j, n)) })), mniejWszystko: () => this.wszystkie(co2, -5), wiecejWszystko: () => this.wszystkie(co2, 5), domyslne: () => this.zapiszU(co2, () => ({ ...this.std(co2) })),
       zestawy: ZESTAWY.map(([z, n]) => ({ key: z, nazwa: n, on: s.zestaw === z, tlo: s.zestaw === z ? '#20273f' : '#fff', kol: s.zestaw === z ? '#fff' : '#20273f', klik: () => this.setState({ zestaw: z }) })), innyZestaw: () => this.innyZestaw(),
       przyciski: deck ? this.przyciski() : [], pokretla: deck ? this.galki() : [], stop: this.stop,
