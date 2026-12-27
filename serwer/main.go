@@ -196,19 +196,6 @@ func zdarzenia(w http.ResponseWriter, q *http.Request) {
 
 /* ---------- pliki ---------- */
 
-var blokadaZapisu sync.Mutex
-
-func zapisz(plik string, b []byte) error {
-	blokadaZapisu.Lock()
-	defer blokadaZapisu.Unlock()
-	cel := filepath.Join(dane, plik)
-	tmp := cel + ".tmp"
-	if err := os.WriteFile(tmp, b, 0o644); err != nil {
-		return err
-	}
-	return os.Rename(tmp, cel)
-}
-
 func czytaj(plik string) []byte {
 	b, err := os.ReadFile(filepath.Join(dane, plik))
 	if err != nil || !json.Valid(b) {
@@ -485,7 +472,8 @@ func trasy(koniec func()) http.Handler {
 		studio.Lock()
 		s := studio.stan
 		studio.Unlock()
-		odpowiedz(w, map[string]any{"dane": json.RawMessage(czytaj("dane.json")), "stan": json.RawMessage(s), "wersja": wersja, "aktualizacja": akt.stan(), "folder": dane, "adres": "http://127.0.0.1:" + port + "/wyjscie", "adres2": "http://127.0.0.1:" + port + "/ekran2"})
+		d := odzyskaj("dane.json")
+		odpowiedz(w, map[string]any{"dane": json.RawMessage(d), "uwaga": uwagaODanych(), "stan": json.RawMessage(s), "wersja": wersja, "aktualizacja": akt.stan(), "folder": dane, "adres": "http://127.0.0.1:" + port + "/wyjscie", "adres2": "http://127.0.0.1:" + port + "/ekran2"})
 	})
 	m.HandleFunc("POST /stan", func(w http.ResponseWriter, q *http.Request) {
 		b, err := io.ReadAll(http.MaxBytesReader(w, q.Body, 1<<20))
@@ -557,7 +545,8 @@ func main() {
 		komunikat("Nie mogę uruchomić programu, bo port " + port + " jest zajęty przez inny program.\n\n" + err.Error())
 		os.Exit(1)
 	}
-	studio.stan = czytaj("stan.json")
+	_ = odzyskaj("dane.json") // kopia powstaje przy każdym uruchomieniu
+	studio.stan = odzyskaj("stan.json")
 	for _, e := range ekrany {
 		e.ustaw(studio.stan)
 		go e.pilnuj()
