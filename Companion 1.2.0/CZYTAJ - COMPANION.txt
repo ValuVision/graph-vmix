@@ -1,0 +1,74 @@
+﻿GRAFIKA VMIX W BITFOCUS COMPANION
+
+Stream Deck + XL obsługuje wtedy Companion. Grafika vMix zajmuje kolumny od 1 do 7.
+Kolumny 8 i 9 (dwie z prawej, 8 klawiszy) są puste we wszystkich 4 rzędach: tam kładziesz klawisze innych programów.
+Zostają na miejscu, gdy przełączasz strony Grafiki (Stream, Dioda, Sesje, Układ streamu).
+Pokrętła i pasek nad nimi nadal obsługują Grafikę, także pokrętło 6 pod kolumną 9.
+Companion musi działać na tym samym komputerze co Grafika vMix. Moduł 1.1 był sprawdzony w Companion 5.1.5.
+
+
+INSTALACJA (raz)
+
+1. Uruchom Grafika vMix.exe w wersji 1.6 lub nowszej i zostaw panel otwarty. To on rysuje klawisze i wykonuje polecenia.
+2. W panelu: zakładka "Stream Deck + XL" > "Bitfocus Companion". Panel zwolni wtedy urządzenie.
+   Zamknij też aplikację Elgato.
+3. Companion > Modules > "Import module package": plik valuvision-grafika-vmix-1.2.0.tgz
+4. Companion > Import / Export > "Import configuration": plik "Grafika vMix - strona Stream Deck XL.companionconfig"
+   - Destination Page: wybierz stronę, na której ma stać Grafika. Jej dotychczasowe klawisze zostaną zastąpione.
+   - Behavior: "[ Create new connection ]"
+   - Kliknij "Replace page ... with imported page".
+   Siatka klawiszy sama powiększy się do 9 x 6.
+5. W panelu Grafiki pojawi się "Companion połączony".
+
+
+AKTUALIZACJA Z MODUŁU 1.0 ALBO 1.1 (układ na całe 9 kolumn)
+
+Zrób to poza anteną. Programu Grafika vMix nie trzeba aktualizować, wystarczy wersja 1.6 lub nowsza.
+
+1. Kopia: Companion > Import / Export > wyeksportuj całą konfigurację i zachowaj plik.
+2. Modules > "Import module package" > valuvision-grafika-vmix-1.2.0.tgz
+3. Connections > grafika > wersja modułu: 1.2.0 > zapisz. Stara strona nadal działa, więc nic jeszcze nie znika.
+4. Import / Export > "Import configuration" > "Grafika vMix - strona Stream Deck XL.companionconfig"
+   - Destination Page: strona, na której masz teraz Grafikę. Import zastępuje CAŁĄ stronę, także kolumny 8 i 9.
+     Jeśli masz na niej własne klawisze, wybierz pustą stronę, przenieś je tam potem, a starą stronę usuń na końcu.
+   - Behavior: wybierz z listy istniejące połączenie "grafika", a nie "[ Create new connection ]".
+     Inaczej powstanie drugie, zbędne połączenie.
+   - Kliknij "Replace page ... with imported page".
+5. Sprawdź: dwie prawe kolumny są puste, a zakładki w lewym dolnym rogu przełączają strony.
+6. Dopiero teraz zaprogramuj 8 klawiszy w kolumnach 8 i 9. W Companion kolumny i rzędy liczą się od 0,
+   więc to kolumny 7 i 8, rzędy od 0 do 3.
+
+Przy kolejnych aktualizacjach samego modułu wystarczą kroki 1-3. Strony nie importuj ponownie, bo skasujesz te 8 klawiszy.
+Powrót do starego układu: zaimportuj kopię z kroku 1.
+
+
+OBSŁUGA
+
+Cztery zakładki w lewym dolnym rogu przełączają strony Grafiki. Pasek i pokrętła działają tak samo jak dotąd.
+W 7 kolumnach mieści się prawie to samo co w 9. Zmieniło się tylko:
+- Listy: do 7 osób, 6 partnerów (7 na stronie "Dioda") i 21 sesji naraz. Dłuższa lista ma na końcu klawisz "Dalej".
+- Stream: nie ma trzech klawiszy diody. Są na stronie "Dioda", tak samo jak "Włącz diodę".
+- Dioda: nie ma klawiszy "Rozmiar", "Wysokość" i "W bok". Dotknij paska albo użyj strony "Układ streamu".
+  "Włącz diodę" stoi w miejscu "Schowaj z diody", dopóki dioda jest wyłączona.
+Dotknięcie paska nad pokrętłami zmienia, co ustawiają: rozmiar, wysokość albo położenie w bok.
+Między stronami Companion przechodzisz, przesuwając palcem w bok po pasku nad pokrętłami.
+
+
+KLAWISZE NA WŁASNYCH STRONACH
+
+Companion > Buttons > Presets > grafika. Jest tam 129 gotowych klawiszy i pokręteł, przeciągasz je na dowolne miejsce.
+Kolory, nazwiska i logotypy aktualizują się same. Pokrętła kładź w dwóch najniższych rzędach, w kolumnach 0, 2, 3, 5, 6 i 8.
+
+Do makr i triggerów są też:
+- akcja "Pokaż albo schowaj grafikę" (nie przełącza, tylko ustawia),
+- odczyt "Grafika jest widoczna",
+- zmienne, np. $(grafika:sesja_tytul), $(grafika:osoba), $(grafika:partner), $(grafika:panelista_1).
+
+
+GDY COŚ NIE DZIAŁA
+
+- "Otwórz panel programu Grafika vMix" przy połączeniu: program działa, ale panel jest zamknięty.
+- Stream Deck jest czarny albo klawisze migają: w panelu Grafiki musi być wybrane "Bitfocus Companion",
+  a aplikacja Elgato zamknięta. Potem w Companion otwórz Surfaces i kliknij Rescan.
+- Napisy na pasku są bardzo małe (Companion 4): Connections > grafika > "Pasek nad pokrętłami" > "tekst".
+- Powrót do pracy bez Companion: zamknij Companion i w panelu wybierz "ten panel".

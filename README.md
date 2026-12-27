@@ -6,6 +6,10 @@ Grafiki na wizję dla Leaders Forum: logo, belka, partner sesji, tytuł, lista p
 
 Najnowsza wersja: [Grafika-vMix.zip](https://github.com/ValuVision/graph-vmix/raw/main/pobierz/Grafika-vMix.zip). Rozpakuj plik i uruchom `Program/Grafika vMix.exe`. Instrukcja jest obok, w pliku `CZYTAJ NAJPIERW.txt`.
 
+## Bitfocus Companion i Stream Deck + XL
+
+Najnowsze ustawienia są w folderze [Companion 1.2.0](Companion%201.2.0): moduł, gotowa strona, obrazek z układem klawiszy i instrukcja (`CZYTAJ - COMPANION.txt`). Kolumny 8 i 9 są na niej puste, na klawisze innych programów. Użyj tych plików zamiast starszych z `wydanie` i z ZIP-a: tam do następnego wydania jest jeszcze moduł 1.1.0 i strona na 9 kolumn.
+
 ## Aktualizacje
 
 Od wersji 1.6 program sam sprawdza `wydanie/wersja.json` w gałęzi `main`, pobiera nową wersję i sprawdza sumy SHA-256. Instaluje ją dopiero po kliknięciu w panelu. Poprzednia wersja zostaje w folderze `dane` i można do niej wrócić w Ustawieniach.
@@ -19,6 +23,7 @@ Repozytorium musi być publiczne. Prywatnego program nie odczyta.
 | `src` | panel, grafiki, Stream Deck, odczyt agendy (Preact) |
 | `serwer` | program dla Windows (Go): serwer lokalny, NDI, Spout, aktualizacje |
 | `companion-module` | moduł i gotowa strona dla Bitfocus Companion |
+| `Companion 1.2.0` | gotowe pliki do wgrania w Companion |
 | `instrukcja` | teksty instrukcji dołączane do programu |
 | `wydanie` | pliki bieżącej wersji, z których program się aktualizuje |
 | `pobierz` | ta sama wersja w jednym pliku ZIP |
