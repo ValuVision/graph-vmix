@@ -1,6 +1,7 @@
 import { InstanceBase, InstanceStatus, combineRgb, runEntrypoint } from '@companion-module/base'
 import { Polaczenie } from './polaczenie.js'
 import { FLAGI, GRUPY, GRUPY_POKRETEL, KLAWISZE, POKRETLA, STRONY } from './lista.js'
+import { uklad7 } from './uklad.js'
 
 const kolor = (h) => (/^#[0-9a-f]{6}$/i.test(h || '') ? combineRgb(parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)) : 0)
 const CZARNY = { text: '', bgcolor: 0, color: combineRgb(255, 255, 255) }
@@ -14,6 +15,8 @@ class Grafika extends InstanceBase {
 		this.strony = {}
 		this.galki = {}
 		this.wyglad = {}
+		this.widoki = {}
+		this.siodemka = { klawisze: [], dalej: {} }
 		this.stan = null
 		this.czeka = new Map()
 		this.p = new Polaczenie({
@@ -59,7 +62,12 @@ class Grafika extends InstanceBase {
 			else this.updateStatus(InstanceStatus.UnknownWarning, 'Otwórz panel programu Grafika vMix')
 			this.checkFeedbacks('dziala')
 		} else if (n === 'stan') {
+			// Nowa sesja to nowa lista osób, więc oglądamy ją od początku
+			const sesja = JSON.stringify([(x.sesja || {}).tytul, (x.sesja || {}).od])
+			if (sesja !== this.bylaSesja) this.widoki.osoba = 0
+			this.bylaSesja = sesja
 			this.stan = x
+			this.odswiez(new Set())
 			this.checkFeedbacks('na_wizji')
 			this.przepiszZmienne()
 		} else if (n === 'wyglad') {
@@ -78,19 +86,41 @@ class Grafika extends InstanceBase {
 	}
 	// Przerysowuje tylko klawisze, których wygląd się zmienił
 	odswiez(zmiana) {
-		const l = []
+		const l = [], byl = this.siodemka
+		this.siodemka = uklad7(this.strona, this.strony, this.wyglad, this.widoki)
+		// „Dalej” ma kolor zakładek, które nie są otwarte
+		const z = this.wyglad[this.siodemka.klawisze.find((x) => x.includes(':') && !x.endsWith(':' + this.strona))] || {}
+		this.siodemka.barwa = { color: kolor(z.kol || '#ffffff'), bgcolor: kolor(z.tlo) }
+		const przebarwione = JSON.stringify(this.siodemka.barwa) !== JSON.stringify(byl.barwa)
+		const inny = (nr) => { const id = this.siodemka.klawisze[nr - 1]; return id !== byl.klawisze[nr - 1] || (przebarwione && !!this.siodemka.dalej[id]) || JSON.stringify(this.siodemka.dalej[id]) !== JSON.stringify(byl.dalej[id]) }
 		for (const [id, f] of this.czeka) {
-			if (!zmiana || zmiana.has(this.idOdczytu(f))) l.push(id)
+			if (!zmiana || zmiana.has(this.idOdczytu(f)) || (f.typ === 'siedem_klawisz' && inny(f.nr))) l.push(id)
 		}
 		if (l.length) this.checkFeedbacksById(...l)
 	}
 	idOdczytu(f) {
 		if (f.typ === 'strona_klawisz') return this.idKlawisza(f.nr)
+		if (f.typ === 'siedem_klawisz') return this.id7(f.nr)
 		if (f.typ === 'strona_pokretlo') return this.idPokretla(f.nr)
 		return f.co
 	}
 	idKlawisza(nr) {
 		return (this.strony[this.strona] || [])[nr - 1] || ''
+	}
+	id7(nr) {
+		return this.siodemka.klawisze[nr - 1] || ''
+	}
+	nacisnij7(id) {
+		const d = this.siodemka.dalej[id]
+		if (!d) return this.nacisnij(id)
+		this.widoki[d.id] = d.nastepny
+		this.odswiez(new Set())
+		if (d.panel) return this.nacisnij(d.panel)
+	}
+	pokaz7(id, tryb) {
+		const d = this.siodemka.dalej[id]
+		if (!d) return this.pokaz(id, tryb)
+		return { text: 'Dalej' + (d.opis ? '\n' + d.opis : ''), size: '18', ...this.siodemka.barwa, png64: PUSTY }
 	}
 	idPokretla(nr) {
 		return (this.galki[this.strona] || [])[nr - 1] || ''
@@ -145,6 +175,7 @@ class Grafika extends InstanceBase {
 			pokretlo: { name: 'Obróć pokrętło Grafiki', options: [co(POKRETLA), ...zabki], callback: async (a, k) => this.krec(a.options.co, await this.zabki(a, k)) },
 			pokretlo_wcisnij: { name: 'Wciśnij pokrętło Grafiki', options: [co(POKRETLA)], callback: (a) => this.p.wyslij({ typ: 'wcisk', id: a.options.co }) },
 			strona_klawisz: { name: 'Gotowa strona: naciśnij klawisz nr', options: [nr(36)], callback: (a) => this.nacisnij(this.idKlawisza(a.options.nr)) },
+			siedem_klawisz: { name: 'Strona na 7 kolumn: naciśnij klawisz nr', options: [nr(28)], callback: (a) => this.nacisnij7(this.id7(a.options.nr)) },
 			strona_pokretlo: { name: 'Gotowa strona: obróć pokrętło nr', options: [nr(6), ...zabki], callback: async (a, k) => this.krec(this.idPokretla(a.options.nr), await this.zabki(a, k)) },
 			strona_pokretlo_wcisnij: { name: 'Gotowa strona: wciśnij pokrętło nr', options: [nr(6)], callback: (a) => this.p.wyslij({ typ: 'wcisk', id: this.idPokretla(a.options.nr) }) },
 			strona_pasek: { name: 'Gotowa strona: dotknij paska (rozmiar, wysokość, w bok)', options: [nr(6)], callback: (a) => this.p.wyslij({ typ: 'dotyk', id: this.idPokretla(a.options.nr) }) },
@@ -159,13 +190,14 @@ class Grafika extends InstanceBase {
 	odczyty() {
 		const tryb = { type: 'dropdown', id: 'tryb', label: 'Jak pokazać', default: 'obraz', choices: [{ id: 'obraz', label: 'tak jak w panelu Grafiki' }, { id: 'tekst', label: 'tekst i kolor' }] }
 		const spis = (typ, f) => ({ subscribe: f, unsubscribe: (x) => this.czeka.delete(x.id) }), zapisz = (x, typ) => this.czeka.set(x.id, { typ, nr: Number(x.options.nr), co: x.options.co })
-		const wyglad = (typ, name, options, id, jak) => ({ type: 'advanced', name, options, affectedProperties: ['text', 'size', 'color', 'bgcolor', 'png64'], ...spis(typ, (x) => zapisz(x, typ)), callback: (x) => { zapisz(x, typ); return this.pokaz(id(x), jak(x), (KLAWISZE.concat(POKRETLA).find((k) => k.id === x.options.co) || {}).label) } })
+		const wyglad = (typ, name, options, id, jak, rysuj) => ({ type: 'advanced', name, options, affectedProperties: ['text', 'size', 'color', 'bgcolor', 'png64'], ...spis(typ, (x) => zapisz(x, typ)), callback: (x) => { zapisz(x, typ); return rysuj ? rysuj(id(x), jak(x)) : this.pokaz(id(x), jak(x), (KLAWISZE.concat(POKRETLA).find((k) => k.id === x.options.co) || {}).label) } })
 		const nr = (max) => ({ type: 'number', id: 'nr', label: 'Numer', default: 1, min: 1, max }), co = (choices) => ({ type: 'dropdown', id: 'co', label: 'Co', default: choices[0].id, choices, minChoicesForSearch: 5 })
 		const pasek = () => (this.config.pasek === 'tekst' ? 'tekst' : 'obraz')
 		return {
 			klawisz: wyglad('klawisz', 'Wygląd klawisza Grafiki', [co(KLAWISZE), tryb], (x) => x.options.co, (x) => x.options.tryb),
 			pokretlo: wyglad('pokretlo', 'Wygląd pokrętła Grafiki', [co(POKRETLA)], (x) => x.options.co, pasek),
 			strona_klawisz: wyglad('strona_klawisz', 'Gotowa strona: wygląd klawisza nr', [nr(36), tryb], (x) => this.idKlawisza(Number(x.options.nr)), (x) => x.options.tryb),
+			siedem_klawisz: wyglad('siedem_klawisz', 'Strona na 7 kolumn: wygląd klawisza nr', [nr(28), tryb], (x) => this.id7(Number(x.options.nr)), (x) => x.options.tryb, (id, t) => this.pokaz7(id, t)),
 			strona_pokretlo: wyglad('strona_pokretlo', 'Gotowa strona: wygląd pokrętła nr', [nr(6)], (x) => this.idPokretla(Number(x.options.nr)), pasek),
 			na_wizji: {
 				type: 'boolean',

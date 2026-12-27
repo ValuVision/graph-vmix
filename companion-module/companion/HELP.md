@@ -6,7 +6,7 @@ Steruje programem **Grafika vMix** działającym na tym samym komputerze co Comp
 2. W panelu, w zakładce „Stream Deck + XL”, wybierz „Bitfocus Companion”.
 3. Adres `127.0.0.1` i port `8790` zostaw bez zmian.
 
-**Gotowa strona:** zaimportuj plik `Grafika vMix - strona Stream Deck XL.companionconfig` w Import / Export.
+**Gotowa strona:** zaimportuj plik `Grafika vMix - strona Stream Deck XL.companionconfig` w Import / Export. Grafika zajmuje kolumny 1-7, a kolumny 8 i 9 są puste dla innych programów.
 
 **Pokrętła:** od lewej belka, partner, tytuł, lista, płytka i pasek partnerów. Dotknięcie paska nad nimi zmienia parametr: rozmiar, wysokość, w bok.
 

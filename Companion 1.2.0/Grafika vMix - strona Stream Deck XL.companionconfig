@@ -1,0 +1,2492 @@
+{
+	"version": 9,
+	"type": "page",
+	"companionBuild": "4.2.6",
+	"page": {
+		"name": "Grafika vMix",
+		"controls": {
+			"0": {
+				"0": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0001",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 1,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0002",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 1
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"1": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0003",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 2,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0004",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 2
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"2": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0005",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 3,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0006",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 3
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"3": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0007",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 4,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0008",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 4
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"4": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0009",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 5,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0010",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 5
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"5": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0011",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 6,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0012",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 6
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"6": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0013",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 7,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0014",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 7
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				}
+			},
+			"1": {
+				"0": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0015",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 8,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0016",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 8
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"1": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0017",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 9,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0018",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 9
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"2": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0019",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 10,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0020",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 10
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"3": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0021",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 11,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0022",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 11
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"4": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0023",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 12,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0024",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 12
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"5": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0025",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 13,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0026",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 13
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"6": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0027",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 14,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0028",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 14
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				}
+			},
+			"2": {
+				"0": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0029",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 15,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0030",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 15
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"1": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0031",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 16,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0032",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 16
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"2": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0033",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 17,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0034",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 17
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"3": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0035",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 18,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0036",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 18
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"4": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0037",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 19,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0038",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 19
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"5": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0039",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 20,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0040",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 20
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"6": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0041",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 21,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0042",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 21
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				}
+			},
+			"3": {
+				"0": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0043",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 22,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0044",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 22
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"1": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0045",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 23,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0046",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 23
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"2": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0047",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 24,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0048",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 24
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"3": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0049",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 25,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0050",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 25
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"4": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0051",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 26,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0052",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 26
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"5": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0053",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 27,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0054",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 27
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"6": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": false,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0055",
+							"definitionId": "siedem_klawisz",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 28,
+								"tryb": "obraz"
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0056",
+										"definitionId": "siedem_klawisz",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 28
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": []
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				}
+			},
+			"4": {
+				"0": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": true,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0057",
+							"definitionId": "strona_pokretlo",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 1
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0058",
+										"definitionId": "strona_pasek",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 1
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": [],
+								"rotate_left": [
+									{
+										"type": "action",
+										"id": "gv0059",
+										"definitionId": "strona_pokretlo",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 1,
+											"kier": "lewo",
+											"ile": "$(this:delta)"
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"rotate_right": [
+									{
+										"type": "action",
+										"id": "gv0060",
+										"definitionId": "strona_pokretlo",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 1,
+											"kier": "prawo",
+											"ile": "$(this:delta)"
+										},
+										"upgradeIndex": -1
+									}
+								]
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"2": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": true,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0064",
+							"definitionId": "strona_pokretlo",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 2
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0065",
+										"definitionId": "strona_pasek",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 2
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": [],
+								"rotate_left": [
+									{
+										"type": "action",
+										"id": "gv0066",
+										"definitionId": "strona_pokretlo",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 2,
+											"kier": "lewo",
+											"ile": "$(this:delta)"
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"rotate_right": [
+									{
+										"type": "action",
+										"id": "gv0067",
+										"definitionId": "strona_pokretlo",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 2,
+											"kier": "prawo",
+											"ile": "$(this:delta)"
+										},
+										"upgradeIndex": -1
+									}
+								]
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"3": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": true,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0071",
+							"definitionId": "strona_pokretlo",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 3
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0072",
+										"definitionId": "strona_pasek",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 3
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": [],
+								"rotate_left": [
+									{
+										"type": "action",
+										"id": "gv0073",
+										"definitionId": "strona_pokretlo",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 3,
+											"kier": "lewo",
+											"ile": "$(this:delta)"
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"rotate_right": [
+									{
+										"type": "action",
+										"id": "gv0074",
+										"definitionId": "strona_pokretlo",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 3,
+											"kier": "prawo",
+											"ile": "$(this:delta)"
+										},
+										"upgradeIndex": -1
+									}
+								]
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"5": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": true,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0078",
+							"definitionId": "strona_pokretlo",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 4
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0079",
+										"definitionId": "strona_pasek",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 4
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": [],
+								"rotate_left": [
+									{
+										"type": "action",
+										"id": "gv0080",
+										"definitionId": "strona_pokretlo",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 4,
+											"kier": "lewo",
+											"ile": "$(this:delta)"
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"rotate_right": [
+									{
+										"type": "action",
+										"id": "gv0081",
+										"definitionId": "strona_pokretlo",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 4,
+											"kier": "prawo",
+											"ile": "$(this:delta)"
+										},
+										"upgradeIndex": -1
+									}
+								]
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"6": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": true,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0085",
+							"definitionId": "strona_pokretlo",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 5
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0086",
+										"definitionId": "strona_pasek",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 5
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": [],
+								"rotate_left": [
+									{
+										"type": "action",
+										"id": "gv0087",
+										"definitionId": "strona_pokretlo",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 5,
+											"kier": "lewo",
+											"ile": "$(this:delta)"
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"rotate_right": [
+									{
+										"type": "action",
+										"id": "gv0088",
+										"definitionId": "strona_pokretlo",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 5,
+											"kier": "prawo",
+											"ile": "$(this:delta)"
+										},
+										"upgradeIndex": -1
+									}
+								]
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"8": {
+					"type": "button",
+					"style": {
+						"text": "",
+						"textExpression": false,
+						"size": "auto",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": true,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [
+						{
+							"type": "feedback",
+							"id": "gv0092",
+							"definitionId": "strona_pokretlo",
+							"connectionId": "grafika-vmix",
+							"options": {
+								"nr": 6
+							},
+							"isInverted": false,
+							"upgradeIndex": -1
+						}
+					],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0093",
+										"definitionId": "strona_pasek",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 6
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": [],
+								"rotate_left": [
+									{
+										"type": "action",
+										"id": "gv0094",
+										"definitionId": "strona_pokretlo",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 6,
+											"kier": "lewo",
+											"ile": "$(this:delta)"
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"rotate_right": [
+									{
+										"type": "action",
+										"id": "gv0095",
+										"definitionId": "strona_pokretlo",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 6,
+											"kier": "prawo",
+											"ile": "$(this:delta)"
+										},
+										"upgradeIndex": -1
+									}
+								]
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				}
+			},
+			"5": {
+				"0": {
+					"type": "button",
+					"style": {
+						"text": "Pokrętło 1",
+						"textExpression": false,
+						"size": "14",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": true,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0061",
+										"definitionId": "strona_pokretlo_wcisnij",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 1
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": [],
+								"rotate_left": [
+									{
+										"type": "action",
+										"id": "gv0062",
+										"definitionId": "strona_pokretlo",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 1,
+											"kier": "lewo",
+											"ile": "$(this:delta)"
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"rotate_right": [
+									{
+										"type": "action",
+										"id": "gv0063",
+										"definitionId": "strona_pokretlo",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 1,
+											"kier": "prawo",
+											"ile": "$(this:delta)"
+										},
+										"upgradeIndex": -1
+									}
+								]
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"2": {
+					"type": "button",
+					"style": {
+						"text": "Pokrętło 2",
+						"textExpression": false,
+						"size": "14",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": true,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0068",
+										"definitionId": "strona_pokretlo_wcisnij",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 2
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": [],
+								"rotate_left": [
+									{
+										"type": "action",
+										"id": "gv0069",
+										"definitionId": "strona_pokretlo",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 2,
+											"kier": "lewo",
+											"ile": "$(this:delta)"
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"rotate_right": [
+									{
+										"type": "action",
+										"id": "gv0070",
+										"definitionId": "strona_pokretlo",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 2,
+											"kier": "prawo",
+											"ile": "$(this:delta)"
+										},
+										"upgradeIndex": -1
+									}
+								]
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"3": {
+					"type": "button",
+					"style": {
+						"text": "Pokrętło 3",
+						"textExpression": false,
+						"size": "14",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": true,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0075",
+										"definitionId": "strona_pokretlo_wcisnij",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 3
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": [],
+								"rotate_left": [
+									{
+										"type": "action",
+										"id": "gv0076",
+										"definitionId": "strona_pokretlo",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 3,
+											"kier": "lewo",
+											"ile": "$(this:delta)"
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"rotate_right": [
+									{
+										"type": "action",
+										"id": "gv0077",
+										"definitionId": "strona_pokretlo",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 3,
+											"kier": "prawo",
+											"ile": "$(this:delta)"
+										},
+										"upgradeIndex": -1
+									}
+								]
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"5": {
+					"type": "button",
+					"style": {
+						"text": "Pokrętło 4",
+						"textExpression": false,
+						"size": "14",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": true,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0082",
+										"definitionId": "strona_pokretlo_wcisnij",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 4
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": [],
+								"rotate_left": [
+									{
+										"type": "action",
+										"id": "gv0083",
+										"definitionId": "strona_pokretlo",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 4,
+											"kier": "lewo",
+											"ile": "$(this:delta)"
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"rotate_right": [
+									{
+										"type": "action",
+										"id": "gv0084",
+										"definitionId": "strona_pokretlo",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 4,
+											"kier": "prawo",
+											"ile": "$(this:delta)"
+										},
+										"upgradeIndex": -1
+									}
+								]
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"6": {
+					"type": "button",
+					"style": {
+						"text": "Pokrętło 5",
+						"textExpression": false,
+						"size": "14",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": true,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0089",
+										"definitionId": "strona_pokretlo_wcisnij",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 5
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": [],
+								"rotate_left": [
+									{
+										"type": "action",
+										"id": "gv0090",
+										"definitionId": "strona_pokretlo",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 5,
+											"kier": "lewo",
+											"ile": "$(this:delta)"
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"rotate_right": [
+									{
+										"type": "action",
+										"id": "gv0091",
+										"definitionId": "strona_pokretlo",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 5,
+											"kier": "prawo",
+											"ile": "$(this:delta)"
+										},
+										"upgradeIndex": -1
+									}
+								]
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				},
+				"8": {
+					"type": "button",
+					"style": {
+						"text": "Pokrętło 6",
+						"textExpression": false,
+						"size": "14",
+						"png64": null,
+						"alignment": "center:center",
+						"pngalignment": "center:center",
+						"color": 16777215,
+						"bgcolor": 0,
+						"show_topbar": false
+					},
+					"options": {
+						"rotaryActions": true,
+						"stepProgression": "auto"
+					},
+					"feedbacks": [],
+					"steps": {
+						"0": {
+							"action_sets": {
+								"down": [
+									{
+										"type": "action",
+										"id": "gv0096",
+										"definitionId": "strona_pokretlo_wcisnij",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 6
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"up": [],
+								"rotate_left": [
+									{
+										"type": "action",
+										"id": "gv0097",
+										"definitionId": "strona_pokretlo",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 6,
+											"kier": "lewo",
+											"ile": "$(this:delta)"
+										},
+										"upgradeIndex": -1
+									}
+								],
+								"rotate_right": [
+									{
+										"type": "action",
+										"id": "gv0098",
+										"definitionId": "strona_pokretlo",
+										"connectionId": "grafika-vmix",
+										"options": {
+											"nr": 6,
+											"kier": "prawo",
+											"ile": "$(this:delta)"
+										},
+										"upgradeIndex": -1
+									}
+								]
+							},
+							"options": {
+								"runWhileHeld": []
+							}
+						}
+					},
+					"localVariables": []
+				}
+			}
+		},
+		"gridSize": {
+			"minColumn": 0,
+			"maxColumn": 8,
+			"minRow": 0,
+			"maxRow": 5
+		}
+	},
+	"instances": {
+		"grafika-vmix": {
+			"label": "grafika",
+			"moduleId": "valuvision-grafika-vmix",
+			"moduleVersionId": "1.2.0",
+			"updatePolicy": "manual",
+			"lastUpgradeIndex": -1,
+			"sortOrder": 0
+		}
+	},
+	"connectionCollections": [],
+	"oldPageNumber": 1
+}
