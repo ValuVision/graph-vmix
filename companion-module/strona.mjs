@@ -13,7 +13,8 @@ const guzik = (text, feedbacks, down, obrot, size = 'auto') => ({
 	localVariables: [],
 })
 const controls = { 0: {}, 1: {}, 2: {}, 3: {}, 4: {}, 5: {} }
-for (let i = 0; i < 36; i++) controls[Math.floor(i / 9)][i % 9] = guzik('', [odczyt('strona_klawisz', { nr: i + 1, tryb: 'obraz' })], [akcja('strona_klawisz', { nr: i + 1 })])
+// Grafika zajmuje kolumny 1-7. Kolumny 8 i 9 zostają puste we wszystkich 4 rzędach: tam stoją klawisze innych programów
+for (let i = 0; i < 28; i++) controls[Math.floor(i / 7)][i % 7] = guzik('', [odczyt('siedem_klawisz', { nr: i + 1, tryb: 'obraz' })], [akcja('siedem_klawisz', { nr: i + 1 })])
 // Sześć pokręteł stoi pod kolumnami 1, 3, 4, 6, 7 i 9: tak widzi je Companion
 ;[0, 2, 3, 5, 6, 8].forEach((k, i) => {
 	const nr = i + 1, obrot = (kier) => [akcja('strona_pokretlo', { nr, kier, ile: '$(this:delta)' })]
@@ -25,7 +26,7 @@ const plik = {
 	type: 'page',
 	companionBuild: '4.2.6',
 	page: { name: 'Grafika vMix', controls, gridSize: { minColumn: 0, maxColumn: 8, minRow: 0, maxRow: 5 } },
-	instances: { [P]: { label: 'grafika', moduleId: 'valuvision-grafika-vmix', moduleVersionId: '1.1.0', updatePolicy: 'manual', lastUpgradeIndex: -1, sortOrder: 0 } },
+	instances: { [P]: { label: 'grafika', moduleId: 'valuvision-grafika-vmix', moduleVersionId: JSON.parse(fs.readFileSync(new URL('package.json', import.meta.url))).version, updatePolicy: 'manual', lastUpgradeIndex: -1, sortOrder: 0 } },
 	connectionCollections: [],
 	oldPageNumber: 1,
 }
