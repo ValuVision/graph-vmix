@@ -33,7 +33,7 @@ const (
 	ua      = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
 )
 
-var wersja = "1.7.0" // zmienna, żeby dało się zbudować starszą wersję do prób aktualizacji
+var wersja = "1.8.0" // zmienna, żeby dało się zbudować starszą wersję do prób aktualizacji
 
 //go:embed index.html
 var wbudowany []byte
@@ -538,12 +538,18 @@ func main() {
 
 	l, err := gniazdo()
 	if err != nil {
-		if dziala() { // program już działa: tylko pokazujemy panel
+		if !dziala() {
+			komunikat("Nie mogę uruchomić programu, bo port " + port + " jest zajęty przez inny program.\n\n" + err.Error())
+			os.Exit(1)
+		}
+		if l, err = przejmij(pytanie); err != nil {
+			komunikat(err.Error())
+			os.Exit(1)
+		}
+		if l == nil { // zostaje program, który już działa: tylko pokazujemy panel
 			otworz(panel)
 			return
 		}
-		komunikat("Nie mogę uruchomić programu, bo port " + port + " jest zajęty przez inny program.\n\n" + err.Error())
-		os.Exit(1)
 	}
 	_ = odzyskaj("dane.json") // kopia powstaje przy każdym uruchomieniu
 	studio.stan = odzyskaj("stan.json")

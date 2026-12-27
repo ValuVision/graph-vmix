@@ -1,10 +1,11 @@
-GRAFIKA VMIX 1.7 - JAK URUCHOMIĆ
+GRAFIKA VMIX 1.8 - JAK URUCHOMIĆ
 
 1. Rozpakuj ZIP i przenieś folder "Program" w stałe miejsce, np. do Dokumentów.
    Nie uruchamiaj programu z wnętrza pliku ZIP.
 2. Kliknij dwa razy "Grafika vMix.exe". Otworzy się panel w osobnym oknie Chrome albo Edge.
    Jeśli Windows pokaże niebieskie okno, kliknij "Więcej informacji", a potem "Uruchom mimo to".
-   Program nie ma płatnego podpisu cyfrowego, stąd to ostrzeżenie.
+   Windows ostrzega tak przed programami, których jeszcze nie zna.
+   Jeśli program zapyta, czy zamknąć działającą starszą wersję, kliknij "Tak". Przejmie jej agendę, logotypy i ustawienia.
 3. Zakładka Agenda: podaj adres strony i kliknij "Wczytaj agendę".
 4. vMix: Add Input > Web Browser, adres http://127.0.0.1:8790/wyjscie, rozmiar 1920 x 1080.
    Włącz to wejście jako Overlay i zostaw na stałe.

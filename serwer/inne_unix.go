@@ -19,4 +19,5 @@ func przegladarka() string {
 
 func otworzDomyslna(adres string) { _ = exec.Command("open", adres).Start() }
 func komunikat(s string)          { fmt.Fprintln(os.Stderr, s) }
+func pytanie(string) bool         { return false }
 func bezOkna(*exec.Cmd)           {}
