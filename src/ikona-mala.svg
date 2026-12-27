@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><title>LowerBird, trzy kolory</title>
+<defs><linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3A3F3D"/><stop offset="1" stop-color="#121514"/></linearGradient><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#A4FFE0"/><stop offset="1" stop-color="#4CCF9F"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8CC6FF"/><stop offset="1" stop-color="#2F86D6"/></linearGradient><linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF06A"/><stop offset="1" stop-color="#E6B400"/></linearGradient></defs>
+<rect x="8" y="8" width="240" height="240" rx="54" fill="#6A716E"/><rect x="13" y="13" width="230" height="230" rx="49" fill="url(#t)"/>
+<path fill="url(#c)" d="M182 76L222 94L182 112Z"/><path fill="url(#a)" d="M44 94H122A33 33 0 0 1 188 94A72 70 0 0 1 44 94Z"/><path fill="url(#b)" d="M78 110H126V152A48 42 0 0 1 78 110Z"/><circle cx="157" cy="90" r="13" fill="#121514"/><path fill="#FFFFFF" d="M36 164H220V204H36Z"/><path fill="#E5243F" d="M36 164H56V204H36Z"/>
+</svg>

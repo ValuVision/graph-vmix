@@ -33,7 +33,7 @@ const (
 	ua      = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
 )
 
-var wersja = "1.8.0" // zmienna, żeby dało się zbudować starszą wersję do prób aktualizacji
+var wersja = "1.8.1" // zmienna, żeby dało się zbudować starszą wersję do prób aktualizacji
 
 //go:embed index.html
 var wbudowany []byte
