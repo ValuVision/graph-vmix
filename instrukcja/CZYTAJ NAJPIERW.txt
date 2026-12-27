@@ -136,6 +136,8 @@ LOGO LEADERS FORUM
 DANE
 
 Agenda, poprawki, logotypy i ustawienia zapisują się w folderze "dane" obok programu.
+Program sam trzyma tam kopię zapasową agendy i ustawień (dane.kopia.json), najwyżej o kilka minut starszą.
+Gdy plik z danymi się uszkodzi, wróci do kopii i powie o tym w panelu. Uszkodzony plik zostaje w folderze.
 Żeby przenieść program na inny komputer, skopiuj cały folder "Program".
 
 NDI® to zastrzeżony znak towarowy Vizrt NDI AB, https://ndi.video
