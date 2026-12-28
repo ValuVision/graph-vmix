@@ -1,0 +1,50 @@
+{
+  "wersja": "1.8.1",
+  "data": "2026-12-28",
+  "zmiany": [
+    "Nowy wygląd panelu w trzech kolorach do wyboru: Resolume, Pixera i vMix. Grafika na antenie wygląda tak samo.",
+    "Program trzyma kopię zapasową agendy i ustawień i sam do niej wraca, gdy plik się uszkodzi.",
+    "Belka znika na czas także po odświeżeniu panelu, a odświeżenie agendy nie zmienia sesji na wizji.",
+    "Nowy moduł Companion 1.2.0 zostawia na Stream Deck + XL kolumny 8 i 9 wolne. Moduł trzeba wgrać w Companion ręcznie.",
+    "Nowa ikona programu."
+  ],
+  "pliki": [
+    {
+      "nazwa": "Grafika vMix.exe",
+      "adres": "https://raw.githubusercontent.com/ValuVision/graph-vmix/be47686596fc6170637e6609222866b9e5d88a49/wydanie/Grafika%20vMix.exe",
+      "sha256": "91ce22d2d2e515cbfaace3508613f78aae5439fd034e6d200cfcb7b246ed3a7c",
+      "rozmiar": 9155072,
+      "program": true
+    },
+    {
+      "nazwa": "CZYTAJ NAJPIERW.txt",
+      "adres": "https://raw.githubusercontent.com/ValuVision/graph-vmix/be47686596fc6170637e6609222866b9e5d88a49/wydanie/CZYTAJ%20NAJPIERW.txt",
+      "sha256": "85fd7095ae69ec45f2f315828591fbe6e2904823bf187121ecd0df88b7cccb0d",
+      "rozmiar": 9267
+    },
+    {
+      "nazwa": "Companion/CZYTAJ - COMPANION.txt",
+      "adres": "https://raw.githubusercontent.com/ValuVision/graph-vmix/be47686596fc6170637e6609222866b9e5d88a49/wydanie/Companion/CZYTAJ%20-%20COMPANION.txt",
+      "sha256": "c85343036f880e42f9d162441983f1a1dd50bc7719a312a2cb420ac85ad12501",
+      "rozmiar": 4704
+    },
+    {
+      "nazwa": "Companion/Grafika vMix - strona Stream Deck XL.companionconfig",
+      "adres": "https://raw.githubusercontent.com/ValuVision/graph-vmix/be47686596fc6170637e6609222866b9e5d88a49/wydanie/Companion/Grafika%20vMix%20-%20strona%20Stream%20Deck%20XL.companionconfig",
+      "sha256": "5fd3b87104b7bd619012e960df669b072c205ba5963e17a46a352267bf388fdb",
+      "rozmiar": 52954
+    },
+    {
+      "nazwa": "Companion/valuvision-grafika-vmix-1.2.0.tgz",
+      "adres": "https://raw.githubusercontent.com/ValuVision/graph-vmix/be47686596fc6170637e6609222866b9e5d88a49/wydanie/Companion/valuvision-grafika-vmix-1.2.0.tgz",
+      "sha256": "8873fcc2b18905595d67acd59f12eaec96a231732a3affceecfe8a7383630b72",
+      "rozmiar": 29031
+    },
+    {
+      "nazwa": "index.html",
+      "adres": "https://raw.githubusercontent.com/ValuVision/graph-vmix/be47686596fc6170637e6609222866b9e5d88a49/wydanie/index.html",
+      "sha256": "548f248660be6a430d847455f8afa297dddbbda72c2c03a118e931983f9e09ef",
+      "rozmiar": 1047668
+    }
+  ]
+}
