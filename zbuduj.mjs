@@ -12,13 +12,15 @@ const L = '@fontsource/lato/files/lato-', J = '@fontsource-variable/plus-jakarta
 const css = [krój('Lato', 700, L + 'latin-700-normal.woff2', L + 'latin-ext-700-normal.woff2'), krój('Lato', 900, L + 'latin-900-normal.woff2', L + 'latin-ext-900-normal.woff2'), krój('Jakarta', '200 800', J + 'latin-wght-normal.woff2', J + 'latin-ext-wght-normal.woff2')].join('\n');
 // Styl panelu: kroje Barlow wchodzą do pliku, żeby panel działał bez internetu
 const stylPanelu = (readFileSync('src/ui.css', 'utf8') + readFileSync('src/ui-dodatki.css', 'utf8')).replace(/url\(\.\/fonts\/([\w-]+\.woff2)\)/g, (_, n) => 'url(data:font/woff2;base64,' + readFileSync('src/fonts/' + n).toString('base64') + ')');
+// Ikona programu: okno i pasek zadań biorą wersję na małe rozmiary, nagłówek panelu dużą
+const ikona = (n) => 'data:image/svg+xml;base64,' + readFileSync('src/' + n).toString('base64');
 const html = `<!doctype html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>Grafika vMix</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2320273f'/%3E%3Cpath fill='%23fff' d='M4 18h24v8H4z'/%3E%3Cpath fill='%23d21732' d='M4 18h6v8H4z'/%3E%3C/svg%3E">
+<link rel="icon" href="${ikona('ikona-mala.svg')}">
 <style>
 ${css}
 ${readFileSync('src/panel.css', 'utf8')}
@@ -32,6 +34,7 @@ html.okno{cursor:none}html.okno.mysz{cursor:default}
 <style id="styl-panelu" media="not all">
 /* Barlow: Copyright 2017 The Barlow Project Authors, SIL Open Font License 1.1 (openfontlicense.org) */
 ${stylPanelu}
+.ikona-programu{width:44px;height:44px;flex:none;background:url(${ikona('ikona.svg')}) center/contain no-repeat}
 </style>
 </head>
 <body>
