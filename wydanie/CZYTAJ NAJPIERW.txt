@@ -1,10 +1,11 @@
-﻿GRAFIKA VMIX 1.6 - JAK URUCHOMIĆ
+﻿GRAFIKA VMIX 1.8 - JAK URUCHOMIĆ
 
 1. Rozpakuj ZIP i przenieś folder "Program" w stałe miejsce, np. do Dokumentów.
    Nie uruchamiaj programu z wnętrza pliku ZIP.
 2. Kliknij dwa razy "Grafika vMix.exe". Otworzy się panel w osobnym oknie Chrome albo Edge.
    Jeśli Windows pokaże niebieskie okno, kliknij "Więcej informacji", a potem "Uruchom mimo to".
-   Program nie ma płatnego podpisu cyfrowego, stąd to ostrzeżenie.
+   Windows ostrzega tak przed programami, których jeszcze nie zna.
+   Jeśli program zapyta, czy zamknąć działającą starszą wersję, kliknij "Tak". Przejmie jej agendę, logotypy i ustawienia.
 3. Zakładka Agenda: podaj adres strony i kliknij "Wczytaj agendę".
 4. vMix: Add Input > Web Browser, adres http://127.0.0.1:8790/wyjscie, rozmiar 1920 x 1080.
    Włącz to wejście jako Overlay i zostaw na stałe.
@@ -16,6 +17,20 @@
 
 Panel zostaw otwarty na czas transmisji. Program zamykasz w panelu: Ustawienia > Zamknij program.
 Samo zamknięcie okna panelu nie zdejmuje grafiki z anteny ani z drugiego ekranu.
+
+
+WYGLĄD PANELU
+
+W prawym górnym rogu wybierasz kolor programu: Resolume, Pixera albo vMix. Zmienia się tylko panel i klawisze
+Stream Decka. Grafika na antenie zostaje taka sama, a wybór jest zapamiętany.
+
+Sterowanie w kolorach Resolume i Pixera:
+- Górny rząd to stream, dolny to dioda. Klik w miniaturę pokazuje albo chowa grafikę.
+- Klik w nazwę pod miniaturą tylko wybiera grafikę. Jej położenie i rozmiar ustawiasz wtedy pod podglądem diody.
+
+Sterowanie w kolorze vMix:
+- Klik w kafel wybiera grafikę i pokazuje ją w lewym oknie, tylko w panelu. Na antenę wychodzi dopiero po "Pokaż".
+- Przyciski "Stream" i "Dioda" pod kaflem włączają grafikę od razu.
 
 
 AKTUALIZACJE
@@ -39,7 +54,7 @@ Ręcznie (ze starszej wersji albo na komputerze bez internetu):
 STREAM PRZEZ NDI
 
 Ten sam ekran co w oknie Web Browser, z przezroczystym tłem, 1920 x 1080. Omija przeglądarkę w vMix.
-1. Panel: Ustawienia > Podłączenie do vMix > "Włącz NDI". Liczbę klatek ustaw taką jak w vMix.
+1. Panel: Ustawienia > Ten sam ekran przez NDI > "Włącz NDI". Liczbę klatek ustaw taką jak w vMix.
 2. vMix: Add Input > NDI / OMT, źródło "Grafika vMix stream", i włącz je jako Overlay.
 Na antenie zostaw tylko jedno: okno Web Browser albo NDI. Drugie może czekać jako zapas.
 
@@ -74,6 +89,8 @@ STRONY STREAM DECKA
 
 Cztery klawisze w lewym dolnym rogu przełączają strony.
 Czerwony klawisz: grafika jest na streamie. Niebieski: jest na diodzie.
+W kolorze vMix jest inaczej: zielony to stream, fioletowy to dioda.
+Wybrane logo partnera ma kolorową ramkę.
 
 - Stream: grafiki streamu, paneliści, logotypy partnerów sesji i trzy klawisze diody pod ręką.
   Dwa klawisze w prawym dolnym rogu to partnerzy wydarzenia: "Partnerzy" (płytka) i "Pasek".
@@ -89,7 +106,7 @@ Pokrętła, od lewej: 1 logo i belka, 2 partner sesji, 3 tytuł, 4 lista, 5 pły
 - "Wszystko -5%" i "Wszystko +5%" zmieniają rozmiar wszystkich grafik naraz.
 Na stronie "Dioda" pokrętła ustawiają diodę, na pozostałych stream.
 
-Te same ustawienia są w panelu, w części "Położenie i rozmiar". Liczby można wpisać: minus to niżej i w lewo.
+Te same ustawienia są w panelu: w Sterowaniu po wybraniu grafiki, a wszystkie naraz w zakładkach "Stream Deck + XL" i "Dioda". Liczby można wpisać: minus to niżej i w lewo.
 Np. logo i belka z wysokością -56 px stoją równo z dolną krawędzią kadru.
 
 
@@ -102,7 +119,7 @@ Podgląd, vMix i NDI zmieniają logo w tej samej chwili.
 
 PARTNERZY WYDARZENIA
 
-W części "Partnerzy wydarzenia" wybierz grupę (ORGANISERS, STRATEGIC PARTNERS, PARTNERS, MEDIA PARTNERS,
+W Sterowaniu, w zakładce "Partnerzy wydarzenia", wybierz grupę (ORGANISERS, STRATEGIC PARTNERS, PARTNERS, MEDIA PARTNERS,
 ACADEMIC PARTNERS) i dodaj do niej logotypy. Jedno logo może być w kilku grupach. Pusta grupa jest pomijana.
 Te same logotypy pokazują dwie grafiki:
 
@@ -136,6 +153,8 @@ LOGO LEADERS FORUM
 DANE
 
 Agenda, poprawki, logotypy i ustawienia zapisują się w folderze "dane" obok programu.
+Program sam trzyma tam kopię zapasową agendy i ustawień (dane.kopia.json), najwyżej o kilka minut starszą.
+Gdy plik z danymi się uszkodzi, wróci do kopii i powie o tym w panelu. Uszkodzony plik zostaje w folderze.
 Żeby przenieść program na inny komputer, skopiuj cały folder "Program".
 
 NDI® to zastrzeżony znak towarowy Vizrt NDI AB, https://ndi.video
