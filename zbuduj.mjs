@@ -19,7 +19,7 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>Grafika vMix</title>
+<title>LowerBird</title>
 <link rel="icon" href="${ikona('ikona-mala.svg')}">
 <style>
 ${css}
@@ -40,7 +40,7 @@ ${stylPanelu}
 <body>
 <div id="app"></div>
 <div id="rada" hidden>Kliknij dwa razy, żeby włączyć lub wyłączyć pełny ekran</div>
-<div id="dysk" hidden><h1>Uruchom program</h1><p style="margin:0">Kliknij dwa razy plik <strong>Grafika vMix.exe</strong> w tym samym folderze. Ta strona sama przejdzie do panelu, gdy program ruszy.</p></div>
+<div id="dysk" hidden><h1>Uruchom program</h1><p style="margin:0">Kliknij dwa razy plik <strong>LowerBird.exe</strong> (po automatycznej aktualizacji nadal nazywa się Grafika vMix.exe) w tym samym folderze. Ta strona sama przejdzie do panelu, gdy program ruszy.</p></div>
 <script>
 ${js}
 </script>

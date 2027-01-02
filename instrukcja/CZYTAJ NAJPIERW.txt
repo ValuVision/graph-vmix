@@ -1,8 +1,10 @@
-GRAFIKA VMIX 1.8 - JAK URUCHOMIĆ
+LOWERBIRD 1.9 - JAK URUCHOMIĆ
+
+To ten sam program, który do wersji 1.8 nazywał się "Grafika vMix".
 
 1. Rozpakuj ZIP i przenieś folder "Program" w stałe miejsce, np. do Dokumentów.
    Nie uruchamiaj programu z wnętrza pliku ZIP.
-2. Kliknij dwa razy "Grafika vMix.exe". Otworzy się panel w osobnym oknie Chrome albo Edge.
+2. Kliknij dwa razy "LowerBird.exe". Otworzy się panel w osobnym oknie Chrome albo Edge.
    Jeśli Windows pokaże niebieskie okno, kliknij "Więcej informacji", a potem "Uruchom mimo to".
    Windows ostrzega tak przed programami, których jeszcze nie zna.
    Jeśli program zapyta, czy zamknąć działającą starszą wersję, kliknij "Tak". Przejmie jej agendę, logotypy i ustawienia.
@@ -33,6 +35,18 @@ Sterowanie w kolorze vMix:
 - Przyciski "Stream" i "Dioda" pod kaflem włączają grafikę od razu.
 
 
+SZABLONY GRAFIK
+
+W zakładce "Szablony" wybierasz wygląd grafik: dotychczasowy "Leaders Forum" albo jeden z 13 nowych.
+Szablon zmienia kształt belki z nazwiskiem i kolory pozostałych grafik, razem na streamie i na diodzie.
+- Gdy nic nie jest na antenie, wybór działa od razu.
+- Gdy coś jest na antenie, zmianę widać najpierw tylko w panelu. Na antenę wchodzi po "Zastosuj na antenie".
+- Pod podglądem zmienisz akcent, tło i tekst. "Przywróć kolory szablonu" cofa Twoje kolory. Leaders Forum ma stałe kolory.
+- "Ze zdjęciem" pokazuje inicjały, bo w programie nie ma zdjęć. "Z logo" bierze logo wgrane w Ustawieniach.
+- W nowych szablonach logo stoi obok belki i włączasz je osobno.
+- Gdy funkcja i firma nie mieszczą się w jednym wierszu, belka pokazuje je w dwóch.
+
+
 AKTUALIZACJE
 
 Od wersji 1.6 program aktualizuje się sam:
@@ -40,22 +54,23 @@ Od wersji 1.6 program aktualizuje się sam:
 2. Gdy jest gotowa, u góry panelu pojawia się pasek z przyciskiem "Zainstaluj i uruchom ponownie".
    Bez kliknięcia nic się nie zainstaluje. Grafika w vMix i na diodzie zniknie na kilka sekund, więc zrób to poza anteną.
 3. Panel i okna w vMix odświeżą się same. Agenda, logotypy, ustawienia i to, co jest na antenie, zostają.
+   Plik programu zachowuje nazwę, którą miał, np. "Grafika vMix.exe".
 
 Ustawienia > Aktualizacje: "Sprawdź teraz", wyłącznik automatycznego pobierania i powrót do poprzedniej wersji.
 
 Ręcznie (ze starszej wersji albo na komputerze bez internetu):
 1. W panelu: Ustawienia > Zamknij program. Zamknij też okno panelu.
-2. Otwórz folder, w którym masz teraz "Grafika vMix.exe". Zrób kopię folderu "dane", na wszelki wypadek.
+2. Otwórz folder, w którym masz teraz program. Zrób kopię folderu "dane", na wszelki wypadek.
 3. Rozpakuj nowy ZIP i skopiuj wszystko z jego folderu "Program" do starego folderu. Wybierz "Zamień pliki w miejscu docelowym".
    Folderu "dane" nie kasuj: tam są agenda, logotypy i ustawienia.
-4. Uruchom "Grafika vMix.exe". W Ustawieniach, w części Aktualizacje, sprawdź numer wersji.
+4. Uruchom "LowerBird.exe". Starego pliku "Grafika vMix.exe", jeśli tam jest, już nie używaj i możesz go usunąć. W Ustawieniach, w części Aktualizacje, sprawdź numer wersji.
 
 
 STREAM PRZEZ NDI
 
 Ten sam ekran co w oknie Web Browser, z przezroczystym tłem, 1920 x 1080. Omija przeglądarkę w vMix.
 1. Panel: Ustawienia > Ten sam ekran przez NDI > "Włącz NDI". Liczbę klatek ustaw taką jak w vMix.
-2. vMix: Add Input > NDI / OMT, źródło "Grafika vMix stream", i włącz je jako Overlay.
+2. vMix: Add Input > NDI / OMT, źródło "Grafika vMix stream" (nazwa została po staremu), i włącz je jako Overlay.
 Na antenie zostaw tylko jedno: okno Web Browser albo NDI. Drugie może czekać jako zapas.
 
 

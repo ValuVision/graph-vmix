@@ -599,7 +599,7 @@ export class Panel extends Rysunek {
       st, znakCss: '.znak{background-repeat:no-repeat;background-image:url("' + (s.znak ? s.znak.plik : LOGO) + '")}',
       motyw: s.motyw, motywy: MOTYWY.map(([key, nazwa, kolor]) => ({ key, nazwa, kolor, on: s.motyw === key, cls: s.motyw === key ? 'on' : '', wyb: s.motyw === key ? 'wyb' : '', klik: () => this.setState({ motyw: key }) })),
       zakladki: [zakl('panel', 'Sterowanie'), zakl('agenda', 'Agenda'), zakl('szablony', 'Szablony'), zakl('deck', 'Stream Deck + XL'), zakl('ekran', 'Dioda')], ust, ustCls: ust ? 'on' : '', doUstawien: wid('ust'), doEkranu: wid('ekran'), doPanelu: wid('panel'), doAgendy: wid('agenda'),
-      vmixKropka: !s.lacze ? 'zle' : odbiera ? 'ok' : '', vmixStan: s.zamkniety ? 'Program zamknięty' : !s.lacze ? 'Program nie działa. Uruchom Grafika vMix.exe' : odbiera ? 'vMix odbiera grafikę' + (s.wyjscia ? '' : ' przez NDI') : 'vMix niepodłączony',
+      vmixKropka: !s.lacze ? 'zle' : odbiera ? 'ok' : '', vmixStan: s.zamkniety ? 'Program zamknięty' : !s.lacze ? 'Program nie działa. Uruchom LowerBird' : odbiera ? 'vMix odbiera grafikę' + (s.wyjscia ? '' : ' przez NDI') : 'vMix niepodłączony',
       pasywny: s.pasywny, przejmij: () => location.reload(), kom: s.kom, zamknijKom: () => this.setState({ kom: '' }),
       ...naS, ...naD, ...(naE ? { ramkaM: naD.ramkaD, tagM: naD.tagD, naM: naD.naD, liveM: naD.liveD } : { ramkaM: naS.ramkaS, tagM: naS.tagS, naM: naS.naS, liveM: naS.liveS }), co2, tloM: naE ? 'alfa' : s.tlo,
       bezDiody: !s.ekran.wl, diodaPusta: !this.diodaLista().some((d) => d.on), schowajDiode: () => this.schowajDiode(), pusto, schowajWszystko: () => this.schowajWszystko(), poprzedniaSesja: () => this.sesjaObok(-1), nastepnaSesja: () => this.sesjaObok(1),
