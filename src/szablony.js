@@ -79,7 +79,7 @@ export function belka(s, o, mierz, szer = 1920) {
   if (id === 'linia') { tlo(0, -h, 11, h, 'pion', kol(s.c)); bez = CIEN; }
   if (id === 'podkreslenie') { tlo(0, -6, w, 6, 'akcent', kol(s.c)); bez = CIEN; }
   if (id === 'ramka') tlo(0, -h, w, h, 'tlo', kol(zAlfa(s.b, .45)) + '; border: 5px solid ' + s.c, { brzeg: 5 });
-  if (id === 'naglowek') tlo(0, -h, w, h, 'tlo', 'background-image: linear-gradient(90deg, ' + zAlfa(s.b, 1) + ' 62%, ' + zAlfa(s.b, 0) + ' 100%)');
+  if (id === 'naglowek') tlo(0, -h, w, h, 'tlo', 'background-image: linear-gradient(90deg, ' + zAlfa(s.b, 1) + ' ' + Math.max(62, 100 * (w - 230) / w).toFixed(1) + '%, ' + zAlfa(s.b, 0) + ' 100%)');
   const kI = id === 'kapsula' ? czytelny(s.c, s.x, W, CIEMNY) : s.x, yT = -h + g;
   if (glowka) { wiersze.forEach((v, i) => napis(v.t, l, yT + i * LO, v.px, LO, waga, s.c, 1, odst)); napis(imie, l, yT + n * LO, pxI, LH, 900, kI); }
   else { napis(imie, l, yT, pxI, LH, 900, kI); wiersze.forEach((v, i) => napis(v.t, l, yT + LH + i * LO, v.px, LO, waga, kI, .82)); }

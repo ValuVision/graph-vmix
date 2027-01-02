@@ -150,17 +150,17 @@ export class Grafika extends Rysunek {
     const szer = m.w / u.bs, mierz = (t, px, waga) => { this.rozmiar('', px, waga); return this.ctx.measureText(t).width; }, uloz = (o) => belka(sz, o, mierz, szer);
     const k = this.kto, zt = cisza ? 1e9 : now - k.t, trwa = A.belka.on && k.przed && k.t >= A.belka.t, stary = trwa && zt < .22, b = uloz(zo.kto), nowy = trwa ? uloz(k.teraz) : b, w = posrednie(trwa && uloz(k.przed), nowy, trwa ? plynnie(krok([.1, .5, lin], zt)) : 1);
     // Przy zmianie osoby tło zostaje i zmienia szerokość, a podmienia się tylko tekst
-    const tekst = !trwa ? p('tekst') : stary ? 1 - krok([0, .2, wyj], zt) : krok([.05, .4, wej], zt - .22), z = (v) => Math.round(v * 100) / 100, pelna = sz.id === 'pelna';
+    const tekst = !trwa ? p('tekst') : stary ? 1 - krok([0, .2, wyj], zt) : krok([.05, .4, wej], zt - .22), z = (v) => Math.round(v * 100) / 100, pelna = sz.id === 'pelna', dolPasa = Math.max(0, u.by); // pas stoi na krawędzi kadru i nie schodzi niżej
     const klip = { tlo: (v) => zLewej(v), akcent: (v) => zLewej(v), pion: (v) => zGory(v) };
     return {
       n: {
-        lewo: pelna ? 0 : 84, dol: pelna ? m.h : m.h - 56, dolL: m.h - 56, grupa: 'translate(' + z(pelna ? 0 : u.bx + 214 * u.bs * g('tlo')) + 'px,' + -u.by + 'px) scale(' + u.bs + ')', widac: p('akcent') <= 0 && p('tlo') <= 0 ? 'hidden' : 'visible',
+        lewo: pelna ? 0 : 84, dol: pelna ? m.h : m.h - 56, dolL: m.h - 56, grupa: 'translate(' + z(pelna ? 0 : u.bx + 214 * u.bs * g('tlo')) + 'px,' + -(pelna ? dolPasa : u.by) + 'px) scale(' + u.bs + ')', widac: p('akcent') <= 0 && p('tlo') <= 0 ? 'hidden' : 'visible',
         tla: w.tla.map((t, i) => { const s = (t.skos || 0) * t.h; return { key: i, x: z(t.x), y: z(t.y), w: z(t.w), h: z(t.h), wew: z(Math.max(0, t.w - 2 * (t.brzeg || 0))), wys: z(Math.max(0, t.h - 2 * (t.brzeg || 0))), styl: t.styl, klip: klip[t.faza](p(t.faza === 'tlo' ? 'tlo' : 'akcent')), ksztalt: s ? 'polygon(' + z(s) + 'px 0px, ' + z(t.w) + 'px 0px, ' + z(t.w - s) + 'px ' + z(t.h) + 'px, 0px ' + z(t.h) + 'px)' : 'none' }; }),
         znak: b.znak && { ...b.znak, moc: p('tekst') }, kolo: b.kolo && { ...b.kolo, y: Math.round(-w.h / 2 - 71), moc: trwa ? tekst : 1, skala: Math.max(.02, p('kolo')), widac: p('kolo') <= .02 ? 'hidden' : 'inherit' },
         teksty: b.teksty.map((t, i) => ({ ...t, key: i, y: z(t.y + b.h), cien: b.cien || 'none', moc: z(t.moc * tekst), dy: z(24 * (1 - tekst)) })),
         // Tekst nie wychodzi poza tło, gdy ono dopiero rośnie. Bez tła nie ma czego pilnować.
         ramka: { y: -b.h, w: z(w.w), h: b.h, klip: b.cien || (p('tlo') >= 1 && !trwa) ? 'none' : zLewej(Math.min(.9999, p('tlo'))) },
-        grupaL: 'translate(' + u.bx + 'px,' + z(-u.by - (pelna ? Math.max(0, 104 * u.bs - 32) * p('tlo') : 0)) + 'px) scale(' + u.bs + ')', plyta: { widac: g('tlo') <= 0 ? 'hidden' : 'visible', klip: zLewej(g('tlo')), moc: g('znak') }
+        grupaL: 'translate(' + u.bx + 'px,' + z(-u.by - (pelna ? Math.max(0, dolPasa + 104 * u.bs - 32 - u.by) * p('tlo') : 0)) + 'px) scale(' + u.bs + ')', plyta: { widac: g('tlo') <= 0 ? 'hidden' : 'visible', klip: zLewej(g('tlo')), moc: g('znak') }
       }
     };
   }
@@ -182,7 +182,7 @@ export class Grafika extends Rysunek {
     const pasH = Math.round(WS_H * u.ws), pasG = m.h - pasH - u.wy; // pasek partnerów: wysokość i górna krawędź
     // Lista panelistów robi miejsce płytce partnerów, jeśli stoją w tej samej kolumnie
     // „Pas na całą szerokość” podnosi płytkę partnerów, żeby jej nie zasłonić
-    const sz = jakiSzablon(this.props.szablon), lf = sz.id === 'lf', wgore = sz.id === 'pelna' && u.by < u.ky + 214 * u.ks ? Math.max(0, u.by + 104 * u.bs - 32 - u.ky) * (A.belka.on ? krok(NB_IN.tlo, cisza ? 1e9 : now - A.belka.t) : 1 - krok(NB_OUT.tlo, cisza ? 1e9 : now - A.belka.t)) : 0;
+    const sz = jakiSzablon(this.props.szablon), lf = sz.id === 'lf', wgore = sz.id === 'pelna' && u.by < u.ky + 214 * u.ks ? Math.max(0, Math.max(0, u.by) + 104 * u.bs - 32 - u.ky) * (A.belka.on ? krok(NB_IN.tlo, cisza ? 1e9 : now - A.belka.t) : 1 - krok(NB_OUT.tlo, cisza ? 1e9 : now - A.belka.t)) : 0;
     const lista = (dol, pas2) => (dol - 214 - podPaskiem - u.ly) / u.ls - pas2, obok = u.kx + 246 * u.ks <= u.lx || u.lx + 540 * u.ls <= u.kx, calosc = lista(m.h, 126), mniej = (dol, ile) => calosc + (Math.min(calosc, lista(dol, 110)) - calosc) * ile, miejsca = Math.min(mniej(pasG, d('slad')), obok ? calosc : mniej(m.h - 270 - u.ky - wgore + 214 * (1 - u.ks), c('slad')));
     // Pasek partnerów: strony przewijają się w górę
     const wz = this.ws, pt2 = cisza || !wz.przed ? 1 : plynnie(Math.min(1, (now - wz.t) / PRZEWIN)), linia = Math.round(11 * u.ws), wsH = pasH - linia, hs = u.ws > 1 ? 1 + .35 * (u.ws - 1) : u.ws, odX = Math.round(84 + 306 * hs), cale = m.w - 84 - odX;
