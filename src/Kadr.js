@@ -9,7 +9,7 @@ const scena = () => h('svg', { 'aria-hidden': 'true', viewBox: '0 0 1920 1080', 
   p('M520 820 V560 q0-60 60-60 h200 q60 0 60 60 V820Z', '#8b93a8'), p('M560 820 q-10-250 120-262 q130 12 120 262Z', '#10151f'), h('circle', { cx: 680, cy: 478, r: 66, fill: '#b98f77' }), p('M612 470 q4-78 70-78 q66 0 68 78 q-30-36-68-36 t-70 36Z', '#10151f'),
   p('M1080 820 V560 q0-60 60-60 h200 q60 0 60 60 V820Z', '#8b93a8'), p('M1120 820 q-10-250 120-262 q130 12 120 262Z', '#2b2f45'), h('circle', { cx: 1240, cy: 478, r: 66, fill: '#caa088' }), p('M1168 520 q-14-130 72-130 t74 130 q-14-10-20-62 q-60 0-104-22 q-2 60-22 84Z', '#10151f'));
 
-/** st: stan jak na antenie, co: stream albo dioda, tlo: kamera, alfa albo czarne. Kadr ma zawsze 16:9, ekran o innych proporcjach mieści się w nim cały. */
+/** st: stan jak na antenie, co: stream albo dioda, tlo: kamera, alfa albo czarne. Kadr ma zawsze 16:9, ekran o innych proporcjach mieści się w nim cały. kadruj: na całą szerokość, widać dół kadru. */
 export class Kadr extends Component {
   constructor(p) {
     super(p); this.state = { w: 0, h: 0 };
@@ -19,8 +19,8 @@ export class Kadr extends Component {
       this.ro = new ResizeObserver(mierz); this.ro.observe(el); mierz();
     };
   }
-  render({ st, co, tlo, opis }, { w, h: wys }) {
-    const e = (st && st.ekran2) || {}, dioda = co === 'dioda', W = dioda ? e.w || 1920 : 1920, H = dioda ? e.h || 1080 : 1080, k = Math.min(w / W, wys / H);
+  render({ st, co, tlo, opis, kadruj }, { w, h: wys }) {
+    const e = (st && st.ekran2) || {}, dioda = co === 'dioda', W = dioda ? e.w || 1920 : 1920, H = dioda ? e.h || 1080 : 1080, k = kadruj ? w / W : Math.min(w / W, wys / H);
     return h('div', { ref: this.ref, class: 'kadr', role: 'img', 'aria-label': opis || (dioda ? 'Podgląd diody' : 'Podgląd streamu') },
       w > 0 && h('div', { class: 'kadr-ekran' + (tlo === 'alfa' ? ' szachy' : ''), style: { left: (w - W * k) / 2 + 'px', top: (wys - H * k) / 2 + 'px', width: W * k + 'px', height: H * k + 'px' } },
         tlo === 'kamera' && scena(),

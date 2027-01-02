@@ -11,6 +11,7 @@ import { pobierzAgende, domena } from './agenda.js';
 import { os, chwila, zWeb, podpis, ukladaj, najblizsza, odswiez, jestNastepna, czasBelki, resztaBelki } from './sesje.js';
 import { przygotujPartnera, przygotujZnak } from './obrazy.js';
 import { MOTYWY, BARWY, barwa, jakiMotyw } from './motyw.js';
+import { SZABLONY, jakiSzablon } from './szablony.js';
 import szablon from './Panel.tpl.html';
 import tplSterowanie from './Sterowanie.tpl.html';
 import tplVmix from './SterowanieVmix.tpl.html';
@@ -22,6 +23,7 @@ import tplAgenda from './Agenda.tpl.html';
 import tplDeck from './StreamDeck.tpl.html';
 import tplDioda from './Dioda.tpl.html';
 import tplUstawienia from './Ustawienia.tpl.html';
+import tplSzablony from './Szablony.tpl.html';
 
 const JA = 'p' + Math.random().toString(36).slice(2, 12);
 const NAPISY_EN = { partner: 'Session partner', sklad: 'In this session', nastepna: 'Next session', za: 'Starting in', start: 'Starts at' };
@@ -84,7 +86,7 @@ export class Panel extends Rysunek {
     const d = props.start.dane || {}, st = props.start.stan || {};
     this.state = {
       widok: d.sesje && d.sesje.length ? 'panel' : 'agenda', sesje: d.sesje || [], wybrana: d.wybrana || '', zrodlo: d.zrodlo || 'https://leadersforum.pl/en-us/agenda', zapytanie: d.zapytanie || null, wczytano: d.wczytano || null,
-      czyta: '', bladAgendy: '', szukaj: '', partnerzy: d.partnerzy || [], wybor: d.wybor || {}, kilka: !!d.kilka, coIle: d.coIle || 5, grupyW: d.grupyW || {}, coIleK: d.coIleK || 5, coIleW: d.coIleW || 6, wstega: st.wstega || null, grupaW: 'org', motyw: jakiMotyw(d.motyw), wyb: 'belka', wyj: 'stream', odPodgladu: Date.now(), zakladka: 'sesja', dzienA: null, u: { ...STD, ...(d.u || {}) }, moje: d.moje || null, auto: d.auto || '0', tlo: d.tlo || 'kamera', napisy: d.napisy && (d.napisyWybrane || JSON.stringify({ ...NAPISY, ...d.napisy }) !== JSON.stringify(NAPISY)) ? { ...NAPISY_EN, ...d.napisy } : { ...NAPISY_EN }, znak: d.znak || null,
+      czyta: '', bladAgendy: '', szukaj: '', partnerzy: d.partnerzy || [], wybor: d.wybor || {}, kilka: !!d.kilka, coIle: d.coIle || 5, grupyW: d.grupyW || {}, coIleK: d.coIleK || 5, coIleW: d.coIleW || 6, wstega: st.wstega || null, grupaW: 'org', motyw: jakiMotyw(d.motyw), szablon: { id: jakiSzablon(d.szablon).id, kolory: (d.szablon && d.szablon.kolory) || {} }, szkic: null, scenaS: 'grafiki', wyb: 'belka', wyj: 'stream', odPodgladu: Date.now(), zakladka: 'sesja', dzienA: null, u: { ...STD, ...(d.u || {}) }, moje: d.moje || null, auto: d.auto || '0', tlo: d.tlo || 'kamera', napisy: d.napisy && (d.napisyWybrane || JSON.stringify({ ...NAPISY, ...d.napisy }) !== JSON.stringify(NAPISY)) ? { ...NAPISY_EN, ...d.napisy } : { ...NAPISY_EN }, znak: d.znak || null,
       ekran: this.wczytajEkran(d.ekran || {}), sdStrona: 'stream', strS: 0, stanE: BEZ, stan1: BEZ, wy: { ...WYJSCIE, ...(d.wy || {}) }, okna: 0, skopiowane2: false,
       belkaDo: (st.belka && st.belkaDo) || null, osoba: st.osoba ? { ...st.osoba, id: d.osobaId || '' } : { ...os(), id: '' }, zestaw: ZESTAWY.some((z) => z[0] === d.zestaw) ? d.zestaw : 's', kurO: 0, kurP: 0, strO: 0, strP: 0, obr: [0, 0, 0, 0, 0, 0], formularz: false, r: os(), skopiowane: false,
       wyjscia: 0, companion: 0, sdPrzez: d.sdPrzez === 'companion' ? 'companion' : 'panel', lacze: true, pasywny: false, akt: props.start.aktualizacja || {}, aktPozniej: '', sd: 'brak', sdNazwa: '', sdBlad: '', kom: props.start.uwaga || '', zamkniety: false
@@ -141,7 +143,7 @@ export class Panel extends Rysunek {
     try { await siec.stan(s); this.wyslane = s; } catch (e) { await new Promise((r) => setTimeout(r, 700)); }
     this.wysyla = false; this.wyslijStan();
   }
-  doZapisu() { const s = this.state; return { sesje: s.sesje, wybrana: s.wybrana, zrodlo: s.zrodlo, zapytanie: s.zapytanie, wczytano: s.wczytano, partnerzy: s.partnerzy, wybor: s.wybor, kilka: s.kilka, coIle: s.coIle, grupyW: s.grupyW, coIleK: s.coIleK, coIleW: s.coIleW, u: s.u, moje: s.moje, auto: s.auto, tlo: s.tlo, napisy: s.napisy, napisyWybrane: true, znak: s.znak, ekran: s.ekran, wy: s.wy, sdPrzez: s.sdPrzez, zestaw: s.zestaw, osobaId: s.osoba.id, motyw: s.motyw }; }
+  doZapisu() { const s = this.state; return { sesje: s.sesje, wybrana: s.wybrana, zrodlo: s.zrodlo, zapytanie: s.zapytanie, wczytano: s.wczytano, partnerzy: s.partnerzy, wybor: s.wybor, kilka: s.kilka, coIle: s.coIle, grupyW: s.grupyW, coIleK: s.coIleK, coIleW: s.coIleW, u: s.u, moje: s.moje, auto: s.auto, tlo: s.tlo, napisy: s.napisy, napisyWybrane: true, znak: s.znak, ekran: s.ekran, wy: s.wy, sdPrzez: s.sdPrzez, zestaw: s.zestaw, osobaId: s.osoba.id, motyw: s.motyw, szablon: s.szablon }; }
   zapiszDane() {
     clearTimeout(this.doDysku);
     this.doDysku = setTimeout(async () => {
@@ -171,7 +173,7 @@ export class Panel extends Rysunek {
     const info = (y) => y ? { id: y.key, tytul: y.tytul, od: y.od, do: y.do, sala: y.sala, start: chwila(y.data, y.od), ludzie: y.ludzie.filter((o) => o.imie.trim()).map(czysta) } : null;
     const kolej = this.kolej('stream', s.pasek && !!p, pp, s.coIle), tablica = this.tablica(), kwadrat = s.kwadrat && tablica.length > 0, kolejK = this.kolej('streamK', kwadrat, tablica, s.coIleK);
     return { logo: s.logo, belka: s.belka, belkaDo: s.belka ? s.belkaDo : null, pasek: s.pasek && !!p, temat: s.temat && !!x, sklad: s.sklad && this.osoby().length > 0, nastepna: s.nastepna && !!x, osoba: czysta(s.osoba), partner: p || null, partnerzy: pp, coIle: s.coIle, kolej, kwadrat, tablica, coIleK: s.coIleK, kolejK, wstega: this.pasekL().zajete ? s.wstega : null,
-      sesja: info(x), dalej: d ? { ...info(d), ludzie: [] } : null, uklad: s.u, znakLogo: s.znak ? { plik: s.znak.plik, uklad: s.znak.uklad } : null, napisy: s.napisy, ekran1: { wl: s.wy.ndi, ndi: s.wy.ndi, spout: false, w: 1920, h: 1080, tempo: s.wy.tempo, nazwa: s.wy.nazwa, alfa: true }, ekran2: this.ekran2() };
+      sesja: info(x), dalej: d ? { ...info(d), ludzie: [] } : null, szablon: s.szablon, uklad: s.u, znakLogo: s.znak ? { plik: s.znak.plik, uklad: s.znak.uklad } : null, napisy: s.napisy, ekran1: { wl: s.wy.ndi, ndi: s.wy.ndi, spout: false, w: 1920, h: 1080, tempo: s.wy.tempo, nazwa: s.wy.nazwa, alfa: true }, ekran2: this.ekran2() };
   }
   /* Drugi ekran (dioda): ta sama sesja, partner i osoba co na streamie, ale własne włączniki, położenie i rozmiar */
   jest() { const s = this.state, x = this.ses(); return { logo: true, belka: !!s.osoba.imie.trim(), pasek: !!this.partner(), temat: !!x, sklad: this.osoby().length > 0, kwadrat: this.tablica().length > 0, nastepna: !!x }; }
@@ -251,6 +253,22 @@ export class Panel extends Rysunek {
       aktOpis: opis, aktKolor: a.stan === 'blad' ? 'var(--zle)' : 'var(--mu)', aktAuto: !!a.auto, zAktAuto: (e) => { const auto = e.target.checked; this.setState((y) => ({ akt: { ...y.akt, auto } })); this.aktualizuj('auto', { auto }); }, aktZmiany: (/jest|pobieram|gotowa/.test(a.stan) && a.zmiany || []).map((t, i) => ({ key: i, t })), aktSaZmiany: /jest|pobieram|gotowa/.test(a.stan) && !!(a.zmiany || []).length,
       aktSprawdz: () => this.aktualizuj('sprawdz'), aktZajete: /sprawdzam|pobieram|instaluje/.test(a.stan), aktPobierz: () => this.aktualizuj('pobierz'), aktDoPobrania: a.stan === 'jest', aktInstaluj: () => this.aktualizuj('zainstaluj'), aktGotowa: a.stan === 'gotowa', aktPozniej: () => this.setState({ aktPozniej: a.nowa }),
       aktWroc: a.poprzednia ? 'Wróć do wersji ' + a.poprzednia : '', aktWrocKlik: () => this.aktualizuj('wroc')
+    };
+  }
+  /* Szablony: gdy coś jest na antenie, wybór czeka jako szkic i widać go tylko tutaj, aż do „Zastosuj” */
+  zmienSzablon(f, naAntenie) { this.setState((s) => { const n = f(s.szkic || s.szablon); return naAntenie || s.szkic ? { szkic: JSON.stringify(n) === JSON.stringify(s.szablon) ? null : n } : { szablon: n }; }); }
+  widokSzablonow(s, st, naAntenie) {
+    const w = s.szkic || s.szablon, sz = jakiSzablon(w), std = jakiSzablon({ id: sz.id }), osoba = this.osoby()[0], x = this.ses();
+    const o = osoba ? czysta(osoba) : os('Anna Wiśniewska', 'Dyrektorka ds. energii', ''), ses = x && st.sesja.tytul ? st.sesja : { id: 'wzor', tytul: 'Tytuł sesji z agendy', od: '10:00', do: '10:45', sala: 'Sala główna', ludzie: [] }, lista = ses.ludzie.length ? ses : { ...ses, ludzie: [o] };
+    const nic = { logo: false, belka: false, pasek: false, temat: false, sklad: false, kwadrat: false, nastepna: false, wstega: null, belkaDo: null }, baza = { ...st, ...nic, osoba: o, sesja: lista, dalej: st.dalej || { ...lista, start: null }, uklad: {} };
+    const sceny = { grafiki: { belka: true, logo: true, temat: true, sklad: true, pasek: !!st.partner }, sama: { belka: true }, przerwa: { nastepna: true } };
+    return {
+      szNazwa: sz.nazwa, szCzeka: !!s.szkic, szTeraz: jakiSzablon(s.szablon).nazwa, szTagCls: s.szkic ? '' : naAntenie ? 'air' : '', szTag: s.szkic ? 'Podgląd' : 'Wybrany',
+      szSt: { ...baza, szablon: w, ...sceny[s.scenaS] }, szSceny: [['grafiki', 'Wszystkie grafiki'], ['sama', 'Sama belka'], ['przerwa', 'Plansza na przerwę']].map(([key, nazwa]) => ({ key, nazwa, on: s.scenaS === key, cls: s.scenaS === key ? 'on' : '', klik: () => this.setState({ scenaS: key }) })),
+      szZastosuj: () => this.setState((y) => y.szkic ? { szablon: y.szkic, szkic: null } : null), szRezygnuj: () => this.setState({ szkic: null }),
+      szLista: SZABLONY.map((y) => ({ key: y.id, nazwa: y.nazwa, on: y.id === sz.id, wyb: y.id === sz.id ? 'wyb' : '', stan: y.id === s.szablon.id ? (naAntenie ? 'Na antenie' : 'Wybrany') : '', st: { ...baza, szablon: { ...w, id: y.id }, belka: true, uklad: { bs: y.id === 'lf' ? 145 : 190, by: y.id === 'pelna' ? 0 : 40 } }, klik: () => this.zmienSzablon((z) => ({ ...z, id: y.id }), naAntenie) })),
+      szKoloryStale: sz.id === 'lf', szKolory: sz.id === 'lf' ? [] : [['c', 'Akcent'], ['b', 'Tło'], ['x', 'Tekst']].map(([k, nazwa]) => ({ key: k, id: 'kol-' + k, nazwa, v: sz[k], zmien: (e) => { const v = e.target.value; this.zmienSzablon((z) => ({ ...z, kolory: { ...z.kolory, [sz.id]: { ...(z.kolory || {})[sz.id], [k]: v } } }), naAntenie); } })),
+      szWlasne: ['c', 'b', 'x'].some((k) => sz[k] !== std[k]), szPrzywroc: () => this.zmienSzablon((z) => { const kolory = { ...z.kolory }; delete kolory[sz.id]; return { ...z, kolory }; }, naAntenie)
     };
   }
   widokEkranu(s) {
@@ -580,13 +598,13 @@ export class Panel extends Rysunek {
     const v = {
       st, znakCss: '.znak{background-repeat:no-repeat;background-image:url("' + (s.znak ? s.znak.plik : LOGO) + '")}',
       motyw: s.motyw, motywy: MOTYWY.map(([key, nazwa, kolor]) => ({ key, nazwa, kolor, on: s.motyw === key, cls: s.motyw === key ? 'on' : '', wyb: s.motyw === key ? 'wyb' : '', klik: () => this.setState({ motyw: key }) })),
-      zakladki: [zakl('panel', 'Sterowanie'), zakl('agenda', 'Agenda'), zakl('deck', 'Stream Deck + XL'), zakl('ekran', 'Dioda')], ust, ustCls: ust ? 'on' : '', doUstawien: wid('ust'), doEkranu: wid('ekran'), doPanelu: wid('panel'), doAgendy: wid('agenda'),
+      zakladki: [zakl('panel', 'Sterowanie'), zakl('agenda', 'Agenda'), zakl('szablony', 'Szablony'), zakl('deck', 'Stream Deck + XL'), zakl('ekran', 'Dioda')], ust, ustCls: ust ? 'on' : '', doUstawien: wid('ust'), doEkranu: wid('ekran'), doPanelu: wid('panel'), doAgendy: wid('agenda'),
       vmixKropka: !s.lacze ? 'zle' : odbiera ? 'ok' : '', vmixStan: s.zamkniety ? 'Program zamknięty' : !s.lacze ? 'Program nie działa. Uruchom Grafika vMix.exe' : odbiera ? 'vMix odbiera grafikę' + (s.wyjscia ? '' : ' przez NDI') : 'vMix niepodłączony',
       pasywny: s.pasywny, przejmij: () => location.reload(), kom: s.kom, zamknijKom: () => this.setState({ kom: '' }),
       ...naS, ...naD, ...(naE ? { ramkaM: naD.ramkaD, tagM: naD.tagD, naM: naD.naD, liveM: naD.liveD } : { ramkaM: naS.ramkaS, tagM: naS.tagS, naM: naS.naS, liveM: naS.liveS }), co2, tloM: naE ? 'alfa' : s.tlo,
       bezDiody: !s.ekran.wl, diodaPusta: !this.diodaLista().some((d) => d.on), schowajDiode: () => this.schowajDiode(), pusto, schowajWszystko: () => this.schowajWszystko(), poprzedniaSesja: () => this.sesjaObok(-1), nastepnaSesja: () => this.sesjaObok(1),
       polozenieTytul: naE ? 'Położenie i rozmiar na diodzie' : 'Położenie i rozmiar na streamie',
-      ekranWNaglowku: s.ekran.wl, ...this.naglowekEkranu(s), ...(ekran ? this.widokEkranu(s) : {}), ...(panel ? this.widokSterowania(s, st, nazwyP) : {}),
+      ekranWNaglowku: s.ekran.wl, ...this.naglowekEkranu(s), ...(ekran ? this.widokEkranu(s) : {}), ...(s.widok === 'szablony' ? this.widokSzablonow(s, st, !pusto || jestD) : {}), ...(panel ? this.widokSterowania(s, st, nazwyP) : {}),
       adresWyjscia: this.props.start.adres, wersja: this.props.start.wersja, folder: this.props.start.folder,
       ...this.widokNDI1(s), ...this.widokAktualizacji(s, !pusto),
       kopiujTekst: s.skopiowane ? 'Skopiowano' : 'Kopiuj adres', kopiuj: () => { navigator.clipboard.writeText(this.props.start.adres).then(() => { this.setState({ skopiowane: true }); setTimeout(() => this.setState({ skopiowane: false }), 2000); }, () => this.setState({ kom: 'Nie udało się skopiować. Zaznacz adres i skopiuj go ręcznie.' })); },
@@ -618,7 +636,7 @@ export class Panel extends Rysunek {
     };
     v.wyborTla = tplTlo(v); v.wyborAuto = tplAuto(v);
     if (panel) { v.partnerSesji = tplPartner(v); v.boczna = tplBoczna(v); }
-    v.tresc = h(Fragment, { key: s.widok + (panel && s.motyw === 'vmix' ? '-vmix' : '') }, (ust ? tplUstawienia : agenda ? tplAgenda : deck ? tplDeck : ekran ? tplDioda : s.motyw === 'vmix' ? tplVmix : tplSterowanie)(v));
+    v.tresc = h(Fragment, { key: s.widok + (panel && s.motyw === 'vmix' ? '-vmix' : '') }, (ust ? tplUstawienia : s.widok === 'szablony' ? tplSzablony : agenda ? tplAgenda : deck ? tplDeck : ekran ? tplDioda : s.motyw === 'vmix' ? tplVmix : tplSterowanie)(v));
     return v;
   }
 }

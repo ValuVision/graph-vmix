@@ -1,0 +1,15 @@
+<div style="position: absolute; left: {{ n.lewo }}px; top: {{ n.dol }}px; width: 0; height: 0; transform-origin: 0 0; transform: {{ n.grupa }}; visibility: {{ n.widac }}">
+<sc-for list="{{ n.tla }}" as="t">
+<div style="position: absolute; left: {{ t.x }}px; top: {{ t.y }}px; width: {{ t.w }}px; height: {{ t.h }}px; clip-path: {{ t.klip }}"><div style="position: absolute; left: 0; top: 0; width: {{ t.wew }}px; height: {{ t.wys }}px; clip-path: {{ t.ksztalt }}; {{ t.styl }}"></div></div>
+</sc-for>
+<sc-if value="{{ n.znak }}"><div class="znak" style="position: absolute; left: {{ n.znak.x }}px; top: {{ n.znak.y }}px; width: {{ n.znak.w }}px; height: {{ n.znak.h }}px; background-size: contain; background-position: center; opacity: {{ n.znak.moc }}"></div></sc-if>
+<sc-if value="{{ n.kolo }}"><div style="position: absolute; left: 0; top: {{ n.kolo.y }}px; width: 128px; height: 128px; border-radius: 71px; transform: scale({{ n.kolo.skala }}); visibility: {{ n.kolo.widac }}; {{ n.kolo.styl }}"><div style="height: 128px; line-height: 128px; text-align: center; font-size: 46px; font-weight: 900; color: #fff; opacity: {{ n.kolo.moc }}">{{ n.kolo.t }}</div></div></sc-if>
+<div style="position: absolute; left: 0; top: {{ n.ramka.y }}px; width: {{ n.ramka.w }}px; height: {{ n.ramka.h }}px; clip-path: {{ n.ramka.klip }}">
+<sc-for list="{{ n.teksty }}" as="t">
+<div style="position: absolute; left: {{ t.x }}px; top: {{ t.y }}px; height: {{ t.lh }}px; line-height: {{ t.lh }}px; white-space: nowrap; font-size: {{ t.px }}px; font-weight: {{ t.waga }}; letter-spacing: {{ t.odst }}em; color: {{ t.kolor }}; text-shadow: {{ t.cien }}; opacity: {{ t.moc }}; transform: translateY({{ t.dy }}px)">{{ t.t }}</div>
+</sc-for>
+</div>
+</div>
+<div style="position: absolute; left: 84px; top: {{ n.dolL }}px; width: 0; height: 0; transform-origin: 0 0; transform: {{ n.grupaL }}; visibility: {{ n.plyta.widac }}">
+<div style="position: absolute; left: 0; top: -143px; width: 190px; height: 143px; clip-path: {{ n.plyta.klip }}"><div style="position: absolute; left: 0; top: 0; width: 190px; height: 143px; background: #fff"></div><div style="position: absolute; left: 0; top: 133px; width: 190px; height: 10px; background: {{ q.c }}"></div><div class="znak" style="position: absolute; left: 20px; top: 12px; width: 150px; height: 110px; background-size: contain; background-position: center; opacity: {{ n.plyta.moc }}"></div></div>
+</div>

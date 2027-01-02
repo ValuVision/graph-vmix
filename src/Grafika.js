@@ -2,7 +2,9 @@
 import { h, Fragment } from 'preact';
 import { Rysunek } from './Rysunek.js';
 import { LOGO } from './logo.js';
+import { jakiSzablon, barwy, belka, posrednie } from './szablony.js';
 import szablon from './Grafika.tpl.html';
+import tplBelka from './Belka.tpl.html';
 
 export const NAPISY = { partner: 'Partner sesji', sklad: 'W tej rozmowie', nastepna: 'Następna sesja', za: 'Zaczynamy za', start: 'Początek' };
 const PUSTA = { imie: '', funkcja: '', firma: '' }, BRAK = { nazwa: '', plik: '' }, PUSTY = { napis: '', nazwa: '', plik: '' }, SESJA = { tytul: '', od: '', do: '', sala: '', ludzie: [] };
@@ -21,6 +23,10 @@ const KW_OUT = { logo: [0, .22, wyj], napis: [.05, .22, wyj], biel: [.16, .3, wy
 const WS_IN = { slad: [0, .5, wej], biel: [.1, .5, wej], tresc: [.32, .55, wej] };
 const WS_OUT = { tresc: [0, .25, wyj], biel: [.1, .35, wyj], slad: [.2, .35, wyj] };
 const WS_H = 176, PRZEWIN = .8, plynnie = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2;
+// Belka i logo w nowych szablonach: akcent, za nim tło, na końcu tekst; schodzą w odwrotnej kolejności
+const NB_IN = { akcent: [0, .35, wej], tlo: [.12, .6, wej], kolo: [0, .5, wej], tekst: [.38, .45, wej] };
+const NB_OUT = { tekst: [0, .2, wyj], tlo: [.1, .4, wyj], kolo: [.25, .3, wyj], akcent: [.3, .25, wyj] };
+const NL_IN = { tlo: [0, .5, wej], znak: [.3, .4, wej] }, NL_OUT = { znak: [0, .2, wyj], tlo: [.1, .35, wyj] };
 const ZIN = { napis: [0, .35, wej], imie: [0, .35, wej], funkcja: [.08, .35, wej], firma: [.16, .35, wej], logo: [.05, .4, wej] };
 /** Ekran dowolnego rozmiaru: grafiki mają wielkość jak na 1920 x 1080, a belka i pasek trzymają się swoich krawędzi. */
 export const miara = (ek) => { const W = (ek && +ek.w) || 1920, H = (ek && +ek.h) || 1080, k = Math.min(W / 1920, H / 1080); return { W, H, k, w: W / k, h: H / k }; };
@@ -44,7 +50,7 @@ export class Grafika extends Rysunek {
   constructor(props) {
     super(props);
     this.strony = stronyPaska(props.tablica); this.a = {}; NAZWY.forEach((n) => { this.a[n] = { on: this.chce(n), t: -1e9 }; });
-    this.a.plyta = { on: this.chce('logo') || this.chce('belka'), t: -1e9 };
+    this.sz = jakiSzablon(props.szablon); this.a.plyta = { on: this.chcePlyte(), t: -1e9 };
     this.kto = { teraz: props.osoba || PUSTA, przed: null, t: -1e9 };
     this.czyj = { teraz: props.partner || BRAK, przed: null, t: -1e9 };
     this.sesja = { teraz: props.sesja || SESJA, przed: null, t: -1e9 };
@@ -62,6 +68,8 @@ export class Grafika extends Rysunek {
     if (n === 'logo' || n === 'belka' || n === 'kwadrat') { const z = this.a.wstega; if (z.on || this.teraz() - z.t < .5 || przebieg(this.props.wstega, this.strony.length).zajete) return false; }
     return !!this.props[n];
   }
+  // W Leaders Forum belka wyjeżdża z logo. W nowych szablonach logo stoi osobno, a „Z logo” ma je w belce.
+  chcePlyte() { const b = this.a.belka.on; return this.sz.id === 'lf' ? this.chce('logo') || b : this.chce('logo') && !(b && this.sz.id === 'logo'); }
   teraz() { return this.props.zegar ? this.props.zegar.t : performance.now() / 1000; }
   componentDidMount() { this.zyje = true; if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.zyje && this.forceUpdate()); this.zgraj(); }
   componentDidUpdate() { this.zgraj(); }
@@ -78,11 +86,13 @@ export class Grafika extends Rysunek {
     NAZWY.forEach((n) => { const w = this.chce(n); if (w !== this.a[n].on) { this.a[n] = { on: w, t }; ruch = true; } });
     const { teraz: r, za } = this.partner(); clearTimeout(this.zmianaP);
     const { teraz: w, za: zaK } = this.zTablicy(), ws = this.a.wstega, pb = przebieg(this.props.wstega, this.strony.length), nast = Math.min((this.a.pasek.on && za) || 1e6, (this.a.kwadrat.on && zaK) || 1e6, pb.za || 1e6, !ws.on && t - ws.t < .5 ? .5 - (t - ws.t) : 1e6); if (nast < 1e6) this.zmianaP = setTimeout(() => this.zyje && this.forceUpdate(), nast * 1000 + 4);
+    // Zmiana szablonu to zwykłe cięcie: logo i belka od razu stoją na swoim miejscu
+    const sz = jakiSzablon(this.props.szablon); if (sz.id !== this.sz.id) { this.sz = sz; this.a.plyta = { on: this.chcePlyte(), t: -1e9 }; this.a.belka.t = this.a.belka.on ? -1e9 : this.a.belka.t; this.forceUpdate(); }
     // Logo jest na ekranie, gdy jest włączone albo gdy wyjeżdża z niego belka
-    const plyta = this.chce('logo') || this.a.belka.on;
+    const plyta = this.chcePlyte(), lf = sz.id === 'lf';
     if (plyta !== this.a.plyta.on) {
-      this.a.plyta = { on: plyta, t: plyta || !belka ? t : t + .62 };
-      if (plyta && this.a.belka.on) this.a.belka.t = t + .75;
+      this.a.plyta = { on: plyta, t: plyta || !belka || !lf ? t : t + .62 };
+      if (lf && plyta && this.a.belka.on) this.a.belka.t = t + .75;
       ruch = true;
     }
     if (rozne(o, this.kto.teraz) && this.a.belka.on) { this.kto = belka ? { teraz: o, przed: this.kto.teraz, t } : { teraz: o, przed: null, t: -1e9 }; ruch = true; }
@@ -134,6 +144,26 @@ export class Grafika extends Rysunek {
     const v = (d1, w1, d2, w2) => a.on ? krok([d1, w1, wej], t) : 1 - krok([d2, w2, wyj], t);
     return { slad: os(v(0, .5, .22, .35)), biel: os(v(.14, .6, .1, .35)), tekst: v(.5, .4, 0, .15), linia: zLewej(v(.55, .6, 0, .2)), v, t };
   }
+  // Belka i logo w nowym szablonie
+  nowaBelka(sz, m, u, zo, now, cisza) {
+    const A = this.a, post = (st, we, wy) => { const t = cisza ? 1e9 : now - st.t; return (k) => st.on ? krok(we[k], t) : 1 - krok(wy[k], t); }, p = post(A.belka, NB_IN, NB_OUT), g = post(A.plyta, NL_IN, NL_OUT);
+    const szer = m.w / u.bs, mierz = (t, px, waga) => { this.rozmiar('', px, waga); return this.ctx.measureText(t).width; }, uloz = (o) => belka(sz, o, mierz, szer);
+    const k = this.kto, zt = cisza ? 1e9 : now - k.t, trwa = A.belka.on && k.przed && k.t >= A.belka.t, stary = trwa && zt < .22, b = uloz(zo.kto), nowy = trwa ? uloz(k.teraz) : b, w = posrednie(trwa && uloz(k.przed), nowy, trwa ? plynnie(krok([.1, .5, lin], zt)) : 1);
+    // Przy zmianie osoby tło zostaje i zmienia szerokość, a podmienia się tylko tekst
+    const tekst = !trwa ? p('tekst') : stary ? 1 - krok([0, .2, wyj], zt) : krok([.05, .4, wej], zt - .22), z = (v) => Math.round(v * 100) / 100, pelna = sz.id === 'pelna';
+    const klip = { tlo: (v) => zLewej(v), akcent: (v) => zLewej(v), pion: (v) => zGory(v) };
+    return {
+      n: {
+        lewo: pelna ? 0 : 84, dol: pelna ? m.h : m.h - 56, dolL: m.h - 56, grupa: 'translate(' + z(pelna ? 0 : u.bx + 214 * u.bs * g('tlo')) + 'px,' + -u.by + 'px) scale(' + u.bs + ')', widac: p('akcent') <= 0 && p('tlo') <= 0 ? 'hidden' : 'visible',
+        tla: w.tla.map((t, i) => { const s = (t.skos || 0) * t.h; return { key: i, x: z(t.x), y: z(t.y), w: z(t.w), h: z(t.h), wew: z(Math.max(0, t.w - 2 * (t.brzeg || 0))), wys: z(Math.max(0, t.h - 2 * (t.brzeg || 0))), styl: t.styl, klip: klip[t.faza](p(t.faza === 'tlo' ? 'tlo' : 'akcent')), ksztalt: s ? 'polygon(' + z(s) + 'px 0px, ' + z(t.w) + 'px 0px, ' + z(t.w - s) + 'px ' + z(t.h) + 'px, 0px ' + z(t.h) + 'px)' : 'none' }; }),
+        znak: b.znak && { ...b.znak, moc: p('tekst') }, kolo: b.kolo && { ...b.kolo, y: Math.round(-w.h / 2 - 71), moc: trwa ? tekst : 1, skala: Math.max(.02, p('kolo')), widac: p('kolo') <= .02 ? 'hidden' : 'inherit' },
+        teksty: b.teksty.map((t, i) => ({ ...t, key: i, y: z(t.y + b.h), cien: b.cien || 'none', moc: z(t.moc * tekst), dy: z(24 * (1 - tekst)) })),
+        // Tekst nie wychodzi poza tło, gdy ono dopiero rośnie. Bez tła nie ma czego pilnować.
+        ramka: { y: -b.h, w: z(w.w), h: b.h, klip: b.cien || (p('tlo') >= 1 && !trwa) ? 'none' : zLewej(Math.min(.9999, p('tlo'))) },
+        grupaL: 'translate(' + u.bx + 'px,' + z(-u.by - (pelna ? Math.max(0, 104 * u.bs - 32) * p('tlo') : 0)) + 'px) scale(' + u.bs + ')', plyta: { widac: g('tlo') <= 0 ? 'hidden' : 'visible', klip: zLewej(g('tlo')), moc: g('znak') }
+      }
+    };
+  }
   renderVals() {
     const m = miara(this.props.ekran), w = this.props.uklad || {}, u = { by: w.by || 0, bx: w.bx || 0, bs: (w.bs || 100) / 100, py: w.py || 0, px: w.px || 0, ps: (w.ps || 100) / 100, tx: w.tx || 0, ty: w.ty || 0, ts: (w.ts || 100) / 100, lx: w.lx || 0, ly: w.ly || 0, ls: (w.ls || 100) / 100, kx: w.kx || 0, ky: w.ky || 0, ks: (w.ks || 100) / 100, wy: w.wy || 0, ws: (w.ws || 100) / 100 };
     const cisza = this.spokoj(), now = this.teraz(), A = this.a;
@@ -151,7 +181,9 @@ export class Grafika extends Rysunek {
     const ses = zt.s, ludzie = zk.s.ludzie || [], podPaskiem = A.pasek.on ? Math.max(0, Math.round(u.py + 150 * u.ps - 150)) : 0, dal = this.props.dalej || SESJA, nap = { ...NAPISY, ...(this.props.napisy || {}) }, zn = this.props.znakLogo || {};
     const pasH = Math.round(WS_H * u.ws), pasG = m.h - pasH - u.wy; // pasek partnerów: wysokość i górna krawędź
     // Lista panelistów robi miejsce płytce partnerów, jeśli stoją w tej samej kolumnie
-    const lista = (dol, pas2) => (dol - 214 - podPaskiem - u.ly) / u.ls - pas2, obok = u.kx + 246 * u.ks <= u.lx || u.lx + 540 * u.ls <= u.kx, calosc = lista(m.h, 126), mniej = (dol, ile) => calosc + (Math.min(calosc, lista(dol, 110)) - calosc) * ile, miejsca = Math.min(mniej(pasG, d('slad')), obok ? calosc : mniej(m.h - 270 - u.ky + 214 * (1 - u.ks), c('slad')));
+    // „Pas na całą szerokość” podnosi płytkę partnerów, żeby jej nie zasłonić
+    const sz = jakiSzablon(this.props.szablon), lf = sz.id === 'lf', wgore = sz.id === 'pelna' && u.by < u.ky + 214 * u.ks ? Math.max(0, u.by + 104 * u.bs - 32 - u.ky) * (A.belka.on ? krok(NB_IN.tlo, cisza ? 1e9 : now - A.belka.t) : 1 - krok(NB_OUT.tlo, cisza ? 1e9 : now - A.belka.t)) : 0;
+    const lista = (dol, pas2) => (dol - 214 - podPaskiem - u.ly) / u.ls - pas2, obok = u.kx + 246 * u.ks <= u.lx || u.lx + 540 * u.ls <= u.kx, calosc = lista(m.h, 126), mniej = (dol, ile) => calosc + (Math.min(calosc, lista(dol, 110)) - calosc) * ile, miejsca = Math.min(mniej(pasG, d('slad')), obok ? calosc : mniej(m.h - 270 - u.ky - wgore + 214 * (1 - u.ks), c('slad')));
     // Pasek partnerów: strony przewijają się w górę
     const wz = this.ws, pt2 = cisza || !wz.przed ? 1 : plynnie(Math.min(1, (now - wz.t) / PRZEWIN)), linia = Math.round(11 * u.ws), wsH = pasH - linia, hs = u.ws > 1 ? 1 + .35 * (u.ws - 1) : u.ws, odX = Math.round(84 + 306 * hs), cale = m.w - 84 - odX;
     // Ile rzędów logotypów: domyślnie jeden do ośmiu, a przy większym pasku tyle, żeby logotypy naprawdę urosły
@@ -161,7 +193,9 @@ export class Grafika extends Rysunek {
     };
     const strona = (g, dy, key) => { const { rz, w1, szer, wys } = rzedy(g.loga.length); return { key, l1: g.napis.split(' ')[0], l2: g.napis.split(' ').slice(1).join(' '), dy, szer, wys, rzedy: Array.from({ length: rz }, (_, i) => ({ key: i, loga: g.loga.slice(i * w1, i * w1 + w1).map((p, j) => ({ ...p, key: j })) })) }; };
     const sek = dal.start ? Math.ceil((dal.start - Date.now()) / 1000) : -1, licz = sek >= 0 && sek < 12 * 3600, dw = (x) => String(x).padStart(2, '0');
+    const kolory = barwy(sz), caly = zn.uklad === 'caly';
     return {
+      lf, q: kolory, nowa: lf ? null : tplBelka({ q: kolory, ...this.nowaBelka(sz, m, u, zo, now, cisza) }), planszaCzesci: lf && !caly, planszaCaly: lf && caly, planszaPlyta: !lf,
       e: { w: m.w, h: m.h, dol: m.h - 1080, kwadrat: m.h - 270, plansza: 1 - d('slad') * Math.max(0, m.h - pasG) / m.h, srodek: (m.h - 1080) / 2, ptak: m.w - 790, tekst: m.w - 280, linia: m.w - 140 },
       blysk: this.blysk, nap, znakCzesci: zn.uklad !== 'caly', znakCaly: zn.uklad === 'caly', znakCss: '.znak{background-repeat:no-repeat;background-image:url("' + (zn.plik || LOGO) + '")}',
       dalej: dal,
@@ -177,7 +211,7 @@ export class Grafika extends Rysunek {
       r: { p: zr.kto, px: this.rozmiar(nap.partner, 31, 700, 205), slad: -(196 + u.py / u.ps) * (1 - q('slad')), biel: -(140 + u.py / u.ps) * (1 - q('biel')), grupa: 'translate(' + -u.px + 'px,' + u.py + 'px) scale(' + u.ps + ')', napis: -100 * (1 - q('napis')), kreska: zGory(q('kreska')), logo: -118 * (1 - zr.v('logo')), widac: q('slad') <= 0 ? 'hidden' : 'visible' },
       t: { ...T, tytul: ses.tytul, grupa: 'translate(' + u.tx + 'px,' + u.ty + 'px) scale(' + u.ts + ')', kiedy: [[ses.od, ses.do].filter(Boolean).join('–'), ses.sala].filter(Boolean).join(', ') }, k: { ...K, grupa: 'translate(' + -u.lx + 'px,' + (u.ly + podPaskiem) + 'px) scale(' + u.ls + ')', ...this.miejsce(ludzie, miejsca) },
       ws: { widac: d('slad') <= 0 ? 'hidden' : 'visible', top: pasG, h: pasH, linia, wsH, loga: cale, odX, krX: Math.round(84 + 268 * hs), krG: Math.round(.22 * wsH), krH: Math.round(.56 * wsH), px: 34 * hs, lh: 39 * hs, odst: Math.round(16 * u.ws), nagW: Math.round(256 * hs), slad: (pasH + 40 + Math.max(0, u.wy)) * (1 - d('slad')), biel: (pasH + 40 + Math.max(0, u.wy)) * (1 - d('biel')), tresc: wsH * (1 - d('tresc')), strony: !wz.teraz ? [] : pt2 >= 1 ? [strona(wz.teraz, 0, 'a')] : [strona(wz.przed, -wsH * pt2, 'b'), strona(wz.teraz, wsH * (1 - pt2), 'a')] },
-      kw: { l1: zk2.kto.napis.split(' ')[0], l2: zk2.kto.napis.split(' ').slice(1).join(' '), p: zk1.kto, grupa: 'translate(' + -u.kx + 'px,' + -u.ky + 'px) scale(' + u.ks + ')', widac: c('slad') <= 0 ? 'hidden' : 'visible', cien: c('cien'), slad: zPrawej(c('slad')), biel: zPrawej(c('biel')), napis: -78 * (1 - zk2.v('napis')), logo: 124 * (1 - zk1.v('logo')) },
+      kw: { l1: zk2.kto.napis.split(' ')[0], l2: zk2.kto.napis.split(' ').slice(1).join(' '), p: zk1.kto, grupa: 'translate(' + -u.kx + 'px,' + -(u.ky + wgore) + 'px) scale(' + u.ks + ')', widac: c('slad') <= 0 ? 'hidden' : 'visible', cien: c('cien'), slad: zPrawej(c('slad')), biel: zPrawej(c('biel')), napis: -78 * (1 - zk2.v('napis')), logo: 124 * (1 - zk1.v('logo')) },
       n: { slad: N.slad, biel: N.biel, tekst: N.tekst, linia: N.linia, px: dal.tytul.length > 90 ? 66 : dal.tytul.length > 60 ? 80 : 96, etykieta: licz ? nap.za : nap.start, start: licz ? dal.od : '',
         czas: !licz ? dal.od : (sek >= 3600 ? Math.floor(sek / 3600) + ':' + dw(Math.floor(sek / 60) % 60) : dw(Math.floor(sek / 60))) + ':' + dw(sek % 60) },
       sklad: ludzie.map((x, i) => { const v = K.v(.4 + i * .08, .4, 0, .15); return { ...x, moc: v, dy: 24 * (1 - v) }; })

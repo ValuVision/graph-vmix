@@ -1,7 +1,7 @@
 import { build } from 'esbuild';
 import { readFileSync, writeFileSync } from 'fs';
 import { kompiluj } from './kompiluj.mjs';
-const szablony = { name: 'szablony', setup(b) { b.onLoad({ filter: /\.tpl\.html$/ }, (a) => ({ loader: 'js', contents: `import { h, Fragment } from 'preact';\n${a.path.endsWith('Grafika.tpl.html') ? '' : "import { Kadr } from './Kadr.js';\nimport { Pole } from './Pole.js';\n"}export default ${kompiluj(readFileSync(a.path, 'utf8'))};` })); } };
+const szablony = { name: 'szablony', setup(b) { b.onLoad({ filter: /\.tpl\.html$/ }, (a) => ({ loader: 'js', contents: `import { h, Fragment } from 'preact';\n${/(Grafika|Belka)\.tpl\.html$/.test(a.path) ? '' : "import { Kadr } from './Kadr.js';\nimport { Pole } from './Pole.js';\n"}export default ${kompiluj(readFileSync(a.path, 'utf8'))};` })); } };
 const o = await build({ entryPoints: ['src/main.js'], bundle: true, format: 'iife', target: 'chrome88', write: false, plugins: [szablony], charset: 'utf8', legalComments: 'none', define: { 'process.env.NODE_ENV': '"production"' }, logLevel: 'warning' });
 const js = o.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 const f = (p) => 'data:font/woff2;base64,' + readFileSync('node_modules/' + p).toString('base64');
