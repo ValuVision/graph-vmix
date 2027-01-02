@@ -1,4 +1,4 @@
-// Grafika vMix: program lokalny.
+// LowerBird (do wersji 1.8 „Grafika vMix”): program lokalny.
 // Podaje panel i wyjście graficzne tylko na tym komputerze (127.0.0.1), pobiera strony z agendą
 // i zapisuje dane w folderze obok programu.
 package main
@@ -27,13 +27,14 @@ import (
 )
 
 const (
-	nazwa   = "Grafika vMix"
+	nazwa   = "LowerBird"
+	znak    = "Grafika vMix" // po tym nagłówku poznają się programy, instalator i starsze wersje, więc się nie zmienia
 	maxPlik = 12 << 20
 	maxStr  = 24 << 20
 	ua      = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
 )
 
-var wersja = "1.8.1" // zmienna, żeby dało się zbudować starszą wersję do prób aktualizacji
+var wersja = "1.9.0" // zmienna, żeby dało się zbudować starszą wersję do prób aktualizacji
 
 //go:embed index.html
 var wbudowany []byte
@@ -440,7 +441,7 @@ func straz(h http.Handler) http.Handler {
 			return
 		}
 		if q.URL.Path == "/zyje" {
-			w.Header().Set("X-Program", nazwa)
+			w.Header().Set("X-Program", znak)
 			w.WriteHeader(http.StatusNoContent)
 			return
 		}
@@ -516,7 +517,7 @@ func dziala() bool {
 		return false
 	}
 	defer o.Body.Close()
-	return o.Header.Get("X-Program") == nazwa
+	return o.Header.Get("X-Program") == znak
 }
 
 func main() {

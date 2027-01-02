@@ -1,10 +1,12 @@
-# Grafika vMix
+# LowerBird
 
-Grafiki na wizję dla Leaders Forum: logo, belka, partner sesji, tytuł, lista panelistów, partnerzy wydarzenia i plansza na przerwę. Program działa lokalnie w Windows i steruje nim panel, Stream Deck + XL albo Bitfocus Companion. Obraz trafia do vMix (Web Browser albo NDI) i na diodę (NDI, Spout, okno na monitorze).
+Do wersji 1.8 program nazywał się „Grafika vMix”. Źródła NDI i Spout, moduł Companion i adresy w vMix mają dalej starą nazwę, żeby gotowe ustawienia działały bez zmian.
+
+Grafiki na wizję dla Leaders Forum: logo, belka, partner sesji, tytuł, lista panelistów, partnerzy wydarzenia i plansza na przerwę. Do wyboru jest 14 szablonów. Program działa lokalnie w Windows i steruje nim panel, Stream Deck + XL albo Bitfocus Companion. Obraz trafia do vMix (Web Browser albo NDI) i na diodę (NDI, Spout, okno na monitorze).
 
 ## Pobranie
 
-Najnowsza wersja: [Grafika-vMix.zip](https://github.com/ValuVision/graph-vmix/raw/main/pobierz/Grafika-vMix.zip). Rozpakuj plik i uruchom `Program/Grafika vMix.exe`. Instrukcja jest obok, w pliku `CZYTAJ NAJPIERW.txt`.
+Najnowsza wersja: plik ZIP w folderze [pobierz](pobierz). Rozpakuj go i uruchom program z folderu `Program`. Instrukcja jest obok, w pliku `CZYTAJ NAJPIERW.txt`.
 
 ## Bitfocus Companion i Stream Deck + XL
 

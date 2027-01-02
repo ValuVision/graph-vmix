@@ -24,7 +24,7 @@ async function wyjscie() {
 // Drugi ekran w oknie na monitorze (?okno) albo jako Web Browser w vMix
 async function ekran2() {
   const okno = new URLSearchParams(location.search).has('okno'), body = document.body.style;
-  document.documentElement.className = 'wyjscie'; document.title = 'Grafika vMix: ekran 2';
+  document.documentElement.className = 'wyjscie'; document.title = 'LowerBird: ekran 2';
   if (okno) document.documentElement.classList.add('okno');
   await fonty();
   let e = {}; const pelny = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});

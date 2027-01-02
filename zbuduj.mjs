@@ -1,7 +1,7 @@
 import { build } from 'esbuild';
 import { readFileSync, writeFileSync } from 'fs';
 import { kompiluj } from './kompiluj.mjs';
-const szablony = { name: 'szablony', setup(b) { b.onLoad({ filter: /\.tpl\.html$/ }, (a) => ({ loader: 'js', contents: `import { h, Fragment } from 'preact';\n${a.path.endsWith('Grafika.tpl.html') ? '' : "import { Kadr } from './Kadr.js';\nimport { Pole } from './Pole.js';\n"}export default ${kompiluj(readFileSync(a.path, 'utf8'))};` })); } };
+const szablony = { name: 'szablony', setup(b) { b.onLoad({ filter: /\.tpl\.html$/ }, (a) => ({ loader: 'js', contents: `import { h, Fragment } from 'preact';\n${/(Grafika|Belka)\.tpl\.html$/.test(a.path) ? '' : "import { Kadr } from './Kadr.js';\nimport { Pole } from './Pole.js';\n"}export default ${kompiluj(readFileSync(a.path, 'utf8'))};` })); } };
 const o = await build({ entryPoints: ['src/main.js'], bundle: true, format: 'iife', target: 'chrome88', write: false, plugins: [szablony], charset: 'utf8', legalComments: 'none', define: { 'process.env.NODE_ENV': '"production"' }, logLevel: 'warning' });
 const js = o.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 const f = (p) => 'data:font/woff2;base64,' + readFileSync('node_modules/' + p).toString('base64');
@@ -19,7 +19,7 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>Grafika vMix</title>
+<title>LowerBird</title>
 <link rel="icon" href="${ikona('ikona-mala.svg')}">
 <style>
 ${css}
@@ -40,7 +40,7 @@ ${stylPanelu}
 <body>
 <div id="app"></div>
 <div id="rada" hidden>Kliknij dwa razy, żeby włączyć lub wyłączyć pełny ekran</div>
-<div id="dysk" hidden><h1>Uruchom program</h1><p style="margin:0">Kliknij dwa razy plik <strong>Grafika vMix.exe</strong> w tym samym folderze. Ta strona sama przejdzie do panelu, gdy program ruszy.</p></div>
+<div id="dysk" hidden><h1>Uruchom program</h1><p style="margin:0">Kliknij dwa razy plik <strong>LowerBird.exe</strong> (po automatycznej aktualizacji nadal nazywa się Grafika vMix.exe) w tym samym folderze. Ta strona sama przejdzie do panelu, gdy program ruszy.</p></div>
 <script>
 ${js}
 </script>

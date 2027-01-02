@@ -1,0 +1,17 @@
+<main style="padding: 10px" class="rzad">
+<div class="kol" style="flex: 1 1 620px">
+<section class="panel">
+<div class="bar"><span class="tag {{ szTagCls }}">{{ szTag }}</span><h1 class="jeden" style="flex: 1">{{ szNazwa }}</h1>{{ wyborTla }}</div>
+<dc-import name="Kadr" st="{{ szSt }}" co="stream" tlo="{{ tlo }}" opis="Podgląd szablonu"></dc-import>
+<div style="padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><div class="seg" role="group" aria-label="Co pokazać w podglądzie"><sc-for list="{{ szSceny }}" as="c"><button class="btn {{ c.cls }}" onClick="{{ c.klik }}" aria-pressed="{{ c.on }}">{{ c.nazwa }}</button></sc-for></div></div>
+</section>
+<sc-if value="{{ szCzeka }}"><section class="panel" role="status"><div style="padding: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><p style="flex: 1 1 280px">{{ szCzekaOpis }}</p><button class="btn air" onClick="{{ szZastosuj }}">{{ szZastosujTekst }}</button><button class="btn" onClick="{{ szRezygnuj }}">Zrezygnuj</button></div></section></sc-if>
+<section class="panel"><div class="bar"><h2 style="flex: 1">Kolory szablonu</h2><sc-if value="{{ szWlasne }}"><button class="btn niski" onClick="{{ szPrzywroc }}">Przywróć kolory szablonu</button></sc-if></div>
+<div style="padding: 14px; display: flex; flex-wrap: wrap; gap: 14px"><sc-if value="{{ szKoloryStale }}"><p class="mu">Leaders Forum ma stałe kolory. Wybierz inny szablon, żeby je zmienić.</p></sc-if><sc-for list="{{ szKolory }}" as="k"><label class="pole" for="{{ k.id }}" style="flex: 1 1 120px">{{ k.nazwa }}<input id="{{ k.id }}" class="f" type="color" value="{{ k.v }}" onChange="{{ k.zmien }}" style="width: 100%"></label></sc-for></div></section>
+</div>
+<div class="kol" style="flex: 1 1 560px">
+<section class="panel"><div class="bar"><h2>Szablony</h2></div>
+<div class="szablony"><sc-for list="{{ szLista }}" as="t"><button class="szablon {{ t.wyb }}" onClick="{{ t.klik }}" aria-pressed="{{ t.on }}"><dc-import name="Kadr" st="{{ t.st }}" co="stream" tlo="brak" kadruj="{{ true }}" opis="{{ t.nazwa }}"></dc-import><span class="podpis"><b>{{ t.nazwa }}</b><span class="mu">{{ t.stan }}</span></span></button></sc-for></div>
+<p class="mu" style="padding: 0 14px 14px">Szablon jest wspólny dla streamu i diody. Położenie i rozmiar grafik zostają bez zmian.</p></section>
+</div>
+</main>

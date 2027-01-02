@@ -73,3 +73,10 @@ html,body{background:var(--bg,#0b0c0c)}
 .kol-dioda{flex:310 1 310px;min-width:0;display:flex;flex-direction:column;gap:8px}
 @media (max-width:1430px){.kol-dioda{flex-direction:row;flex-wrap:wrap}.kol-dioda>*{flex:1 1 320px!important}}
 @media (max-width:800px){.osoby{grid-template-columns:minmax(0,1fr)}.osoby.nag{display:none}}
+/* Szablony grafik: miniatura pokazuje dół prawdziwego kadru */
+.szablony{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;padding:14px}
+.szablon{display:block;padding:0;overflow:hidden;text-align:left;border:3px solid #000;border-radius:6px;background:var(--p);color:inherit;cursor:pointer}
+.szablon.wyb{border-color:var(--ac)}
+.szablon .kadr{aspect-ratio:16/7}
+.szablon .kadr-ekran{top:auto!important;bottom:0;left:0!important;background:linear-gradient(120deg,#22364b,#4d6884)}
+.szablon .podpis{display:flex;justify-content:space-between;gap:8px;padding:8px 10px}

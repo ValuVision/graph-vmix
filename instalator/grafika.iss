@@ -1,17 +1,18 @@
-﻿; Instalator programu Grafika vMix. Budowa: ISCC /DZrodlo="<folder programu>" /DWyjscie="<folder>" ["/Spodpis=<polecenie> $f"] /DPodpis instalator\grafika.iss
+﻿; Instalator programu LowerBird (do wersji 1.8 „Grafika vMix”). Budowa: ISCC /DZrodlo="<folder programu>" /DWyjscie="<folder>" ["/Spodpis=<polecenie> $f"] /DPodpis instalator\grafika.iss
 ; Bez praw administratora: program zapisuje dane obok siebie i sam się aktualizuje, więc jego folder musi być zapisywalny.
-#define Exe "Grafika vMix.exe"
+#define Exe "LowerBird.exe"
+#define StaryExe "Grafika vMix.exe"
 #define Wersja GetVersionNumbersString(AddBackslash(Zrodlo) + Exe)
 #define Numer Copy(Wersja, 1, RPos(".", Wersja) - 1)
 
 [Setup]
 AppId={{7C1B6E52-3A0D-4C58-9E0B-5D2F6A81C9B4}
-AppName=Grafika vMix
+AppName=LowerBird
 AppVersion={#Numer}
-AppVerName=Grafika vMix {#Numer}
+AppVerName=LowerBird {#Numer}
 AppPublisher=ValuVision
 VersionInfoVersion={#Wersja}
-DefaultDirName={localappdata}\Programs\Grafika vMix
+DefaultDirName={localappdata}\Programs\LowerBird
 DisableProgramGroupPage=yes
 DisableDirPage=auto
 PrivilegesRequired=lowest
@@ -22,9 +23,9 @@ SetupIconFile=..\ikona.ico
 WizardImageFile=bok.bmp
 WizardSmallImageFile=rog.bmp
 UninstallDisplayIcon={app}\{#Exe}
-UninstallDisplayName=Grafika vMix
+UninstallDisplayName=LowerBird
 OutputDir={#Wyjscie}
-OutputBaseFilename=Grafika-vMix-{#Numer}-instalator
+OutputBaseFilename=LowerBird-{#Numer}-instalator
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
@@ -42,14 +43,34 @@ Name: "pulpit"; Description: "{cm:CreateDesktopIcon}"
 [Files]
 Source: "{#Zrodlo}\*"; Excludes: "\dane"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
 
+; Instalacja w miejscu starszej wersji: stary plik i jego skróty znikają, folder „dane” zostaje.
+; Plik programu na końcu, bo po nim poznajemy, że skróty należą do tej instalacji.
+[InstallDelete]
+Type: files; Name: "{userprograms}\Grafika vMix.lnk"; Check: StaraTutaj
+Type: files; Name: "{userdesktop}\Grafika vMix.lnk"; Check: StaraTutaj
+Type: files; Name: "{app}\{#StaryExe}"
+
 [Icons]
-Name: "{userprograms}\Grafika vMix"; Filename: "{app}\{#Exe}"
-Name: "{userdesktop}\Grafika vMix"; Filename: "{app}\{#Exe}"; Tasks: pulpit
+Name: "{userprograms}\LowerBird"; Filename: "{app}\{#Exe}"
+Name: "{userdesktop}\LowerBird"; Filename: "{app}\{#Exe}"; Tasks: pulpit
 
 [Run]
-Filename: "{app}\{#Exe}"; Description: "{cm:LaunchProgram,Grafika vMix}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#Exe}"; Description: "{cm:LaunchProgram,LowerBird}"; Flags: nowait postinstall skipifsilent
 
 [Code]
+function StaraTutaj(): Boolean;
+begin
+  Result := FileExists(ExpandConstant('{app}\{#StaryExe}'));
+end;
+
+{ Po automatycznej aktualizacji nowa wersja może mieć jeszcze starą nazwę pliku }
+function Nowsza(Plik: String): Boolean;
+var
+  Jest, Nowa: Int64;
+begin
+  Result := GetPackedVersion(ExpandConstant('{app}\') + Plik, Jest) and StrToVersion('{#Wersja}', Nowa) and (ComparePackedVersion(Jest, Nowa) > 0);
+end;
+
 function Adres(): String;
 begin
   Result := GetEnv('GRAFIKA_PORT');
@@ -158,19 +179,18 @@ end;
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
   Cel, Z, S: String;
-  Jest, Nowa: Int64;
   Kopiuj: Boolean;
 begin
   Result := '';
   Cel := ExpandConstant('{app}\dane');
-  if GetPackedVersion(ExpandConstant('{app}\{#Exe}'), Jest) and StrToVersion('{#Wersja}', Nowa) and (ComparePackedVersion(Jest, Nowa) > 0) then begin
+  if Nowsza('{#Exe}') or Nowsza('{#StaryExe}') then begin
     Result := 'Masz już zainstalowaną nowszą wersję programu, więc nic nie zmieniam.';
     Exit;
   end;
   if not Dziala() then Exit;
   Z := DaneDzialajacego();
   Kopiuj := (Z <> '') and (CompareText(Z, Cel) <> 0) and not FileExists(Cel + '\dane.json') and not FileExists(Cel + '\dane.kopia.json');
-  S := 'Grafika vMix jest teraz uruchomiona. Żeby kontynuować, muszę ją zamknąć.' + #13#10#13#10;
+  S := 'Program LowerBird (dawniej Grafika vMix) jest teraz uruchomiony. Żeby kontynuować, muszę go zamknąć.' + #13#10#13#10;
   if Kopiuj then S := S + 'Agenda, logotypy i ustawienia przejdą do zainstalowanej wersji. W starym folderze też zostaną.' + #13#10#13#10;
   S := S + 'Grafika zniknie z vMix i diody, dopóki program nie ruszy ponownie. Nie rób tego w trakcie transmisji.' + #13#10#13#10 + 'Zamknąć program i instalować?';
   if SuppressibleMsgBox(S, mbConfirmation, MB_YESNO, IDNO) <> IDYES then begin
@@ -196,7 +216,7 @@ function InitializeUninstall(): Boolean;
 begin
   Result := True;
   if Dziala() and (CompareText(DaneDzialajacego(), ExpandConstant('{app}\dane')) = 0) then begin
-    Result := SuppressibleMsgBox('Grafika vMix jest uruchomiona. Zamknąć ją i odinstalować?' + #13#10#13#10 + 'Grafika zniknie z vMix i diody.', mbConfirmation, MB_YESNO, IDNO) = IDYES;
+    Result := SuppressibleMsgBox('LowerBird jest uruchomiony. Zamknąć go i odinstalować?' + #13#10#13#10 + 'Grafika zniknie z vMix i diody.', mbConfirmation, MB_YESNO, IDNO) = IDYES;
     if Result then Result := Zamknij();
   end;
 end;

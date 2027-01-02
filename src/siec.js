@@ -1,4 +1,4 @@
-// Rozmowa z programem lokalnym (Grafika vMix.exe)
+// Rozmowa z programem lokalnym (LowerBird)
 import { naTekst } from './agenda.js';
 const json = async (url, cialo) => {
   const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: typeof cialo === 'string' ? cialo : JSON.stringify(cialo) });

@@ -1,11 +1,13 @@
 // Przerysowuje gotowy układ HTML na płótno, bo NDI i Spout potrzebują pikseli.
-// Obsługuje dokładnie to, czego używają grafiki: przesunięcia i skalę, przycięcia, cień, gradient, obrazy i tekst.
+// Obsługuje dokładnie to, czego używają grafiki: przesunięcia i skalę, przycięcia, zaokrąglenia, jednolitą ramkę, cień, gradient, obrazy i tekst.
 const liczby = (s) => (s.match(/-?[\d.]+(e-?\d+)?(px|%)?/g) || []);
 const dl = (t, baza, s) => t.endsWith('%') ? parseFloat(t) / 100 * baza : parseFloat(t) * s;
 const widoczny = (k) => k && k !== 'transparent' && !/^rgba\([^)]*,\s*0\)$/.test(k);
 const przetnij = (a, b) => [Math.max(a[0], b[0]), Math.max(a[1], b[1]), Math.min(a[2], b[2]), Math.min(a[3], b[3])];
 const pusty = (p) => p[2] <= p[0] || p[3] <= p[1];
 const z2 = (v) => Math.round(v * 100) / 100;
+// Za duże zaokrąglenia zmniejsza jak przeglądarka: wszystkie w tej samej proporcji
+const zmiesc = ([a, b, c, d], w, h) => { const f = Math.min(1, w / Math.max(a + b, 1e-6), w / Math.max(c + d, 1e-6), h / Math.max(b + c, 1e-6), h / Math.max(a + d, 1e-6)); return [a, b, c, d].map((v) => v * f); };
 
 export class Malarz {
   constructor() {
@@ -49,10 +51,12 @@ export class Malarz {
         t.shadowColor = kol; t.shadowBlur = n[2]; t.shadowOffsetX = n[0] + 2e4; t.shadowOffsetY = n[1]; t.fillStyle = '#000'; t.fillRect(x - 2e4, y, w, h);
       });
     }
-    const kolor = c.backgroundColor, tlo = c.backgroundImage;
-    if (widoczny(kolor)) this.dodaj('tło' + rk + kolor, r, klip, wiel, a, (t) => { t.fillStyle = kolor; t.fillRect(x, y, w, h); });
+    const kolor = c.backgroundColor, tlo = c.backgroundImage, rogi = [c.borderTopLeftRadius, c.borderTopRightRadius, c.borderBottomRightRadius, c.borderBottomLeftRadius].map((v) => (parseFloat(v) || 0) * s), okragle = rogi.some((v) => v > 0), ramka = (parseFloat(c.borderTopWidth) || 0) * s;
+    const pole = (t, b = 0) => { if (okragle) t.roundRect(x + b, y + b, w - 2 * b, h - 2 * b, zmiesc(rogi, w, h).map((v) => Math.max(0, v - b))); else t.rect(x + b, y + b, w - 2 * b, h - 2 * b); };
+    if (widoczny(kolor)) this.dodaj('tło' + rk + kolor + (okragle ? rogi.map(z2) : ''), r, klip, wiel, a, (t) => { t.fillStyle = kolor; if (!okragle) return t.fillRect(x, y, w, h); t.beginPath(); pole(t); t.fill(); });
     if (tlo.startsWith('linear-gradient')) this.dodaj('gradient' + rk + tlo, r, klip, wiel, a, (t) => { t.fillStyle = this.gradient(t, tlo, x, y, w, h, s); t.fillRect(x, y, w, h); });
     else if (tlo.startsWith('url(')) this.obraz(tlo.slice(5, -2), c.backgroundSize, c.backgroundPosition, r, s, klip, wiel, a);
+    if (ramka > 0) { const kr = c.borderTopColor; this.dodaj('ramka' + rk + kr + z2(ramka) + rogi.map(z2), r, klip, wiel, a, (t) => { t.fillStyle = kr; t.beginPath(); pole(t); pole(t, ramka); t.fill('evenodd'); }); }
     if (el.tagName === 'IMG') { if (el.src) this.obraz(el.src, c.objectFit, c.objectPosition, r, s, klip, wiel, a); return; }
     if (c.overflowX !== 'visible') { klip = przetnij(klip, r); if (pusty(klip)) return; }
     for (const n of el.childNodes) {
@@ -85,11 +89,11 @@ export class Malarz {
     const krój = c.fontWeight + ' ' + c.fontSize + ' ' + c.fontFamily, odst = c.letterSpacing === 'normal' ? '0px' : c.letterSpacing, klucz = n.data + '|' + krój + '|' + odst + '|' + Math.round((r[2] - r[0]) / s * 4);
     let w = this.teksty.get(n);
     if (!w || w.klucz !== klucz) { w = { klucz, l: this.wiersze(n, el, c, krój, odst, r, s) }; this.teksty.set(n, w); }
-    const kol = c.color;
+    const kol = c.color, cien = c.textShadow !== 'none' ? c.textShadow : '', kc = cien && cien.match(/rgba?\([^)]*\)/)[0], nc = cien ? liczby(cien.replace(kc, '')).map((t) => parseFloat(t) * s) : [0, 0, 0], zc = cien ? nc[2] * 1.5 + Math.abs(nc[1]) + 2 : 0;
     for (const o of w.l) {
       const x = r[0] + o.x * s, y = r[1] + o.y * s;
-      this.dodaj('tekst' + o.t + '|' + krój + kol + z2(x) + ',' + z2(y) + ',' + z2(s), [x - 4 * s, y - 4 * s, x + (o.w + 8) * s, y + (o.h + 4) * s], klip, wiel, a, (t) => {
-        t.setTransform(s, 0, 0, s, x, y + o.b * s); t.font = krój; t.letterSpacing = odst; t.fontKerning = 'normal'; t.fillStyle = kol; t.textBaseline = 'alphabetic'; t.fillText(o.t, 0, 0);
+      this.dodaj('tekst' + o.t + '|' + krój + kol + z2(x) + ',' + z2(y) + ',' + z2(s) + cien, [x - 4 * s - zc, y - 4 * s - zc, x + (o.w + 8) * s + zc, y + (o.h + 4) * s + zc], klip, wiel, a, (t) => {
+        t.setTransform(s, 0, 0, s, x, y + o.b * s); t.font = krój; t.letterSpacing = odst; t.fontKerning = 'normal'; t.fillStyle = kol; t.textBaseline = 'alphabetic'; if (cien) { t.shadowColor = kc; t.shadowOffsetX = nc[0]; t.shadowOffsetY = nc[1]; t.shadowBlur = nc[2]; } t.fillText(o.t, 0, 0);
       });
     }
   }

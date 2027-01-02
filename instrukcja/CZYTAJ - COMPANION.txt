@@ -1,15 +1,15 @@
 GRAFIKA VMIX W BITFOCUS COMPANION
 
-Stream Deck + XL obsługuje wtedy Companion. Grafika vMix zajmuje kolumny od 1 do 7.
+Stream Deck + XL obsługuje wtedy Companion. LowerBird (dawniej Grafika vMix) zajmuje kolumny od 1 do 7.
 Kolumny 8 i 9 (dwie z prawej, 8 klawiszy) są puste we wszystkich 4 rzędach: tam kładziesz klawisze innych programów.
 Zostają na miejscu, gdy przełączasz strony Grafiki (Stream, Dioda, Sesje, Układ streamu).
 Pokrętła i pasek nad nimi nadal obsługują Grafikę, także pokrętło 6 pod kolumną 9.
-Companion musi działać na tym samym komputerze co Grafika vMix. Moduł 1.1 był sprawdzony w Companion 5.1.5.
+Companion musi działać na tym samym komputerze co LowerBird. Moduł 1.1 był sprawdzony w Companion 5.1.5.
 
 
 INSTALACJA (raz)
 
-1. Uruchom Grafika vMix.exe w wersji 1.6 lub nowszej i zostaw panel otwarty. To on rysuje klawisze i wykonuje polecenia.
+1. Uruchom LowerBird albo Grafika vMix w wersji 1.6 lub nowszej i zostaw panel otwarty. To on rysuje klawisze i wykonuje polecenia.
 2. W panelu: zakładka "Stream Deck + XL" > "Bitfocus Companion". Panel zwolni wtedy urządzenie.
    Zamknij też aplikację Elgato.
 3. Companion > Modules > "Import module package": plik valuvision-grafika-vmix-1.2.0.tgz
@@ -23,7 +23,7 @@ INSTALACJA (raz)
 
 AKTUALIZACJA Z MODUŁU 1.0 ALBO 1.1 (układ na całe 9 kolumn)
 
-Zrób to poza anteną. Programu Grafika vMix nie trzeba aktualizować, wystarczy wersja 1.6 lub nowsza.
+Zrób to poza anteną. Programu nie trzeba aktualizować, wystarczy wersja 1.6 lub nowsza.
 
 1. Kopia: Companion > Import / Export > wyeksportuj całą konfigurację i zachowaj plik.
 2. Modules > "Import module package" > valuvision-grafika-vmix-1.2.0.tgz
